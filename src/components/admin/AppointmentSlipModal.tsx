@@ -1,0 +1,118 @@
+'use client';
+
+import React from 'react';
+import { X, Printer } from 'lucide-react';
+
+interface AppointmentSlipModalProps {
+  appointment: any | null;
+  companyDetails: {
+    company_name: string;
+    company_address: string;
+    company_phone: string;
+  };
+  onClose: () => void;
+}
+
+export const AppointmentSlipModal: React.FC<AppointmentSlipModalProps> = ({
+  appointment,
+  companyDetails,
+  onClose
+}) => {
+  if (!appointment) return null;
+
+  const handlePrint = () => {
+    window.print();
+  };
+
+  return (
+    <div className="fixed inset-0 bg-black/70 backdrop-blur-sm z-50 flex items-center justify-center p-4 overflow-y-auto notranslate" translate="no">
+      <div className="bg-white rounded-3xl max-w-xl w-full p-6 sm:p-8 space-y-6 text-gray-900 shadow-2xl relative border-4 border-[#e1ad24] print:shadow-none print:border-none print:p-0">
+        
+        {/* Controls */}
+        <div className="flex justify-between items-center print:hidden border-b pb-3">
+          <h3 className="font-serif font-bold text-lg text-gray-900">
+            Patient Consultation Slip / Token
+          </h3>
+          <div className="flex items-center gap-3">
+            <button
+              onClick={handlePrint}
+              className="bg-[#244f17] text-amber-300 font-bold px-4 py-2 rounded-xl text-xs flex items-center gap-1.5 shadow cursor-pointer"
+            >
+              <Printer className="w-4 h-4" />
+              <span>Print Token Slip</span>
+            </button>
+            <button onClick={onClose} className="text-gray-400 p-1">
+              <X className="w-6 h-6" />
+            </button>
+          </div>
+        </div>
+
+        {/* Printable Slip Content */}
+        <div className="space-y-6 text-xs font-sans">
+          
+          <div className="flex justify-between items-start border-b-2 border-[#244f17] pb-4">
+            <div className="flex items-center gap-3">
+              <div className="w-12 h-12 rounded-full bg-[#e1ad24] text-[#244f17] flex items-center justify-center text-2xl font-bold border-2 border-[#244f17]">
+                🌿
+              </div>
+              <div>
+                <h1 className="font-serif font-extrabold text-xl text-[#244f17]">
+                  {companyDetails.company_name || 'Yaseen Dawa Khana Dunyapur'}
+                </h1>
+                <p className="text-[11px] text-gray-600">
+                  {companyDetails.company_address || 'Main Bazar, Dunyapur, District Lodhran'}
+                </p>
+                <p className="text-[11px] text-gray-600 font-bold">
+                  Clinical Helpline: {companyDetails.company_phone || '+92 300 1234567'}
+                </p>
+              </div>
+            </div>
+
+            <div className="text-right">
+              <span className="bg-[#244f17] text-amber-300 font-bold text-xs px-3 py-1 rounded">
+                CLINIC SLIP
+              </span>
+              <p className="font-mono font-bold text-sm text-gray-900 pt-1">
+                {appointment.appointment_number}
+              </p>
+            </div>
+          </div>
+
+          <div className="grid grid-cols-2 gap-4 bg-gray-50 p-4 rounded-xl border border-gray-200">
+            <div>
+              <span className="font-bold text-gray-500 uppercase tracking-wider text-[10px] block mb-1">
+                Patient Details:
+              </span>
+              <p className="font-bold text-gray-900 text-sm">{appointment.patient_name}</p>
+              <p className="text-gray-600">Phone: {appointment.phone}</p>
+              <p className="text-gray-600">Age: {appointment.age || 35} | City: {appointment.city || 'Dunyapur'}</p>
+            </div>
+
+            <div>
+              <span className="font-bold text-gray-500 uppercase tracking-wider text-[10px] block mb-1">
+                Consultation Timing:
+              </span>
+              <p className="font-bold text-[#244f17]">{appointment.mode}</p>
+              <p className="text-gray-700 font-bold mt-1">Date: {appointment.preferred_date}</p>
+              <p className="text-amber-800 font-bold mt-1">Status: {appointment.status?.toUpperCase() || 'CONFIRMED'}</p>
+            </div>
+          </div>
+
+          <div className="border p-4 rounded-xl space-y-1 bg-white">
+            <span className="font-bold text-gray-800 block text-xs">Main Health Concern / Disease Details:</span>
+            <p className="text-gray-700 leading-relaxed">{appointment.main_concern}</p>
+          </div>
+
+          <div className="border-t pt-4 flex justify-between items-center text-[10px] text-gray-500">
+            <p className="italic">Senior Unani Physician: Hakeem Nadir Habib</p>
+            <div className="border border-[#244f17] text-[#244f17] font-bold p-1.5 rounded">
+              Clinic Stamp & Signature
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </div>
+  );
+};

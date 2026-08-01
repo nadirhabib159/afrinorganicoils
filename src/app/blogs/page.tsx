@@ -1,0 +1,128 @@
+'use client';
+
+import React, { useState, useEffect } from 'react';
+import Link from 'next/link';
+import { useLocale } from '@/context/LocaleContext';
+import { FileText, Calendar, User } from 'lucide-react';
+
+export default function BlogsPage() {
+  const { locale, t } = useLocale();
+  const isUrdu = locale === 'ur';
+
+  const [blogs, setBlogs] = useState<any[]>([]);
+
+  useEffect(() => {
+    fetch('/api/admin/data')
+      .then(res => res.json())
+      .then(data => {
+        if (data.success && data.blogs && data.blogs.length > 0) {
+          setBlogs(data.blogs);
+        } else {
+          setBlogs(dummyBlogs);
+        }
+      })
+      .catch(() => setBlogs(dummyBlogs));
+  }, []);
+
+  const dummyBlogs = [
+    {
+      id: '1',
+      title_en: 'Benefits & Identification of Pure Sidr (Berry) Honey',
+      title_ur: 'خالص بیری کے شہد کے فوائد اور شناخت کا طریقہ',
+      excerpt_en: 'Sidr honey harvested from natural wild Sidr trees possesses immense antibacterial and therapeutic properties for liver and immune health.',
+      excerpt_ur: 'شہد کی مکھیاں جب سدر (بیری) کے پھولوں سے رس حاصل کرتی ہیں تو اس میں شفا کے بے شمار خزانے جمع ہو جاتے ہیں۔۔۔',
+      category: 'Herbal Remedies',
+      published_at: '31 July 2026',
+      author: 'Hakeem Nadir Habib',
+      image_url: 'https://images.unsplash.com/photo-1587049352847-4a222e784d38?auto=format&fit=crop&w=600&q=80'
+    },
+    {
+      id: '2',
+      title_en: '100% Unani Treatment for Nerve Weakness & Fatigue',
+      title_ur: 'اعصابی کمزوری اور سستی کا 100% یونانی علاج',
+      excerpt_en: 'Classical Unani preparations combining saffron, marwareed, and amber provide vital restoration to brain and muscular endurance.',
+      excerpt_ur: 'زعفران، مروارید اور عنبر کے کلاسیکی ملاپ سے تیار کردہ خمیرہ جات جسمانی توانائی کی بحالی کا اہم ذریعہ ہیں۔۔۔',
+      category: 'Unani Formulations',
+      published_at: '28 July 2026',
+      author: 'Hakeem Nadir Habib',
+      image_url: 'https://images.unsplash.com/photo-1608571423902-eed4a5ad8108?auto=format&fit=crop&w=600&q=80'
+    }
+  ];
+
+  return (
+    <div className="bg-[#f8f2e5] min-h-screen font-sans pb-16 notranslate" translate="no">
+      
+      {/* Hero Banner */}
+      <div className="bg-[#244f17] text-white py-12 px-4 sm:px-8 border-b-4 border-[#e1ad24] text-center shadow-lg">
+        <div className="max-w-4xl mx-auto space-y-3">
+          <div className="w-14 h-14 rounded-full bg-[#e1ad24] text-emerald-950 flex items-center justify-center mx-auto shadow-md">
+            <FileText className="w-8 h-8" />
+          </div>
+          <h1 className="text-3xl sm:text-4xl font-serif font-extrabold text-amber-300">
+            {isUrdu ? 'طبی مضامین و طبی رہنمائی' : 'Unani Health Blogs & Medical Articles'}
+          </h1>
+          <p className="text-emerald-100 text-xs sm:text-sm max-w-2xl mx-auto">
+            {isUrdu
+              ? 'صحت بخش روایتی یونانی نسخے، جڑی بوٹیوں کی معلومات اور پرہیز۔'
+              : 'Authentic herbal treatment guides, medicinal plant research, and natural wellness tips by senior Unani physicians.'}
+          </p>
+        </div>
+      </div>
+
+      {/* Main Blogs Grid */}
+      <div className="max-w-5xl mx-auto px-4 sm:px-8 py-10">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 items-stretch">
+          {blogs.map((post) => (
+            <article key={post.id} className="bg-white rounded-3xl overflow-hidden border border-emerald-900/10 shadow-lg hover:shadow-xl transition-all flex flex-col justify-between h-full">
+              
+              {/* Fixed Aspect Image Container */}
+              <div className="relative w-full h-48 sm:h-52 overflow-hidden bg-gray-100 shrink-0">
+                <img
+                  src={post.image_url || 'https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?auto=format&fit=crop&w=600&q=80'}
+                  alt={isUrdu ? post.title_ur : post.title_en}
+                  className="w-full h-full object-cover"
+                />
+                <div className="absolute top-3 left-3 bg-[#244f17] text-amber-300 px-3 py-1 rounded-full text-[10px] font-extrabold shadow">
+                  {post.category || 'Unani Health'}
+                </div>
+              </div>
+
+              {/* Content Body */}
+              <div className="p-6 space-y-3 flex-1 flex flex-col justify-between">
+                <div className="space-y-2">
+                  <div className="flex items-center gap-3 text-[11px] text-gray-500 font-semibold">
+                    <span className="flex items-center gap-1">
+                      <Calendar className="w-3.5 h-3.5 text-[#244f17]" />
+                      {new Date(post.created_at || Date.now()).toLocaleDateString()}
+                    </span>
+                    <span>•</span>
+                    <span className="flex items-center gap-1">
+                      <User className="w-3.5 h-3.5 text-[#244f17]" />
+                      {post.author || 'Hakeem Nadir Habib'}
+                    </span>
+                  </div>
+
+                  <h2 className="font-serif font-extrabold text-lg text-gray-900 leading-snug">
+                    {isUrdu ? post.title_ur : post.title_en}
+                  </h2>
+
+                  <p className="text-xs text-gray-600 leading-relaxed line-clamp-3">
+                    {isUrdu ? post.excerpt_ur || post.content_ur : post.excerpt_en || post.content_en}
+                  </p>
+                </div>
+
+                <div className="pt-3 border-t">
+                  <button className="text-xs font-bold text-[#244f17] hover:underline flex items-center gap-1 cursor-pointer">
+                    <span>{isUrdu ? 'مضمون پڑھیں ←' : 'Read Article →'}</span>
+                  </button>
+                </div>
+              </div>
+
+            </article>
+          ))}
+        </div>
+      </div>
+
+    </div>
+  );
+}

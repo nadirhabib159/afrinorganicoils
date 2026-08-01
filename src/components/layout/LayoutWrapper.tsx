@@ -1,0 +1,30 @@
+'use client';
+
+import React from 'react';
+import { LocaleProvider } from '@/context/LocaleContext';
+import { CartProvider } from '@/context/CartContext';
+import { SettingsProvider } from '@/context/SettingsContext';
+import { Header } from '@/components/layout/Header';
+import { Footer } from '@/components/layout/Footer';
+import { FloatingWhatsApp } from '@/components/common/FloatingWhatsApp';
+import { usePathname } from 'next/navigation';
+
+export function LayoutWrapper({ children }: { children: React.ReactNode }) {
+  const pathname = usePathname();
+  const isAdmin = pathname?.startsWith('/admin');
+
+  return (
+    <LocaleProvider>
+      <SettingsProvider>
+        <CartProvider>
+          <div className="flex flex-col min-h-screen">
+            {!isAdmin && <Header />}
+            <main className="flex-1">{children}</main>
+            {!isAdmin && <Footer />}
+            {!isAdmin && <FloatingWhatsApp />}
+          </div>
+        </CartProvider>
+      </SettingsProvider>
+    </LocaleProvider>
+  );
+}
