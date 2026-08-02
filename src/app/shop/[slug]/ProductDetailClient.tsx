@@ -245,9 +245,9 @@ export const ProductDetailClient: React.FC<ProductDetailClientProps> = ({ produc
           </div>
 
           <div className="text-sm text-gray-700 leading-relaxed pt-2">
-            {activeTab === 'desc' && <p>{desc || 'Pure Unani herbal medicine crafted with authentic traditional procedures.'}</p>}
-            {activeTab === 'benefits' && <p>{benefits || 'Promotes physical energy, nervous system strength, and overall vitality.'}</p>}
-            {activeTab === 'usage' && <p>{usage || 'Take as recommended by physician, usually twice daily with warm milk or water.'}</p>}
+            {activeTab === 'desc' && <p>{desc || product.description_ur || product.description_en}</p>}
+            {activeTab === 'benefits' && <p>{benefits || product.benefits_ur || product.benefits_en}</p>}
+            {activeTab === 'usage' && <p>{usage || product.usage_ur || product.usage_en}</p>}
           </div>
 
           {/* Medical Disclaimer Banner */}
