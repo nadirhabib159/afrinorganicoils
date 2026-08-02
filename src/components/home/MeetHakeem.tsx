@@ -19,15 +19,15 @@ export const MeetHakeem: React.FC<MeetHakeemProps> = ({ practitioners }) => {
         
         <div className="text-center max-w-2xl mx-auto space-y-1.5">
           <span className="text-[10px] sm:text-xs font-bold text-[#456f1c] uppercase tracking-widest">
-            {locale === 'ur' ? 'ہمارے ماہر معالجین' : 'Expert Unani Physicians'}
+            {locale === 'ur' ? 'ہمارے ماہر معالجین' : 'Expert Qanoon Mufrad Azaa Physicians'}
           </span>
           <h2 className="text-xl sm:text-3xl font-serif font-bold text-[#163c22]">
             {locale === 'ur' ? 'یٰسین دواخانہ کے اطباء کرام' : 'Meet Our Hakeem Practitioners'}
           </h2>
           <p className="text-[11px] sm:text-sm text-gray-600">
             {locale === 'ur'
-              ? 'قدیم یونانی روایات اور جدید طبی سائنسی بصیرت کے امین اطباء کرام۔'
-              : 'Dedicated Unani physicians carrying forward nearly a century of healing excellence.'
+              ? 'قانون مفرد اعضاء کی روایات اور سائنسی بصیرت کے امین اطباء کرام دنیا پور۔'
+              : 'Dedicated physicians carrying forward nearly 70 years of Qanoon Mufrad Azaa healing excellence.'
             }
           </p>
         </div>

@@ -195,8 +195,8 @@ export default function ContactPage() {
                 <Phone className="w-5 h-5 text-[#e1ad24] shrink-0 mt-0.5" />
                 <div className="space-y-0.5">
                   <span className="font-bold text-amber-300 block">{isUrdu ? 'فون و واٹس ایپ' : 'Phone & WhatsApp'}</span>
-                  <p className="text-emerald-100 font-mono font-bold">{settings.company_phone}</p>
-                  <p className="text-emerald-100 font-mono font-bold">+{settings.whatsapp_number}</p>
+                  <p className="text-emerald-100 font-mono font-bold">0344-7014392 (Order Helpline)</p>
+                  <p className="text-emerald-100 font-mono font-bold">0301-4185965 (Hakeem Tahir Yaseen)</p>
                 </div>
               </div>
 

@@ -14,9 +14,9 @@ interface LocaleContextType {
 const translations: Record<string, Record<Locale, string>> = {
   // Navigation & General
   site_title: { en: 'Yaseen Dawa Khana Dunyapur', ur: 'یٰسین دواخانہ دنیا پور' },
-  guarantee: { en: '100% Pure Unani & Natural Remedies', ur: '100% خالص قدرتی یونانی ادویات' },
+  guarantee: { en: '100% Pure Qanoon Mufrad Azaa Remedies', ur: '100% خالص قدرتی قانون مفرد اعضاء ادویات' },
   browse_categories: { en: 'Browse Categories', ur: 'تمام شعبہ جات' },
-  search_placeholder: { en: 'Search Unani medicines, books, health tonics...', ur: 'ادویات، کتب، یا نسخہ جات تلاش کریں...' },
+  search_placeholder: { en: 'Search Qanoon Mufrad Azaa medicines, books, health tonics...', ur: 'ادویات، کتب، یا نسخہ جات تلاش کریں...' },
   nav_home: { en: 'Home', ur: 'صفحہ اول' },
   nav_shop: { en: 'Shop Remedies', ur: 'طبی نسخہ جات' },
   nav_books: { en: 'Hikmat Books', ur: 'کتبِ حکمت' },
@@ -29,13 +29,13 @@ const translations: Record<string, Record<Locale, string>> = {
 
   // Hero Section
   hero_title: { en: 'Yaseen Dawa Khana Dunyapur', ur: 'یٰسین دواخانہ دنیا پور' },
-  hero_subtitle: { en: '100% Pure Unani Herbal Remedies & Classical Prescriptions Since 1929', ur: '1929 سے قائم شدہ 100% خالص یونانی ادویات و مجربات' },
+  hero_subtitle: { en: '100% Pure Qanoon Mufrad Azaa Herbal Remedies & Prescriptions Since 1957', ur: '1957 سے قائم شدہ 100% خالص قانون مفرد اعضاء ادویات و مجربات' },
   hero_cta_shop: { en: 'Explore All Remedies', ur: 'خالص ادویات دیکھیں' },
   hero_cta_consult: { en: 'Book Clinic Appointment', ur: 'حکیم صاحب سے مشورہ کریں' },
   contact_hakeem: { en: 'Contact Hakeem', ur: 'حکیم صاحب سے رابطہ کریں' },
   explore_books: { en: 'Explore Books', ur: 'کتبِ حکمت دیکھیں' },
-  purity_comparison: { en: 'Pure Unani vs Commercial Substitutes', ur: 'خالص یونانی بمقابلہ عام کیمیائی مصنوعات' },
-  purity_subtitle: { en: 'Discover how 100% natural Unani formulations compare against artificial commercial substitutes.', ur: 'جانئے کہ 100% خالص یونانی ادویات اور بازار کی کیمیائی ادویات میں کیا بنیادی فرق ہے۔' },
+  purity_comparison: { en: 'Qanoon Mufrad Azaa vs Commercial Substitutes', ur: 'خالص قانون مفرد اعضاء بمقابلہ عام کیمیائی مصنوعات' },
+  purity_subtitle: { en: 'Discover how 100% natural Qanoon Mufrad Azaa formulations compare against artificial commercial substitutes.', ur: 'جانئے کہ 100% خالص قانون مفرد اعضاء ادویات اور بازار کی کیمیائی ادویات میں کیا بنیادی فرق ہے۔' },
 
   // Buttons & Labels
   add_to_cart: { en: 'Add to Cart', ur: 'کارٹ میں شامل کریں' },
@@ -46,16 +46,16 @@ const translations: Record<string, Record<Locale, string>> = {
   out_of_stock: { en: 'Out of Stock', ur: 'ختم ہو چکا ہے' },
 
   // Consultation Page
-  consult_page_title: { en: 'Online Unani Medical Consultation', ur: 'آن لائن طبی مشورہ و دواخانہ اپائنٹمنٹ' },
-  consult_page_desc: { en: 'Fill out patient medical concerns below to consult directly with Hakeem Nadir Habib.', ur: 'براہِ راست حکیم صاحب سے طبی مشورہ یا دواخانہ میں معائنہ کے لیے نیچے فارم پر کریں۔' },
+  consult_page_title: { en: 'Online Qanoon Mufrad Azaa Medical Consultation', ur: 'آن لائن طبی مشورہ و دواخانہ اپائنٹمنٹ' },
+  consult_page_desc: { en: 'Fill out patient medical concerns below to consult directly with Hakeem Muhammad Tahir Yaseen.', ur: 'براہِ راست حکیم صاحب سے طبی مشورہ یا دواخانہ میں معائنہ کے لیے نیچے فارم پر کریں۔' },
 
   // Books Page
   books_page_title: { en: 'Hikmat Literature & Biaz-e-Sulemani Books', ur: 'کتبِ حکمت و بیاضِ سلیمانی نایاب نسخہ جات' },
-  books_page_desc: { en: 'Authentic classical Unani literature containing thousands of tested medical prescriptions.', ur: 'یونانی طب کے نادر و نایاب مجربات اور نسخہ جات پر مشتمل مستند کتب حاصل کریں۔' },
+  books_page_desc: { en: 'Authentic classical Qanoon Mufrad Azaa literature containing thousands of tested medical prescriptions.', ur: 'قانون مفرد اعضاء کے نادر و نایاب مجربات اور نسخہ جات پر مشتمل مستند کتب حاصل کریں۔' },
 
   // Blogs & Videos Pages
-  blogs_page_title: { en: 'Unani Health Blogs & Medical Articles', ur: 'صحت کے بلاگز و طبی مضامین' },
-  videos_page_title: { en: 'Unani Video Lectures & Guidance', ur: 'یونانی طب ویڈیو لیکچرز و رہنما ویڈیوز' },
+  blogs_page_title: { en: 'Qanoon Mufrad Azaa Health Blogs & Medical Articles', ur: 'صحت کے بلاگز و طبی مضامین' },
+  videos_page_title: { en: 'Qanoon Mufrad Azaa Video Lectures & Guidance', ur: 'قانون مفرد اعضاء ویڈیو لیکچرز و رہنما ویڈیوز' },
 };
 
 const LocaleContext = createContext<LocaleContextType | undefined>(undefined);

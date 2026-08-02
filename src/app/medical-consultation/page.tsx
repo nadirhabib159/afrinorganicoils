@@ -59,12 +59,12 @@ export default function MedicalConsultationPage() {
             <Stethoscope className="w-9 h-9" />
           </div>
           <h1 className="text-3xl sm:text-4xl font-serif font-extrabold text-amber-300">
-            {isUrdu ? 'حکیم نادر حبیب سے طبی مشورہ' : 'Consultation with Hakeem Nadir Habib'}
+            {isUrdu ? 'حکیم محمد طاہر یاسین سے طبی مشورہ' : 'Consultation with Hakeem Muhammad Tahir Yaseen'}
           </h1>
           <p className="text-emerald-100 text-sm sm:text-base font-medium">
             {isUrdu
               ? 'یٰسین دواخانہ دنیا پور میں آن لائن یا بالمشافہ طبی معائنہ کے لیے اپنا وقت بک کریں۔'
-              : 'Book your online or in-person Unani medical consultation at Yaseen Dawa Khana Dunyapur.'}
+              : 'Book your online or in-person Qanoon Mufrad Azaa medical consultation at Yaseen Dawa Khana Dunyapur.'}
           </p>
         </div>
       </div>

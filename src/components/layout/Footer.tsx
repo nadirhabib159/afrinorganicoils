@@ -32,21 +32,21 @@ export function Footer() {
                 {isUrdu ? 'یٰسین دواخانہ دنیا پور' : 'Yaseen Dawa Khana Dunyapur'}
               </h3>
               <p className="text-[10px] text-emerald-200">
-                {isUrdu ? '1929 سے قائم شدہ خالص یونانی دواخانہ' : 'Unani Herbal Remedies Since 1929'}
+                {isUrdu ? '1957 سے قائم شدہ قانون مفرد اعضاء دواخانہ' : 'Qanoon Mufrad Azaa Remedies Since 1957'}
               </p>
             </div>
           </div>
 
           <p className="text-emerald-100/80 text-[11px] sm:text-xs leading-relaxed">
             {isUrdu
-              ? '1929 سے قائم شدہ دنیا پور، پنجاب کا معتبر ترین یونانی دواخانہ۔ ہم 100% خالص قدرتی جڑی بوٹیوں سے تیار کردہ ادویات فراہم کرتے ہیں۔'
-              : 'Established in 1929, Dunyapur’s premier Unani medicine institution providing pure organic herbal formulations nationwide.'}
+              ? '1957 سے قائم شدہ دنیا پور، پنجاب کا معتبر ترین قانون مفرد اعضاء دواخانہ۔ ہم 100% خالص قدرتی جڑی بوٹیوں سے تیار کردہ ادویات فراہم کرتے ہیں۔'
+              : 'Established in 1957, Dunyapur’s premier Qanoon Mufrad Azaa medicine institution providing pure organic herbal formulations nationwide.'}
           </p>
 
           <div className="pt-1">
             <span className="inline-flex items-center gap-1.5 bg-[#244f17] text-[#e1ad24] px-2.5 py-1 rounded-full font-bold text-[10px] sm:text-[11px] border border-[#e1ad24]/40">
               <ShieldCheck className="w-3.5 h-3.5 text-amber-300 shrink-0" />
-              <span>GMP & ISO Certified Natural Formulations</span>
+              <span>GMP Certified Natural Formulations (1957)</span>
             </span>
           </div>
         </div>
@@ -73,7 +73,7 @@ export function Footer() {
           <ul className="space-y-1.5 text-emerald-100/90 text-[11px] sm:text-xs font-medium">
             <li><Link href="/faq" className="hover:text-amber-300 transition-colors">{t('nav_faq')}</Link></li>
             <li><Link href="/contact" className="hover:text-amber-300 transition-colors">{t('nav_contact')}</Link></li>
-            <li><a href={`https://wa.me/${settings.whatsapp_number}`} target="_blank" rel="noreferrer" className="hover:text-amber-300 transition-colors">WhatsApp Helpdesk</a></li>
+            <li><a href={`https://wa.me/923447014392`} target="_blank" rel="noreferrer" className="hover:text-amber-300 transition-colors">WhatsApp Helpdesk</a></li>
             <li><span className="text-emerald-100/60">Shipping Policy</span></li>
             <li><span className="text-emerald-100/60">Terms & Conditions</span></li>
           </ul>
@@ -88,17 +88,17 @@ export function Footer() {
           <div className="space-y-2 text-emerald-100/90 text-[11px] sm:text-xs font-medium">
             <div className="flex items-start gap-2">
               <MapPin className="w-3.5 h-3.5 text-[#e1ad24] shrink-0 mt-0.5" />
-              <span>{settings.company_address}</span>
+              <span>Main Bazar, Dunyapur, District Lodhran, Punjab, Pakistan</span>
             </div>
 
             <div className="flex items-center gap-2 font-mono">
               <Phone className="w-3.5 h-3.5 text-[#e1ad24] shrink-0" />
-              <a href={`tel:${settings.company_phone}`} className="hover:underline">{settings.company_phone}</a>
+              <a href="tel:03447014392" className="hover:underline">0344-7014392</a>
             </div>
 
-            <div className="flex items-center gap-2">
-              <Mail className="w-3.5 h-3.5 text-[#e1ad24] shrink-0" />
-              <span>info@yaseendawakhana.com</span>
+            <div className="flex items-center gap-2 font-mono">
+              <Phone className="w-3.5 h-3.5 text-[#e1ad24] shrink-0" />
+              <a href="tel:03014185965" className="hover:underline">0301-4185965 (Hakeem Tahir Yaseen)</a>
             </div>
           </div>
 
@@ -120,7 +120,7 @@ export function Footer() {
       <div className="bg-[#122c0b] text-emerald-100/70 py-3 px-4 sm:px-6 text-[10px] sm:text-[11px] border-t border-emerald-900 flex flex-wrap items-center justify-between gap-3">
         
         <div>
-          © {new Date().getFullYear()} {settings.company_name}. All Rights Reserved.
+          © {new Date().getFullYear()} {settings.company_name || 'Yaseen Dawa Khana Dunyapur'}. All Rights Reserved (Since 1957).
         </div>
 
         <button

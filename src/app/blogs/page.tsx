@@ -33,18 +33,18 @@ export default function BlogsPage() {
       excerpt_ur: 'شہد کی مکھیاں جب سدر (بیری) کے پھولوں سے رس حاصل کرتی ہیں تو اس میں شفا کے بے شمار خزانے جمع ہو جاتے ہیں۔۔۔',
       category: 'Herbal Remedies',
       published_at: '31 July 2026',
-      author: 'Hakeem Nadir Habib',
+      author: 'Hakeem Muhammad Tahir Yaseen',
       image_url: 'https://images.unsplash.com/photo-1587049352847-4a222e784d38?auto=format&fit=crop&w=600&q=80'
     },
     {
       id: '2',
-      title_en: '100% Unani Treatment for Nerve Weakness & Fatigue',
-      title_ur: 'اعصابی کمزوری اور سستی کا 100% یونانی علاج',
-      excerpt_en: 'Classical Unani preparations combining saffron, marwareed, and amber provide vital restoration to brain and muscular endurance.',
+      title_en: '100% Qanoon Mufrad Azaa Treatment for Nerve Weakness & Fatigue',
+      title_ur: 'اعصابی کمزوری اور سستی کا 100% قانون مفرد اعضاء علاج',
+      excerpt_en: 'Classical formulations combining saffron, marwareed, and amber provide vital restoration to brain and muscular endurance.',
       excerpt_ur: 'زعفران، مروارید اور عنبر کے کلاسیکی ملاپ سے تیار کردہ خمیرہ جات جسمانی توانائی کی بحالی کا اہم ذریعہ ہیں۔۔۔',
-      category: 'Unani Formulations',
+      category: 'Qanoon Mufrad Azaa',
       published_at: '28 July 2026',
-      author: 'Hakeem Nadir Habib',
+      author: 'Hakeem Muhammad Tahir Yaseen',
       image_url: 'https://images.unsplash.com/photo-1608571423902-eed4a5ad8108?auto=format&fit=crop&w=600&q=80'
     }
   ];
@@ -59,12 +59,12 @@ export default function BlogsPage() {
             <FileText className="w-8 h-8" />
           </div>
           <h1 className="text-3xl sm:text-4xl font-serif font-extrabold text-amber-300">
-            {isUrdu ? 'طبی مضامین و طبی رہنمائی' : 'Unani Health Blogs & Medical Articles'}
+            {isUrdu ? 'طبی مضامین و طبی رہنمائی' : 'Qanoon Mufrad Azaa Health Blogs & Medical Articles'}
           </h1>
           <p className="text-emerald-100 text-xs sm:text-sm max-w-2xl mx-auto">
             {isUrdu
-              ? 'صحت بخش روایتی یونانی نسخے، جڑی بوٹیوں کی معلومات اور پرہیز۔'
-              : 'Authentic herbal treatment guides, medicinal plant research, and natural wellness tips by senior Unani physicians.'}
+              ? 'صحت بخش روایتی قانون مفرد اعضاء نسخے، جڑی بوٹیوں کی معلومات اور پرہیز۔'
+              : 'Authentic herbal treatment guides, medicinal plant research, and natural wellness tips by senior physicians.'}
           </p>
         </div>
       </div>
@@ -83,7 +83,7 @@ export default function BlogsPage() {
                   className="w-full h-full object-cover"
                 />
                 <div className="absolute top-3 left-3 bg-[#244f17] text-amber-300 px-3 py-1 rounded-full text-[10px] font-extrabold shadow">
-                  {post.category || 'Unani Health'}
+                  {post.category || 'Qanoon Mufrad Azaa'}
                 </div>
               </div>
 
@@ -98,7 +98,7 @@ export default function BlogsPage() {
                     <span>•</span>
                     <span className="flex items-center gap-1">
                       <User className="w-3.5 h-3.5 text-[#244f17]" />
-                      {post.author || 'Hakeem Nadir Habib'}
+                      {post.author || 'Hakeem Muhammad Tahir Yaseen'}
                     </span>
                   </div>
 

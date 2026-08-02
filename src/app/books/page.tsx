@@ -37,8 +37,8 @@ export default function BooksPage() {
           </h1>
           <p className="text-emerald-100 text-xs sm:text-sm max-w-2xl mx-auto">
             {isUrdu
-              ? 'رسالہ مجربات، طب یونانی، بیاض سلیمانی اور قرابادین کا نایاب مجموعہ۔ نایاب کتب گھر بیٹھے بذریعہ ڈاک حاصل کریں۔'
-              : 'Rare Unani medicine classics, Biaz-e-Sulemani volume collections, and authentic herbal medical guides.'}
+              ? 'رسالہ مجربات، قانون مفرد اعضاء، بیاض سلیمانی اور قرابادین کا نایاب مجموعہ۔ نایاب کتب گھر بیٹھے بذریعہ ڈاک حاصل کریں۔'
+              : 'Rare Qanoon Mufrad Azaa medicine classics, Biaz-e-Sulemani volume collections, and authentic herbal medical guides.'}
           </p>
         </div>
       </div>

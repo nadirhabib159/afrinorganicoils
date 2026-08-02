@@ -229,8 +229,8 @@ function ShopContent({ initialProducts, categories }: ShopClientProps) {
           </h1>
           <p className="text-xs sm:text-sm text-emerald-100 max-w-xl">
             {locale === 'ur' 
-              ? '100% خالص قدرتی اجزاء سے تیار کردہ معجونات، خمیرہ جات، اور بیری کا شہد پورے پاکستان میں۔'
-              : 'Browse our complete catalog of classical Unani herbal medicines, Sidr honey, and natural health tonics.'
+              ? '100% خالص قدرتی اجزاء سے تیار کردہ قانون مفرد اعضاء معجونات، خمیرہ جات، اور بیری کا شہد پورے پاکستان میں۔'
+              : 'Browse our complete catalog of classical Qanoon Mufrad Azaa herbal medicines, Sidr honey, and natural health tonics.'
             }
           </p>
         </div>

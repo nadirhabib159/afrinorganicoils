@@ -47,7 +47,7 @@ export const PurityComparison: React.FC = () => {
                 </li>
                 <li className="flex items-start gap-1.5">
                   <CheckCircle2 className="w-3.5 h-3.5 text-emerald-700 shrink-0 mt-0.5" />
-                  <span>{locale === 'ur' ? '1929 سے آزمودہ یونانی نسخے' : 'Time-tested since 1929'}</span>
+                  <span>{locale === 'ur' ? '1957 سے آزمودہ قانون مفرد اعضاء نسخے' : 'Time-tested Qanoon Mufrad Azaa since 1957'}</span>
                 </li>
               </ul>
             </div>
@@ -67,12 +67,12 @@ export const PurityComparison: React.FC = () => {
             <div className="relative z-10 space-y-3">
               <Sparkles className="w-10 h-10 text-amber-300 mx-auto" />
               <h4 className="text-2xl font-serif font-bold text-amber-300">
-                {locale === 'ur' ? 'طبی شفایابی کا قدیم راز' : 'The Essence of Unani Healing'}
+                {locale === 'ur' ? 'قانون مفرد اعضاء کا قدیم راز' : 'The Essence of Qanoon Mufrad Azaa'}
               </h4>
               <p className="text-xs text-emerald-100 max-w-xs mx-auto">
                 {locale === 'ur' 
-                  ? 'جڑی بوٹیوں کی قدرتی توازن سے جسم کی اصل توانائی بحال ہوتی ہے۔'
-                  : 'Natural herbs restore bodily equilibrium without disrupting organic immunity.'
+                  ? 'اعضائے مفردہ کے قدرتی توازن سے جسم کی اصل توانائی بحال ہوتی ہے۔'
+                  : 'Natural organ-system herbs restore bodily equilibrium without side effects.'
                 }
               </p>
             </div>

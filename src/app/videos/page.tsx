@@ -27,8 +27,8 @@ export default function VideosPage() {
   const dummyVideos = [
     {
       id: '1',
-      title_en: 'Easy Recipe & Testing Method for Identifying Pure Sidr Honey - Hakeem Nadir Habib',
-      title_ur: 'خالص بیری کا شہد پہچاننے کی آسان ترکیب - حکیم نادر حبیب',
+      title_en: 'Easy Recipe & Testing Method for Identifying Pure Sidr Honey - Hakeem Muhammad Tahir Yaseen',
+      title_ur: 'خالص بیری کا شہد پہچاننے کی آسان ترکیب - حکیم محمد طاہر یاسین',
       video_id: 'dQw4w9WgXcQ',
       video_url: 'https://www.youtube.com/embed/dQw4w9WgXcQ'
     },
@@ -51,12 +51,12 @@ export default function VideosPage() {
             <Video className="w-8 h-8" />
           </div>
           <h1 className="text-3xl sm:text-4xl font-serif font-extrabold text-amber-300">
-            {isUrdu ? 'طبی ویڈیوز اور رہنما بیانات' : 'Unani Video Lectures & Guidance'}
+            {isUrdu ? 'طبی ویڈیوز اور رہنما بیانات' : 'Qanoon Mufrad Azaa Video Lectures & Guidance'}
           </h1>
           <p className="text-emerald-100 text-xs sm:text-sm max-w-2xl mx-auto">
             {isUrdu
-              ? 'حکیم صاحب کے طبی بیانات اور یونانی ادویات کی تیاری کے مستند ولاگز۔'
-              : 'Authentic video lectures, herbal formulation guides, and health vlogs by Hakeem Nadir Habib.'}
+              ? 'حکیم صاحب کے طبی بیانات اور قانون مفرد اعضاء ادویات کی تیاری کے مستند ولاگز۔'
+              : 'Authentic video lectures, herbal formulation guides, and health vlogs by Hakeem Muhammad Tahir Yaseen.'}
           </p>
         </div>
       </div>

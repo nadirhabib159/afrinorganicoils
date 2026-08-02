@@ -18,7 +18,7 @@ export const Hero: React.FC = () => {
           
           <div className="inline-flex items-center gap-2 bg-[#e1ad24] text-emerald-950 font-extrabold px-3 py-1 rounded-full text-[11px] shadow-md">
             <Sparkles className="w-3.5 h-3.5 text-emerald-950" />
-            <span>{locale === 'ur' ? 'یٰسین دواخانہ دنیا پور - قدامی یونانی علاج' : 'Yaseen Dawa Khana Dunyapur'}</span>
+            <span>{locale === 'ur' ? 'یٰسین دواخانہ دنیا پور - قانون مفرد اعضاء' : 'Yaseen Dawa Khana Dunyapur'}</span>
           </div>
 
           <h1 className="text-2xl sm:text-5xl lg:text-6xl font-extrabold font-serif tracking-tight leading-tight text-white drop-shadow">
@@ -37,8 +37,8 @@ export const Hero: React.FC = () => {
 
           <p className="text-emerald-100 text-xs sm:text-base max-w-xl mx-auto lg:mx-0 leading-relaxed">
             {locale === 'ur' 
-              ? 'یٰسین دواخانہ دنیا پور 1929 سے خالص بیری کا شہد، مقویِ اعصاب معجونات، خمیرہ جات اور کتبِ حکمت کا ضامن۔ پورے پاکستان میں ہوم ڈلیوری۔'
-              : 'Pure Unani herbal medicines, wild Sidr honey, brain & heart tonics, and classical Hikmat literature crafted with nearly 100 years of clinical excellence.'
+              ? 'یٰسین دواخانہ دنیا پور 1957 سے خالص بیری کا شہد، مقویِ اعصاب معجونات، خمیرہ جات اور قانون مفرد اعضاء کتبِ حکمت کا ضامن۔ پورے پاکستان میں ہوم ڈلیوری۔'
+              : 'Pure Qanoon Mufrad Azaa herbal medicines, wild Sidr honey, brain & heart tonics, and classical Hikmat literature crafted since 1957.'
             }
           </p>
 
@@ -47,7 +47,7 @@ export const Hero: React.FC = () => {
               href="/shop"
               className="bg-[#e1ad24] hover:bg-amber-400 text-emerald-950 px-5 py-3 sm:px-7 sm:py-3.5 rounded-xl font-extrabold text-xs sm:text-sm shadow-xl flex items-center justify-center gap-2 transition-all cursor-pointer"
             >
-              <span>{locale === 'ur' ? 'ابھی آن لائن آرڈر کریں' : 'Shop Unani Medicines'}</span>
+              <span>{locale === 'ur' ? 'ابھی آن لائن آرڈر کریں' : 'Shop Remedies'}</span>
               <ArrowRight className="w-4 h-4" />
             </Link>
 
@@ -66,11 +66,11 @@ export const Hero: React.FC = () => {
             </div>
             <div className="bg-emerald-900/50 backdrop-blur border border-emerald-700/60 py-2 px-2.5 rounded-full flex items-center justify-center gap-1 shadow-sm">
               <Sparkles className="w-3.5 h-3.5 text-amber-300 shrink-0" />
-              <span className="truncate">{locale === 'ur' ? 'روایتی یونانی نسخے' : 'Unani Formula'}</span>
+              <span className="truncate">{locale === 'ur' ? 'قانون مفرد اعضاء نسخے' : 'Qanoon Mufrad Azaa'}</span>
             </div>
             <div className="bg-emerald-900/50 backdrop-blur border border-emerald-700/60 py-2 px-2.5 rounded-full flex items-center justify-center gap-1 col-span-2 sm:col-span-1 shadow-sm">
               <Award className="w-3.5 h-3.5 text-amber-300 shrink-0" />
-              <span className="truncate">{locale === 'ur' ? '1929 سے قائم شدہ' : 'Since 1929'}</span>
+              <span className="truncate">{locale === 'ur' ? '1957 سے قائم شدہ' : 'Since 1957'}</span>
             </div>
           </div>
 
@@ -84,8 +84,8 @@ export const Hero: React.FC = () => {
               className="w-full h-full object-cover rounded-2xl shadow-xl transform hover:scale-105 transition-transform duration-500"
             />
             <div className="absolute -bottom-4 -left-4 bg-[#e1ad24] text-emerald-950 p-3 rounded-2xl shadow-xl font-serif font-extrabold text-center border-2 border-emerald-900">
-              <span className="block text-2xl leading-none">95+</span>
-              <span className="text-[10px] tracking-wider uppercase">{locale === 'ur' ? 'سالہ اعتمادی تاریخ' : 'Years of Trust'}</span>
+              <span className="block text-2xl leading-none">nearly 70</span>
+              <span className="text-[10px] tracking-wider uppercase">{locale === 'ur' ? 'سالہ اعتمادی تاریخ (1957)' : 'Years of Trust (1957)'}</span>
             </div>
           </div>
         </div>
