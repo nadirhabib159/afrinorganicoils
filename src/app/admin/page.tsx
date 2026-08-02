@@ -33,6 +33,7 @@ import {
   Sparkles,
   Phone,
   MessageCircle,
+  Truck,
   Printer
 } from 'lucide-react';
 
@@ -48,7 +49,7 @@ export default function AdminDashboardPage() {
   }, []);
 
   const [activeTab, setActiveTab] = useState<
-    'overview' | 'orders' | 'products' | 'categories' | 'books' | 'book_orders' | 'appointments' | 'inquiries' | 'blogs' | 'videos' | 'general' | 'analytics'
+    'overview' | 'orders' | 'products' | 'categories' | 'books' | 'book_orders' | 'appointments' | 'inquiries' | 'blogs' | 'videos' | 'delivery_locations' | 'general' | 'analytics'
   >('overview');
 
   // Master Data State
@@ -61,6 +62,7 @@ export default function AdminDashboardPage() {
   const [contacts, setContacts] = useState<any[]>([]);
   const [blogs, setBlogs] = useState<any[]>([]);
   const [videos, setVideos] = useState<any[]>([]);
+  const [deliveryLocations, setDeliveryLocations] = useState<any[]>([]);
   const [analytics, setAnalytics] = useState<any[]>([]);
 
   // General Contact Settings State
@@ -215,9 +217,76 @@ export default function AdminDashboardPage() {
     });
   };
 
+  const [showDeliveryModal, setShowDeliveryModal] = useState(false);
+  const [editingLocation, setEditingLocation] = useState<any | null>(null);
+  const [deliverySearchQuery, setDeliverySearchQuery] = useState('');
+  const [locationForm, setLocationForm] = useState({
+    city_name_en: '',
+    city_name_ur: '',
+    shipping_cost: 250,
+    is_active: true,
+    display_order: 50
+  });
+
+  const fetchDeliveryLocations = async () => {
+    try {
+      const res = await fetch('/api/admin/delivery-locations');
+      const data = await res.json();
+      if (data.success) {
+        setDeliveryLocations(data.locations || []);
+      }
+    } catch (err) {
+      console.error('Failed to fetch delivery locations', err);
+    }
+  };
+
+  const handleSaveLocation = async () => {
+    try {
+      const res = await fetch('/api/admin/delivery-locations', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          action: editingLocation ? 'update_location' : 'create_location',
+          id: editingLocation?.id,
+          location: locationForm
+        })
+      });
+      const data = await res.json();
+      if (data.success) {
+        showToast(editingLocation ? 'City shipping rate updated!' : 'New city delivery location added!');
+        setShowDeliveryModal(false);
+        fetchDeliveryLocations();
+      } else {
+        showToast(data.error || 'Failed to save city location', 'error');
+      }
+    } catch (err: any) {
+      showToast(err.message, 'error');
+    }
+  };
+
+  const handleDeleteLocation = (id: string, cityName: string) => {
+    askConfirmation('Delete Delivery Location', `Are you sure you want to delete ${cityName}?`, async () => {
+      try {
+        const res = await fetch('/api/admin/delivery-locations', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ action: 'delete_location', id })
+        });
+        const data = await res.json();
+        if (data.success) {
+          showToast('City location deleted');
+          fetchDeliveryLocations();
+        }
+      } catch (err: any) {
+        showToast(err.message, 'error');
+      }
+    });
+  };
+
   const fetchAdminData = async () => {
     setLoading(true);
     try {
+      fetchDeliveryLocations();
       const res = await fetch('/api/admin/data');
       const data = await res.json();
 
@@ -633,6 +702,12 @@ export default function AdminDashboardPage() {
             className={`px-4 py-2 rounded-xl transition-colors cursor-pointer ${activeTab === 'videos' ? 'bg-[#244f17] text-amber-300 shadow' : 'text-gray-600 hover:bg-gray-100'}`}
           >
             Videos Management ({videos.length})
+          </button>
+          <button
+            onClick={() => setActiveTab('delivery_locations')}
+            className={`px-4 py-2 rounded-xl transition-colors cursor-pointer ${activeTab === 'delivery_locations' ? 'bg-[#244f17] text-amber-300 shadow' : 'text-gray-600 hover:bg-gray-100'}`}
+          >
+            🚚 Delivery Locations ({deliveryLocations.length})
           </button>
           <button
             onClick={() => setActiveTab('general')}
@@ -1327,6 +1402,139 @@ export default function AdminDashboardPage() {
           </div>
         )}
 
+        {/* TAB: DELIVERY LOCATIONS */}
+        {activeTab === 'delivery_locations' && (
+          <div className="space-y-6">
+            <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 bg-white p-5 rounded-2xl border border-gray-200 shadow-sm">
+              <div>
+                <h3 className="font-serif font-bold text-lg text-gray-900 flex items-center gap-2">
+                  <span>🚚 Pakistan Delivery Locations & Shipping Rates</span>
+                  <span className="bg-[#244f17] text-amber-300 px-2.5 py-0.5 rounded-full text-xs font-sans">
+                    {deliveryLocations.length} Cities
+                  </span>
+                </h3>
+                <p className="text-xs text-gray-500 pt-1">
+                  Manage city-wise shipping charges across Pakistan. Shipping charges dynamically update at Checkout based on the customer's selected city.
+                </p>
+              </div>
+
+              <button
+                onClick={() => {
+                  setEditingLocation(null);
+                  setLocationForm({
+                    city_name_en: '',
+                    city_name_ur: '',
+                    shipping_cost: 250,
+                    is_active: true,
+                    display_order: deliveryLocations.length + 1
+                  });
+                  setShowDeliveryModal(true);
+                }}
+                className="bg-[#244f17] hover:bg-[#346d22] text-amber-300 px-4 py-2.5 rounded-xl font-bold text-xs flex items-center gap-2 shadow cursor-pointer shrink-0"
+              >
+                <Plus className="w-4 h-4" />
+                <span>+ Add City Location</span>
+              </button>
+            </div>
+
+            {/* Search Filter */}
+            <div className="bg-white p-4 rounded-2xl border border-gray-200 shadow-sm flex items-center gap-3">
+              <Search className="w-4 h-4 text-gray-400 shrink-0" />
+              <input
+                type="text"
+                placeholder="Search Pakistan city name (English or Urdu)..."
+                value={deliverySearchQuery}
+                onChange={(e) => setDeliverySearchQuery(e.target.value)}
+                className="w-full text-xs outline-none bg-transparent"
+              />
+              {deliverySearchQuery && (
+                <button
+                  onClick={() => setDeliverySearchQuery('')}
+                  className="text-xs text-gray-400 hover:text-gray-600 font-bold"
+                >
+                  Clear
+                </button>
+              )}
+            </div>
+
+            {/* Delivery Locations Table */}
+            <div className="bg-white rounded-2xl border border-gray-200 shadow-sm overflow-hidden text-xs">
+              <div className="overflow-x-auto">
+                <table className="w-full text-left border-collapse">
+                  <thead>
+                    <tr className="bg-gray-50 border-b border-gray-200 text-gray-600 font-bold uppercase text-[10px]">
+                      <th className="py-3 px-4">City Name (English)</th>
+                      <th className="py-3 px-4 text-right">شہر (Urdu)</th>
+                      <th className="py-3 px-4">Shipping Fee</th>
+                      <th className="py-3 px-4 text-center">Status</th>
+                      <th className="py-3 px-4 text-center">Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-gray-100 font-medium">
+                    {deliveryLocations
+                      .filter((loc) => {
+                        if (!deliverySearchQuery) return true;
+                        const q = deliverySearchQuery.toLowerCase();
+                        return (
+                          loc.city_name_en?.toLowerCase().includes(q) ||
+                          loc.city_name_ur?.includes(q)
+                        );
+                      })
+                      .map((loc) => (
+                        <tr key={loc.id} className="hover:bg-gray-50/80 transition-colors">
+                          <td className="py-3 px-4 font-bold text-gray-900">{loc.city_name_en}</td>
+                          <td className="py-3 px-4 text-right font-bold text-[#244f17]">{loc.city_name_ur}</td>
+                          <td className="py-3 px-4 font-extrabold font-serif text-[#244f17]">
+                            Rs. {Number(loc.shipping_cost).toLocaleString()}
+                          </td>
+                          <td className="py-3 px-4 text-center">
+                            <span
+                              className={`px-2.5 py-0.5 rounded-full text-[10px] font-extrabold ${
+                                loc.is_active !== false
+                                  ? 'bg-emerald-100 text-emerald-800'
+                                  : 'bg-rose-100 text-rose-800'
+                              }`}
+                            >
+                              {loc.is_active !== false ? 'Active' : 'Inactive'}
+                            </span>
+                          </td>
+                          <td className="py-3 px-4">
+                            <div className="flex items-center justify-center gap-2">
+                              <button
+                                onClick={() => {
+                                  setEditingLocation(loc);
+                                  setLocationForm({
+                                    city_name_en: loc.city_name_en,
+                                    city_name_ur: loc.city_name_ur,
+                                    shipping_cost: Number(loc.shipping_cost),
+                                    is_active: loc.is_active !== false,
+                                    display_order: loc.display_order || 50
+                                  });
+                                  setShowDeliveryModal(true);
+                                }}
+                                className="p-1.5 rounded-lg bg-emerald-50 text-[#244f17] hover:bg-emerald-100 cursor-pointer"
+                                title="Edit Shipping Rate"
+                              >
+                                <Edit className="w-3.5 h-3.5" />
+                              </button>
+                              <button
+                                onClick={() => handleDeleteLocation(loc.id, loc.city_name_en)}
+                                className="p-1.5 rounded-lg bg-rose-50 text-rose-600 hover:bg-rose-100 cursor-pointer"
+                                title="Delete City Location"
+                              >
+                                <Trash2 className="w-3.5 h-3.5" />
+                              </button>
+                            </div>
+                          </td>
+                        </tr>
+                      ))}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        )}
+
         {/* TAB 12: ANALYTICS */}
         {activeTab === 'analytics' && (
           <div className="bg-white p-6 rounded-2xl border border-gray-200 shadow-sm space-y-4 text-xs">
@@ -1721,6 +1929,95 @@ export default function AdminDashboardPage() {
               <div className="flex gap-2 pt-2">
                 <button type="button" onClick={() => setEditingBookOrder(null)} className="flex-1 bg-gray-200 py-2 rounded-xl font-bold cursor-pointer">Cancel</button>
                 <button type="submit" className="flex-1 bg-[#244f17] text-white py-2 rounded-xl font-bold cursor-pointer">Save Changes</button>
+              </div>
+            </form>
+          </div>
+        </div>
+      )}
+
+      {/* Delivery Location Add / Edit Modal */}
+      {showDeliveryModal && (
+        <div className="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+          <div className="bg-white rounded-3xl p-6 max-w-md w-full space-y-4 font-sans text-xs shadow-2xl">
+            <div className="flex justify-between items-center pb-2 border-b border-gray-100">
+              <h3 className="font-serif font-bold text-base text-gray-900 flex items-center gap-2">
+                <Truck className="w-5 h-5 text-[#244f17]" />
+                <span>{editingLocation ? 'Edit Delivery Location & Rate' : 'Add New Pakistan City Location'}</span>
+              </h3>
+              <button onClick={() => setShowDeliveryModal(false)} className="text-gray-400 hover:text-gray-600 font-bold">✕</button>
+            </div>
+
+            <form
+              onSubmit={(e) => {
+                e.preventDefault();
+                handleSaveLocation();
+              }}
+              className="space-y-3"
+            >
+              <div>
+                <label className="font-bold text-gray-700 block mb-1">City Name in English *</label>
+                <input
+                  type="text"
+                  placeholder="e.g. Lahore, Gujrat, Sahiwal..."
+                  required
+                  value={locationForm.city_name_en}
+                  onChange={(e) => setLocationForm({ ...locationForm, city_name_en: e.target.value })}
+                  className="w-full p-2.5 border rounded-xl font-medium outline-none focus:border-[#244f17]"
+                />
+              </div>
+
+              <div>
+                <label className="font-bold text-gray-700 block mb-1">شہر کا نام (Urdu) *</label>
+                <input
+                  type="text"
+                  placeholder="مثال: لاہور، گجرات، ساہیوال..."
+                  required
+                  value={locationForm.city_name_ur}
+                  onChange={(e) => setLocationForm({ ...locationForm, city_name_ur: e.target.value })}
+                  className="w-full p-2.5 border rounded-xl font-medium text-right outline-none focus:border-[#244f17]"
+                />
+              </div>
+
+              <div>
+                <label className="font-bold text-gray-700 block mb-1">Shipping Fee (PKR) *</label>
+                <input
+                  type="number"
+                  placeholder="250"
+                  required
+                  min={0}
+                  value={locationForm.shipping_cost}
+                  onChange={(e) => setLocationForm({ ...locationForm, shipping_cost: Number(e.target.value) })}
+                  className="w-full p-2.5 border rounded-xl font-serif font-bold text-[#244f17] outline-none focus:border-[#244f17]"
+                />
+              </div>
+
+              <div className="flex items-center gap-2 pt-1">
+                <input
+                  type="checkbox"
+                  id="loc_is_active"
+                  checked={locationForm.is_active}
+                  onChange={(e) => setLocationForm({ ...locationForm, is_active: e.target.checked })}
+                  className="w-4 h-4 accent-[#244f17] rounded cursor-pointer"
+                />
+                <label htmlFor="loc_is_active" className="font-bold text-gray-800 cursor-pointer">
+                  Active (Show in Checkout Dropdown)
+                </label>
+              </div>
+
+              <div className="flex gap-2 pt-3 border-t">
+                <button
+                  type="button"
+                  onClick={() => setShowDeliveryModal(false)}
+                  className="flex-1 bg-gray-100 hover:bg-gray-200 text-gray-700 py-2.5 rounded-xl font-bold transition-colors cursor-pointer"
+                >
+                  Cancel
+                </button>
+                <button
+                  type="submit"
+                  className="flex-1 bg-[#244f17] hover:bg-[#346d22] text-amber-300 py-2.5 rounded-xl font-bold transition-colors shadow cursor-pointer"
+                >
+                  {editingLocation ? 'Update Rate' : 'Add City Location'}
+                </button>
               </div>
             </form>
           </div>

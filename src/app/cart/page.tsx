@@ -118,15 +118,17 @@ export default function CartPage() {
                   <span>{t('subtotal')}:</span>
                   <span className="font-bold text-gray-900">Rs. {subtotal.toLocaleString()}</span>
                 </div>
-                <div className="flex justify-between">
-                  <span>{locale === 'ur' ? 'ڈلیوری فیس (پاکستان بھر میں):' : 'Estimated Shipping:'}</span>
-                  <span className="font-bold text-emerald-700">Rs. 250</span>
+                <div className="flex justify-between items-center text-xs">
+                  <span>{locale === 'ur' ? 'ڈلیوری چارجز (شہر کے مطابق):' : 'Delivery Charges:'}</span>
+                  <span className="font-bold text-emerald-800 text-[11px]">
+                    {locale === 'ur' ? 'چیک آؤٹ پر شہر کا انتخاب کریں' : 'Calculated at Checkout'}
+                  </span>
                 </div>
               </div>
 
               <div className="border-t border-gray-200 pt-3 flex justify-between items-baseline font-serif font-bold text-lg text-[#244f17]">
-                <span>{locale === 'ur' ? 'کل رقم:' : 'Total Amount:'}</span>
-                <span>Rs. {(subtotal + 250).toLocaleString()}</span>
+                <span>{locale === 'ur' ? 'اشیاء کی کل رقم:' : 'Products Subtotal:'}</span>
+                <span>Rs. {subtotal.toLocaleString()}</span>
               </div>
 
               <Link

@@ -12,19 +12,49 @@ export default function CheckoutPage() {
   const { locale, t } = useLocale();
 
   const [loading, setLoading] = useState(false);
+  const [deliveryLocations, setDeliveryLocations] = useState<any[]>([]);
+  const [selectedCityLoc, setSelectedCityLoc] = useState<any | null>(null);
+
   const [formData, setFormData] = useState({
     fullName: '',
     phone: '',
     email: '',
     province: 'Punjab',
-    city: 'Dunyapur',
+    city: 'Dunyapur (Local Clinic Desk)',
     address: '',
     notes: '',
     paymentMethod: 'cod'
   });
 
-  const shippingFee = subtotal > 3000 ? 0 : 250;
+  // Fetch Delivery Locations
+  React.useEffect(() => {
+    async function loadLocations() {
+      try {
+        const res = await fetch('/api/admin/delivery-locations');
+        const data = await res.json();
+        if (data.success && data.locations && data.locations.length > 0) {
+          setDeliveryLocations(data.locations);
+          const defaultLoc = data.locations.find((l: any) => l.city_name_en.includes('Dunyapur')) || data.locations[0];
+          setSelectedCityLoc(defaultLoc);
+          setFormData(prev => ({ ...prev, city: defaultLoc.city_name_en }));
+        }
+      } catch (err) {
+        console.error('Failed to load delivery locations', err);
+      }
+    }
+    loadLocations();
+  }, []);
+
+  const shippingFee = selectedCityLoc ? Number(selectedCityLoc.shipping_cost) : 250;
   const grandTotal = subtotal + shippingFee;
+
+  const handleCityChange = (cityNameEn: string) => {
+    const loc = deliveryLocations.find(l => l.city_name_en === cityNameEn);
+    if (loc) {
+      setSelectedCityLoc(loc);
+      setFormData(prev => ({ ...prev, city: loc.city_name_en }));
+    }
+  };
 
   const handleSubmitOrder = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -163,15 +193,23 @@ export default function CheckoutPage() {
               </div>
 
               <div>
-                <label className="font-bold text-gray-700 block mb-1">City (شہر) *</label>
-                <input
-                  type="text"
+                <label className="font-bold text-gray-700 block mb-1">
+                  {locale === 'ur' ? 'شہر منتخب کریں (ڈلیوری چارجز کے لیے) *' : 'Select City (for Delivery Rate) *'}
+                </label>
+                <select
                   required
                   value={formData.city}
-                  onChange={(e) => setFormData({ ...formData, city: e.target.value })}
-                  placeholder="e.g. Dunyapur, Multan, Lahore"
-                  className="w-full p-3 rounded-xl border border-gray-300 focus:outline-none focus:border-[#244f17]"
-                />
+                  onChange={(e) => handleCityChange(e.target.value)}
+                  className="w-full p-3 rounded-xl border border-gray-300 focus:outline-none focus:border-[#244f17] font-bold text-xs bg-emerald-50/50 text-[#163c22]"
+                >
+                  {deliveryLocations
+                    .filter(loc => loc.is_active !== false)
+                    .map(loc => (
+                      <option key={loc.id} value={loc.city_name_en}>
+                        {loc.city_name_en} ({loc.city_name_ur}) — Rs. {Number(loc.shipping_cost).toLocaleString()} Delivery
+                      </option>
+                    ))}
+                </select>
               </div>
             </div>
 
@@ -236,15 +274,20 @@ export default function CheckoutPage() {
 
               <div className="space-y-2 pt-2 border-t text-xs">
                 <div className="flex justify-between text-gray-600">
-                  <span>Subtotal:</span>
+                  <span>{locale === 'ur' ? 'اشیاء کی رقم:' : 'Products Subtotal:'}</span>
                   <span className="font-bold text-gray-900">Rs. {subtotal.toLocaleString()}</span>
                 </div>
                 <div className="flex justify-between text-gray-600">
-                  <span>Delivery Charge:</span>
-                  <span className="font-bold text-gray-900">{shippingFee === 0 ? 'FREE' : `Rs. ${shippingFee}`}</span>
+                  <span>
+                    {locale === 'ur' 
+                      ? `ڈلیوری فیس (${selectedCityLoc ? selectedCityLoc.city_name_ur : formData.city}):` 
+                      : `Delivery Fee (${selectedCityLoc ? selectedCityLoc.city_name_en : formData.city}):`
+                    }
+                  </span>
+                  <span className="font-bold text-[#244f17] font-serif">Rs. {shippingFee.toLocaleString()}</span>
                 </div>
                 <div className="flex justify-between text-base font-serif font-bold text-[#244f17] border-t pt-2">
-                  <span>Grand Total:</span>
+                  <span>{locale === 'ur' ? 'کل واجب الادا رقم:' : 'Grand Total:'}</span>
                   <span>Rs. {grandTotal.toLocaleString()}</span>
                 </div>
               </div>
