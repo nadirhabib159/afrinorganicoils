@@ -147,17 +147,19 @@ export const InvoiceModal: React.FC<InvoiceModalProps> = ({ order, companyDetail
           </div>
 
           <div className="flex justify-end pt-2">
-            <div className="w-64 space-y-1.5 text-xs">
+            <div className="w-72 space-y-1.5 text-xs">
               <div className="flex justify-between text-gray-600">
-                <span>Subtotal:</span>
+                <span>Products Subtotal:</span>
                 <span className="font-semibold text-gray-900">Rs. {subtotalVal.toLocaleString()}</span>
               </div>
               <div className="flex justify-between text-gray-600">
-                <span>Courier Delivery Cost:</span>
-                <span className="font-semibold text-gray-900">Rs. {shippingFee.toLocaleString()}</span>
+                <span>
+                  Delivery Charges ({(order as any).shipping_address?.city || (order as any).city || 'Standard Delivery'}):
+                </span>
+                <span className="font-bold text-[#244f17]">Rs. {shippingFee.toLocaleString()}</span>
               </div>
               <div className="flex justify-between text-sm font-serif font-bold text-[#244f17] border-t border-gray-300 pt-2">
-                <span>Total Amount:</span>
+                <span>Grand Total:</span>
                 <span>Rs. {grandTotal.toLocaleString()}</span>
               </div>
             </div>

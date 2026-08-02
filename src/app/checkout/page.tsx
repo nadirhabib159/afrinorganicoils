@@ -4,7 +4,7 @@ import React, { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { useCart } from '@/context/CartContext';
 import { useLocale } from '@/context/LocaleContext';
-import { ShieldCheck, Truck, CreditCard, Lock, CheckCircle2 } from 'lucide-react';
+import { ShieldCheck, Truck, CreditCard, Lock, CheckCircle2, MapPin, Search, ChevronDown } from 'lucide-react';
 
 export default function CheckoutPage() {
   const router = useRouter();
@@ -15,11 +15,15 @@ export default function CheckoutPage() {
   const [deliveryLocations, setDeliveryLocations] = useState<any[]>([]);
   const [selectedCityLoc, setSelectedCityLoc] = useState<any | null>(null);
 
+  const [showCityModal, setShowCityModal] = useState(false);
+  const [citySearchQuery, setCitySearchQuery] = useState('');
+  const [isCustomCity, setIsCustomCity] = useState(false);
+  const [customCityName, setCustomCityName] = useState('');
+
   const [formData, setFormData] = useState({
     fullName: '',
     phone: '',
     email: '',
-    province: 'Punjab',
     city: 'Dunyapur (Local Clinic Desk)',
     address: '',
     notes: '',
@@ -72,7 +76,7 @@ export default function CheckoutPage() {
           shipping_address: {
             full_name: formData.fullName,
             phone: formData.phone,
-            province: formData.province,
+            province: 'Pakistan',
             city: formData.city,
             address: formData.address,
             address_line_1: formData.address
@@ -176,41 +180,52 @@ export default function CheckoutPage() {
               />
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <div>
-                <label className="font-bold text-gray-700 block mb-1">Province (صوبہ)</label>
-                <select
-                  value={formData.province}
-                  onChange={(e) => setFormData({ ...formData, province: e.target.value })}
-                  className="w-full p-3 rounded-xl border border-gray-300 focus:outline-none focus:border-[#244f17] font-bold"
-                >
-                  <option value="Punjab">Punjab</option>
-                  <option value="Sindh">Sindh</option>
-                  <option value="KPK">Khyber Pakhtunkhwa</option>
-                  <option value="Balochistan">Balochistan</option>
-                  <option value="Islamabad">Islamabad Capital</option>
-                </select>
-              </div>
+            <div>
+              <label className="font-bold text-gray-700 block mb-1 text-xs">
+                {locale === 'ur' ? 'ڈلیوری شہر کا انتخاب کریں (تلاش کریں) *' : 'Select Delivery City (Click to Search 127+ Cities) *'}
+              </label>
+              
+              <button
+                type="button"
+                onClick={() => setShowCityModal(true)}
+                className="w-full p-3.5 rounded-xl border border-emerald-800/30 bg-emerald-50/50 hover:bg-emerald-100/50 text-left flex items-center justify-between transition-colors shadow-sm cursor-pointer"
+              >
+                <div className="flex items-center gap-2.5 overflow-hidden">
+                  <MapPin className="w-4 h-4 text-[#244f17] shrink-0" />
+                  <span className="font-bold text-xs text-[#163c22] truncate">
+                    {isCustomCity
+                      ? `📍 Custom Location: ${customCityName || 'Type your village/city below...'}`
+                      : `📍 ${selectedCityLoc?.city_name_en || formData.city} (${selectedCityLoc?.city_name_ur || ''}) — Rs. ${shippingFee} Shipping`}
+                  </span>
+                </div>
+                <ChevronDown className="w-4 h-4 text-emerald-800 shrink-0" />
+              </button>
 
-              <div>
-                <label className="font-bold text-gray-700 block mb-1">
-                  {locale === 'ur' ? 'شہر منتخب کریں (ڈلیوری چارجز کے لیے) *' : 'Select City (for Delivery Rate) *'}
-                </label>
-                <select
-                  required
-                  value={formData.city}
-                  onChange={(e) => handleCityChange(e.target.value)}
-                  className="w-full p-3 rounded-xl border border-gray-300 focus:outline-none focus:border-[#244f17] font-bold text-xs bg-emerald-50/50 text-[#163c22]"
-                >
-                  {deliveryLocations
-                    .filter(loc => loc.is_active !== false)
-                    .map(loc => (
-                      <option key={loc.id} value={loc.city_name_en}>
-                        {loc.city_name_en} ({loc.city_name_ur}) — Rs. {Number(loc.shipping_cost).toLocaleString()} Delivery
-                      </option>
-                    ))}
-                </select>
-              </div>
+              {/* Custom City Text Input Field */}
+              {isCustomCity && (
+                <div className="pt-3 space-y-2">
+                  <label className="font-bold text-gray-700 block text-xs">
+                    {locale === 'ur' ? 'اپنے شہر یا گاؤں کا نام درج کریں *' : 'Enter Your City / Village Name *'}
+                  </label>
+                  <input
+                    type="text"
+                    required
+                    value={customCityName}
+                    onChange={(e) => {
+                      setCustomCityName(e.target.value);
+                      setFormData(prev => ({ ...prev, city: `Custom Location: ${e.target.value}` }));
+                    }}
+                    placeholder="e.g. Chak 102 WB, Tehsil Dunyapur, District Lodhran..."
+                    className="w-full p-3 rounded-xl border border-amber-400 focus:outline-none focus:border-[#244f17] text-xs font-bold bg-amber-50/30"
+                  />
+                  <div className="p-3 bg-amber-50 rounded-xl border border-amber-200 text-[11px] text-amber-900 leading-tight">
+                    ℹ️ {locale === 'ur'
+                      ? 'نوٹ: غیر فہرست شدہ غیر معروف مقامات کے لیے ڈلیوری فیس کا حتمی تعین آرڈر موصول ہونے کے بعد ہماری ہیلپ لائن ٹیم کے ذریعے کیا جائے گا۔'
+                      : 'Note: Delivery charges for unlisted custom locations will be calculated & confirmed by our helpline team after order submission.'
+                    }
+                  </div>
+                </div>
+              )}
             </div>
 
             <div>
@@ -310,6 +325,117 @@ export default function CheckoutPage() {
         </form>
 
       </div>
+
+      {/* Searchable City Selector Modal */}
+      {showCityModal && (
+        <div className="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+          <div className="bg-white rounded-3xl p-5 max-w-lg w-full space-y-4 max-h-[85vh] flex flex-col shadow-2xl">
+            
+            {/* Header */}
+            <div className="flex justify-between items-center pb-2 border-b border-gray-100">
+              <h3 className="font-serif font-bold text-base text-gray-900 flex items-center gap-2">
+                <MapPin className="w-5 h-5 text-[#244f17]" />
+                <span>{locale === 'ur' ? 'ڈلیوری شہر منتخب کریں (127+ شہر)' : 'Select Delivery City (127+ Pakistan Cities)'}</span>
+              </h3>
+              <button
+                type="button"
+                onClick={() => setShowCityModal(false)}
+                className="text-gray-400 hover:text-gray-600 font-bold p-1 text-base cursor-pointer"
+              >
+                ✕
+              </button>
+            </div>
+
+            {/* Search Input */}
+            <div className="relative">
+              <Search className="w-4 h-4 text-gray-400 absolute left-3.5 top-3.5" />
+              <input
+                type="text"
+                placeholder={locale === 'ur' ? 'شہر کا نام تلاش کریں (مثال: لاہور، ملتان، دنیا پور)...' : 'Search city name (e.g. Lahore, Multan, Dunyapur)...'}
+                value={citySearchQuery}
+                onChange={(e) => setCitySearchQuery(e.target.value)}
+                className="w-full pl-10 pr-10 py-2.5 rounded-xl border border-gray-300 focus:outline-none focus:border-[#244f17] text-xs font-medium bg-gray-50 text-gray-900"
+              />
+              {citySearchQuery && (
+                <button
+                  type="button"
+                  onClick={() => setCitySearchQuery('')}
+                  className="absolute right-3 top-2.5 text-xs text-gray-400 hover:text-gray-600 font-bold"
+                >
+                  Clear
+                </button>
+              )}
+            </div>
+
+            {/* City List */}
+            <div className="overflow-y-auto flex-1 space-y-1.5 pr-1 divide-y divide-gray-100 text-xs">
+              
+              {/* Custom / Unlisted City Option */}
+              <button
+                type="button"
+                onClick={() => {
+                  setIsCustomCity(true);
+                  setShowCityModal(false);
+                }}
+                className="w-full p-3 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-950 font-bold flex items-center justify-between transition-colors border border-amber-200 text-left cursor-pointer"
+              >
+                <div className="space-y-0.5">
+                  <span className="block font-bold text-xs text-amber-900">
+                    ✨ {locale === 'ur' ? 'دیگر / غیر فہرست شدہ شہر یا گاؤں' : 'Other / Unlisted Custom Location'}
+                  </span>
+                  <span className="block text-[10px] text-amber-800 font-normal">
+                    {locale === 'ur' ? 'اگر آپ کا شہر لسٹ میں نہیں ہے تو خود درج کریں' : 'Click to manually enter your village / city name'}
+                  </span>
+                </div>
+                <span className="text-[10px] font-extrabold bg-amber-200 text-amber-900 px-2 py-0.5 rounded-full shrink-0">
+                  Helpline Rate
+                </span>
+              </button>
+
+              {deliveryLocations
+                .filter((loc) => {
+                  if (!citySearchQuery) return true;
+                  const q = citySearchQuery.toLowerCase();
+                  return (
+                    loc.city_name_en?.toLowerCase().includes(q) ||
+                    loc.city_name_ur?.includes(q)
+                  );
+                })
+                .map((loc) => {
+                  const isSelected = !isCustomCity && selectedCityLoc?.id === loc.id;
+                  return (
+                    <button
+                      key={loc.id}
+                      type="button"
+                      onClick={() => {
+                        setIsCustomCity(false);
+                        handleCityChange(loc.city_name_en);
+                        setShowCityModal(false);
+                      }}
+                      className={`w-full p-3 rounded-xl flex items-center justify-between transition-all cursor-pointer text-left ${
+                        isSelected
+                          ? 'bg-[#244f17] text-amber-300 font-bold shadow-md'
+                          : 'hover:bg-gray-100 text-gray-800'
+                      }`}
+                    >
+                      <div>
+                        <span className="font-bold block text-xs">{loc.city_name_en}</span>
+                        <span className={`text-[10px] ${isSelected ? 'text-emerald-100' : 'text-gray-500'}`}>{loc.city_name_ur}</span>
+                      </div>
+                      <span className={`text-xs font-extrabold font-serif px-2.5 py-1 rounded-full ${
+                        isSelected ? 'bg-amber-300 text-emerald-950' : 'bg-emerald-50 text-[#244f17]'
+                      }`}>
+                        Rs. {Number(loc.shipping_cost).toLocaleString()}
+                      </span>
+                    </button>
+                  );
+                })}
+            </div>
+
+          </div>
+        </div>
+      )}
+
     </div>
   );
 }
