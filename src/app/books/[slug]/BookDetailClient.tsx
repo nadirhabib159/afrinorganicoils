@@ -245,7 +245,7 @@ export function BookDetailClient({ book }: BookDetailClientProps) {
             {activeTab === 'description' && (
               <div className="space-y-3">
                 <p className="font-serif font-bold text-gray-900 text-sm">
-                  {book.description_ur || book.description_en || 'طبِ یونانی اور مجربات سلیمانی کا جامع 2-جلدی انسائیکلوپیڈیا۔'}
+                  {(isUrdu ? book.description_ur : book.description_en) || book.description_ur || book.description_en || 'طبِ یونانی اور مجربات سلیمانی کا جامع 2-جلدی انسائیکلوپیڈیا۔'}
                 </p>
               </div>
             )}
@@ -253,7 +253,7 @@ export function BookDetailClient({ book }: BookDetailClientProps) {
             {activeTab === 'benefits' && (
               <div className="space-y-3">
                 <p className="font-serif font-bold text-gray-900 text-sm">
-                  {book.highlights_ur || book.highlights_en || 'حکیم سلیمان صاحب کی 40 سالہ طبی تحقیق، طب یونانی اور مجربات سلیمانی پر مبنی مستند طبی مواد۔'}
+                  {(isUrdu ? book.highlights_ur : book.highlights_en) || book.highlights_ur || book.highlights_en || 'حکیم سلیمان صاحب کی 40 سالہ طبی تحقیق، طب یونانی اور مجربات سلیمانی پر مبنی مستند طبی مواد۔'}
                 </p>
               </div>
             )}
@@ -261,7 +261,7 @@ export function BookDetailClient({ book }: BookDetailClientProps) {
             {activeTab === 'usage' && (
               <div className="space-y-3">
                 <p className="font-serif font-bold text-gray-900 text-sm">
-                  {book.delivery_notes_ur || book.delivery_notes_en || 'پاکستان بھر میں محفوظ ہارڈ کاپی کی باحفاظت ڈلیوری ٹی سی ایس اور ٹی پی ایس کے ذریعے دستیاب ہے۔'}
+                  {(isUrdu ? book.delivery_notes_ur : book.delivery_notes_en) || book.delivery_notes_ur || book.delivery_notes_en || 'پاکستان بھر میں محفوظ ہارڈ کاپی کی باحفاظت ڈلیوری ٹی سی ایس اور ٹی پی ایس کے ذریعے دستیاب ہے۔'}
                 </p>
               </div>
             )}

@@ -2,6 +2,9 @@ import { getProductBySlug, getProducts } from '@/lib/db';
 import { ProductDetailClient } from './ProductDetailClient';
 import { notFound } from 'next/navigation';
 
+export const dynamic = 'force-dynamic';
+export const revalidate = 0;
+
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
   const product = await getProductBySlug(slug);
