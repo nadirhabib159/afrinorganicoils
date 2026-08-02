@@ -7,7 +7,7 @@ import { useLocale } from '@/context/LocaleContext';
 import { useCart } from '@/context/CartContext';
 import { useWishlist } from '@/context/WishlistContext';
 import { Product, Category } from '@/types/database';
-import { Star, Heart, ShoppingBag, Filter, ChevronRight, PhoneCall, ShieldCheck } from 'lucide-react';
+import { Star, Heart, ShoppingBag, Filter, ChevronRight, PhoneCall, ShieldCheck, X } from 'lucide-react';
 
 interface ShopClientProps {
   initialProducts: Product[];
@@ -33,6 +33,18 @@ function ShopContent({ initialProducts, categories }: ShopClientProps) {
     if (categoryParam) setSelectedCategory(categoryParam);
     if (searchParam) setSearchQuery(searchParam);
   }, [categoryParam, searchParam]);
+
+  // Lock body scroll on mobile when filter drawer modal is open
+  useEffect(() => {
+    if (mobileFilterOpen) {
+      document.body.style.overflow = 'hidden';
+    } else {
+      document.body.style.overflow = 'unset';
+    }
+    return () => {
+      document.body.style.overflow = 'unset';
+    };
+  }, [mobileFilterOpen]);
 
   // Dynamically compute actual product counts per category
   const categoryCounts = useMemo(() => {
@@ -80,6 +92,127 @@ function ShopContent({ initialProducts, categories }: ShopClientProps) {
     });
   }, [initialProducts, selectedCategory, maxPrice, sortBy, searchQuery]);
 
+  // Shared Filter Controls Component
+  const renderFilterInner = (isMobile: boolean = false) => (
+    <div className="space-y-6">
+      {/* Header */}
+      <div className="flex justify-between items-center pb-3 border-b border-gray-100">
+        <h3 className="font-serif font-bold text-base text-[#163c22] flex items-center gap-2">
+          <Filter className="w-4 h-4 text-[#456f1c]" />
+          <span>{locale === 'ur' ? 'فلٹرز (تلاش کریں)' : 'Filter Products'}</span>
+        </h3>
+        <div className="flex items-center gap-2">
+          {selectedCategory !== 'all' && (
+            <button 
+              onClick={() => {
+                setSelectedCategory('all');
+                if (isMobile) setMobileFilterOpen(false);
+              }} 
+              className="text-xs text-rose-600 font-semibold hover:underline cursor-pointer"
+            >
+              Clear
+            </button>
+          )}
+          {/* Prominent Red Cancel/Close (X) Button for Mobile Drawer */}
+          {isMobile && (
+            <button
+              onClick={() => setMobileFilterOpen(false)}
+              className="p-1.5 rounded-full bg-rose-50 text-rose-600 hover:bg-rose-100 transition-colors cursor-pointer"
+              title="Close Filter"
+            >
+              <X className="w-5 h-5" />
+            </button>
+          )}
+        </div>
+      </div>
+
+      {/* Search Input */}
+      <div className="space-y-1.5">
+        <label className="text-xs font-bold text-gray-700 block">
+          {locale === 'ur' ? 'تلاش کریں:' : 'Search:'}
+        </label>
+        <input
+          type="text"
+          value={searchQuery}
+          onChange={(e) => setSearchQuery(e.target.value)}
+          placeholder={t('search_placeholder')}
+          className="w-full text-xs p-2.5 rounded-lg border border-gray-300 focus:outline-none focus:border-[#456f1c]"
+        />
+      </div>
+
+      {/* Category Filter With Dynamic Live Product Counts */}
+      <div className="space-y-2">
+        <h4 className="text-xs font-bold text-gray-800 uppercase tracking-wider">
+          {t('browse_categories')}
+        </h4>
+        <div className="space-y-1 text-xs max-h-60 overflow-y-auto pr-1">
+          <button
+            onClick={() => {
+              setSelectedCategory('all');
+              if (isMobile) setMobileFilterOpen(false);
+            }}
+            className={`w-full text-left p-2 rounded-lg flex justify-between font-semibold transition-colors cursor-pointer ${selectedCategory === 'all' ? 'bg-[#e7eddc] text-[#244f17]' : 'hover:bg-gray-50 text-gray-700'}`}
+          >
+            <span>{locale === 'ur' ? 'تمام شعبہ جات' : 'All Categories'}</span>
+            <span className="font-bold">({initialProducts.length})</span>
+          </button>
+
+          {categories.map((cat) => {
+            const name = locale === 'ur' ? cat.name_ur : cat.name_en;
+            const slug = cat.slug_en;
+            const isSelected = selectedCategory === slug;
+            const liveCount = categoryCounts[slug] || 0;
+
+            return (
+              <button
+                key={cat.id}
+                onClick={() => {
+                  setSelectedCategory(slug);
+                  if (isMobile) setMobileFilterOpen(false);
+                }}
+                className={`w-full text-left p-2 rounded-lg flex justify-between font-semibold transition-colors cursor-pointer ${isSelected ? 'bg-[#e7eddc] text-[#244f17]' : 'hover:bg-gray-50 text-gray-700'}`}
+              >
+                <span className="line-clamp-1">{name}</span>
+                <span className="text-gray-500 font-bold">({liveCount})</span>
+              </button>
+            );
+          })}
+        </div>
+      </div>
+
+      {/* Price Range Filter */}
+      <div className="space-y-2 pt-3 border-t border-gray-100">
+        <div className="flex justify-between items-center text-xs font-bold text-gray-800">
+          <span>{locale === 'ur' ? 'زیادہ سے زیادہ قیمت:' : 'Max Price:'}</span>
+          <span className="text-[#244f17]">Rs. {maxPrice.toLocaleString()}</span>
+        </div>
+        <input
+          type="range"
+          min="500"
+          max="5000"
+          step="250"
+          value={maxPrice}
+          onChange={(e) => setMaxPrice(Number(e.target.value))}
+          className="w-full accent-[#244f17]"
+        />
+      </div>
+
+      {/* Help Contact Card */}
+      <div className="bg-[#f4edde] p-4 rounded-xl space-y-2 text-xs border border-amber-300">
+        <h5 className="font-bold text-gray-900 flex items-center gap-1.5">
+          <PhoneCall className="w-4 h-4 text-emerald-700" />
+          <span>{locale === 'ur' ? 'طبی مشورہ کے لیے:' : 'Need Expert Help?'}</span>
+        </h5>
+        <p className="text-gray-600 text-[11px]">
+          {locale === 'ur' ? 'حکیم صاحب سے دوا کے چناؤ کے لیے رابطہ کریں۔' : 'Speak directly with our senior physician.'}
+        </p>
+        <a href="tel:+923001234567" className="block font-bold text-[#244f17] hover:underline">
+          +92 300 1234567
+        </a>
+      </div>
+    </div>
+  );
+
   return (
     <div className="bg-[#f8f2e5] min-h-screen font-sans pb-16 notranslate" translate="no">
       
@@ -106,104 +239,19 @@ function ShopContent({ initialProducts, categories }: ShopClientProps) {
       {/* 2. Main Content Grid */}
       <div className="max-w-7xl mx-auto px-4 sm:px-8 py-8 grid grid-cols-1 lg:grid-cols-4 gap-8">
         
-        {/* Left Filter Sidebar */}
-        <aside className={`lg:block ${mobileFilterOpen ? 'block' : 'hidden'} space-y-6 bg-white p-5 rounded-2xl border border-emerald-900/10 shadow-sm h-fit sticky top-24`}>
-          
-          <div className="flex justify-between items-center pb-3 border-b border-gray-100">
-            <h3 className="font-serif font-bold text-base text-[#163c22] flex items-center gap-2">
-              <Filter className="w-4 h-4 text-[#456f1c]" />
-              <span>{locale === 'ur' ? 'فلٹرز (تلاش کریں)' : 'Filter Products'}</span>
-            </h3>
-            {selectedCategory !== 'all' && (
-              <button 
-                onClick={() => setSelectedCategory('all')} 
-                className="text-xs text-rose-600 font-semibold hover:underline"
-              >
-                Clear
-              </button>
-            )}
-          </div>
-
-          {/* Search Input */}
-          <div className="space-y-1.5">
-            <label className="text-xs font-bold text-gray-700 block">
-              {locale === 'ur' ? 'تلاش کریں:' : 'Search:'}
-            </label>
-            <input
-              type="text"
-              value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder={t('search_placeholder')}
-              className="w-full text-xs p-2.5 rounded-lg border border-gray-300 focus:outline-none focus:border-[#456f1c]"
-            />
-          </div>
-
-          {/* Category Filter With Dynamic Live Product Counts */}
-          <div className="space-y-2">
-            <h4 className="text-xs font-bold text-gray-800 uppercase tracking-wider">
-              {t('browse_categories')}
-            </h4>
-            <div className="space-y-1 text-xs max-h-60 overflow-y-auto pr-1">
-              <button
-                onClick={() => setSelectedCategory('all')}
-                className={`w-full text-left p-2 rounded-lg flex justify-between font-semibold transition-colors ${selectedCategory === 'all' ? 'bg-[#e7eddc] text-[#244f17]' : 'hover:bg-gray-50 text-gray-700'}`}
-              >
-                <span>{locale === 'ur' ? 'تمام شعبہ جات' : 'All Categories'}</span>
-                <span className="font-bold">({initialProducts.length})</span>
-              </button>
-
-              {categories.map((cat) => {
-                const name = locale === 'ur' ? cat.name_ur : cat.name_en;
-                const slug = cat.slug_en;
-                const isSelected = selectedCategory === slug;
-                const liveCount = categoryCounts[slug] || 0;
-
-                return (
-                  <button
-                    key={cat.id}
-                    onClick={() => setSelectedCategory(slug)}
-                    className={`w-full text-left p-2 rounded-lg flex justify-between font-semibold transition-colors ${isSelected ? 'bg-[#e7eddc] text-[#244f17]' : 'hover:bg-gray-50 text-gray-700'}`}
-                  >
-                    <span className="line-clamp-1">{name}</span>
-                    <span className="text-gray-500 font-bold">({liveCount})</span>
-                  </button>
-                );
-              })}
-            </div>
-          </div>
-
-          {/* Price Range Filter */}
-          <div className="space-y-2 pt-3 border-t border-gray-100">
-            <div className="flex justify-between items-center text-xs font-bold text-gray-800">
-              <span>{locale === 'ur' ? 'زیادہ سے زیادہ قیمت:' : 'Max Price:'}</span>
-              <span className="text-[#244f17]">Rs. {maxPrice.toLocaleString()}</span>
-            </div>
-            <input
-              type="range"
-              min="500"
-              max="5000"
-              step="250"
-              value={maxPrice}
-              onChange={(e) => setMaxPrice(Number(e.target.value))}
-              className="w-full accent-[#244f17]"
-            />
-          </div>
-
-          {/* Help Contact Card */}
-          <div className="bg-[#f4edde] p-4 rounded-xl space-y-2 text-xs border border-amber-300">
-            <h5 className="font-bold text-gray-900 flex items-center gap-1.5">
-              <PhoneCall className="w-4 h-4 text-emerald-700" />
-              <span>{locale === 'ur' ? 'طبی مشورہ کے لیے:' : 'Need Expert Help?'}</span>
-            </h5>
-            <p className="text-gray-600 text-[11px]">
-              {locale === 'ur' ? 'حکیم صاحب سے دوا کے چناؤ کے لیے رابطہ کریں۔' : 'Speak directly with our senior physician.'}
-            </p>
-            <a href="tel:+923001234567" className="block font-bold text-[#244f17] hover:underline">
-              +92 300 1234567
-            </a>
-          </div>
-
+        {/* Desktop Sidebar (Only visible on large screens lg:block) */}
+        <aside className="hidden lg:block bg-white p-5 rounded-2xl border border-emerald-900/10 shadow-sm h-fit sticky top-24">
+          {renderFilterInner(false)}
         </aside>
+
+        {/* Mobile Filter Modal Drawer (Only visible when mobileFilterOpen is true) */}
+        {mobileFilterOpen && (
+          <div className="lg:hidden fixed inset-0 bg-black/60 backdrop-blur-sm z-50 flex items-center justify-center p-4 overflow-y-auto">
+            <div className="bg-white rounded-3xl p-6 max-w-sm w-full space-y-5 shadow-2xl border border-emerald-900/20 max-h-[90vh] overflow-y-auto">
+              {renderFilterInner(true)}
+            </div>
+          </div>
+        )}
 
         {/* Right Products Area */}
         <main className="lg:col-span-3 space-y-6">
@@ -211,11 +259,11 @@ function ShopContent({ initialProducts, categories }: ShopClientProps) {
           <div className="bg-white p-4 rounded-2xl border border-emerald-900/10 shadow-sm flex flex-col sm:flex-row justify-between items-center gap-4 text-xs font-semibold text-gray-700">
             <div className="flex items-center gap-2">
               <button
-                onClick={() => setMobileFilterOpen(!mobileFilterOpen)}
-                className="lg:hidden bg-gray-100 p-2 rounded-lg flex items-center gap-1 text-gray-900"
+                onClick={() => setMobileFilterOpen(true)}
+                className="lg:hidden bg-[#244f17] text-amber-300 px-3 py-2 rounded-xl flex items-center gap-1.5 font-bold shadow cursor-pointer"
               >
-                <Filter className="w-4 h-4" />
-                <span>Filters</span>
+                <Filter className="w-4 h-4 text-amber-300" />
+                <span>{locale === 'ur' ? 'فلٹرز' : 'Filter Products'}</span>
               </button>
               <span>{locale === 'ur' ? `کل ${filteredProducts.length} ادویات دستیاب ہیں` : `Showing ${filteredProducts.length} items`}</span>
             </div>
