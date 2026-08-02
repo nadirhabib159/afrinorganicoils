@@ -44,45 +44,45 @@ export default function BooksPage() {
       </div>
 
       {/* Main Books Grid */}
-      <div className="max-w-6xl mx-auto px-4 sm:px-8 py-10">
+      <div className="max-w-6xl mx-auto px-3 sm:px-8 py-6 sm:py-10">
         {loading ? (
           <div className="text-center py-12 text-gray-500 font-bold text-sm">
-            {isUrdu ? 'کتب حکمت اپلوڈ ہو رہی ہیں...' : 'Loading Unani Books...'}
+            {isUrdu ? 'کتب حکمت اپلوڈ ہو رہی ہیں...' : 'Loading Hikmat Books...'}
           </div>
         ) : (
-          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
+          <div className="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 gap-2.5 sm:gap-6">
             {books.map((b) => (
-              <div key={b.id} className="bg-white rounded-3xl p-5 border border-emerald-900/10 shadow-lg hover:shadow-xl transition-all flex flex-col justify-between space-y-4">
+              <div key={b.id} className="bg-white rounded-2xl sm:rounded-3xl p-2.5 sm:p-5 border border-emerald-900/10 shadow-md hover:shadow-xl transition-all flex flex-col justify-between space-y-2 sm:space-y-4">
                 
-                <div className="relative aspect-[3/4] bg-[#f8f2e5] rounded-2xl overflow-hidden border border-emerald-800/20">
+                <div className="relative aspect-[3/4] bg-[#f8f2e5] rounded-xl sm:rounded-2xl overflow-hidden border border-emerald-800/20">
                   <img src={b.image_url} alt={b.title_en} className="w-full h-full object-cover" />
-                  <div className="absolute top-2 left-2 bg-[#e1ad24] text-emerald-950 text-[10px] font-extrabold px-2.5 py-0.5 rounded-full shadow">
-                    {b.format || 'Physical Book'}
+                  <div className="absolute top-1.5 left-1.5 bg-[#e1ad24] text-emerald-950 text-[9px] sm:text-[10px] font-extrabold px-2 py-0.5 rounded-full shadow">
+                    {b.format || 'Book'}
                   </div>
                 </div>
 
-                <div className="space-y-1">
-                  <h3 className="font-serif font-bold text-base text-gray-900 line-clamp-2">
+                <div className="space-y-0.5 sm:space-y-1">
+                  <h3 className="font-serif font-bold text-xs sm:text-base text-gray-900 line-clamp-2 leading-tight">
                     {isUrdu ? b.title_ur : b.title_en}
                   </h3>
-                  <span className="text-[11px] text-gray-500 font-medium block">
+                  <span className="text-[10px] sm:text-[11px] text-gray-500 font-medium block truncate">
                     {isUrdu ? `مصنف: ${b.author_ur}` : `Author: ${b.author_en}`}
                   </span>
-                  <p className="text-xs text-gray-600 line-clamp-2 pt-1">
+                  <p className="text-xs text-gray-600 line-clamp-2 pt-1 hidden sm:block">
                     {isUrdu ? b.description_ur : (b.description_en || b.description_ur)}
                   </p>
                 </div>
 
-                <div className="pt-2 border-t flex items-center justify-between">
-                  <span className="font-serif font-extrabold text-lg text-[#244f17]">
+                <div className="pt-1.5 sm:pt-2 border-t flex items-center justify-between gap-1">
+                  <span className="font-serif font-extrabold text-xs sm:text-lg text-[#244f17] shrink-0">
                     Rs. {Number(b.price).toLocaleString()}
                   </span>
                   <Link
                     href={`/books/${b.slug_en || b.id}`}
-                    className="bg-[#244f17] hover:bg-[#456f1c] text-amber-300 px-3.5 py-2 rounded-xl text-xs font-bold flex items-center gap-1 shadow cursor-pointer"
+                    className="bg-[#244f17] hover:bg-[#456f1c] text-amber-300 px-2 py-1.5 sm:px-3.5 sm:py-2 rounded-lg sm:rounded-xl text-[10px] sm:text-xs font-bold flex items-center gap-1 shadow cursor-pointer text-center justify-center shrink-0"
                   >
-                    <BookOpen className="w-4 h-4 text-amber-300" />
-                    <span>{isUrdu ? 'تفصیلات اور آرڈر' : 'View Details & Order'}</span>
+                    <BookOpen className="w-3 h-3 sm:w-4 sm:h-4 text-amber-300 shrink-0" />
+                    <span>{isUrdu ? 'آرڈر' : 'Order'}</span>
                   </Link>
                 </div>
 
