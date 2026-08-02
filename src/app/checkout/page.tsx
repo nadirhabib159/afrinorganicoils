@@ -292,19 +292,37 @@ export default function CheckoutPage() {
                   <span>{locale === 'ur' ? 'اشیاء کی رقم:' : 'Products Subtotal:'}</span>
                   <span className="font-bold text-gray-900">Rs. {subtotal.toLocaleString()}</span>
                 </div>
-                <div className="flex justify-between text-gray-600">
-                  <span>
-                    {locale === 'ur' 
-                      ? `ڈلیوری فیس (${selectedCityLoc ? selectedCityLoc.city_name_ur : formData.city}):` 
-                      : `Delivery Fee (${selectedCityLoc ? selectedCityLoc.city_name_en : formData.city}):`
-                    }
-                  </span>
-                  <span className="font-bold text-[#244f17] font-serif">Rs. {shippingFee.toLocaleString()}</span>
-                </div>
-                <div className="flex justify-between text-base font-serif font-bold text-[#244f17] border-t pt-2">
-                  <span>{locale === 'ur' ? 'کل واجب الادا رقم:' : 'Grand Total:'}</span>
-                  <span>Rs. {grandTotal.toLocaleString()}</span>
-                </div>
+
+                {isCustomCity ? (
+                  <>
+                    <div className="flex justify-between text-gray-600">
+                      <span>{locale === 'ur' ? 'ڈلیوری فیس:' : 'Delivery Fee:'}</span>
+                      <span className="font-bold text-amber-800 text-[11px]">
+                        {locale === 'ur' ? 'ہیلپ لائن سے تصدیق کی جائے گی' : 'TBD by Helpline'}
+                      </span>
+                    </div>
+                    <div className="flex justify-between text-base font-serif font-bold text-[#244f17] border-t pt-2">
+                      <span>{locale === 'ur' ? 'کل واجب الادا رقم:' : 'Grand Total:'}</span>
+                      <span>Rs. {subtotal.toLocaleString()} <span className="text-[10px] font-sans font-normal text-amber-800 font-bold">(+ Delivery TBD)</span></span>
+                    </div>
+                  </>
+                ) : (
+                  <>
+                    <div className="flex justify-between text-gray-600">
+                      <span>
+                        {locale === 'ur' 
+                          ? `ڈلیوری فیس (${selectedCityLoc ? selectedCityLoc.city_name_ur : formData.city}):` 
+                          : `Delivery Fee (${selectedCityLoc ? selectedCityLoc.city_name_en : formData.city}):`
+                        }
+                      </span>
+                      <span className="font-bold text-[#244f17] font-serif">Rs. {shippingFee.toLocaleString()}</span>
+                    </div>
+                    <div className="flex justify-between text-base font-serif font-bold text-[#244f17] border-t pt-2">
+                      <span>{locale === 'ur' ? 'کل واجب الادا رقم:' : 'Grand Total:'}</span>
+                      <span>Rs. {grandTotal.toLocaleString()}</span>
+                    </div>
+                  </>
+                )}
               </div>
 
               <button
@@ -387,13 +405,11 @@ export default function CheckoutPage() {
                     {locale === 'ur' ? 'اگر آپ کا شہر لسٹ میں نہیں ہے تو خود درج کریں' : 'Click to manually enter your village / city name'}
                   </span>
                 </div>
-                <span className="text-[10px] font-extrabold bg-amber-200 text-amber-900 px-2 py-0.5 rounded-full shrink-0">
-                  Helpline Rate
-                </span>
               </button>
 
               {deliveryLocations
                 .filter((loc) => {
+                  if (loc.city_name_en?.includes('Other Pakistan Cities')) return false;
                   if (!citySearchQuery) return true;
                   const q = citySearchQuery.toLowerCase();
                   return (
