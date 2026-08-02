@@ -74,6 +74,16 @@ export function BookDetailClient({ book }: BookDetailClientProps) {
     router.push('/checkout');
   };
 
+  const getCleanText = (str?: string | null) => {
+    if (!str) return null;
+    const trimmed = str.trim();
+    return trimmed.length > 0 ? trimmed : null;
+  };
+
+  const bookDesc = getCleanText(isUrdu ? book.description_ur : book.description_en) || getCleanText(book.description_ur) || getCleanText(book.description_en);
+  const bookHighlights = getCleanText(isUrdu ? book.highlights_ur : book.highlights_en) || getCleanText(book.highlights_ur) || getCleanText(book.highlights_en);
+  const bookDelivery = getCleanText(isUrdu ? book.delivery_notes_ur : book.delivery_notes_en) || getCleanText(book.delivery_notes_ur) || getCleanText(book.delivery_notes_en);
+
   return (
     <div className="bg-[#f8f2e5] min-h-screen font-sans pb-16 notranslate" translate="no" dir={dir}>
       
@@ -154,9 +164,11 @@ export function BookDetailClient({ book }: BookDetailClientProps) {
             </div>
 
             {/* Short Summary */}
-            <p className="text-gray-600 leading-relaxed font-medium">
-              {book.description_ur || 'طبِ یونانی اور مجربات سلیمانی کا جامع 2-جلدی انسائیکلوپیڈیا۔'}
-            </p>
+            {bookDesc && (
+              <p className="text-gray-600 leading-relaxed font-medium">
+                {bookDesc}
+              </p>
+            )}
 
             {/* Quantity Selector Counter */}
             <div className="flex items-center gap-3 pt-2">
@@ -244,10 +256,8 @@ export function BookDetailClient({ book }: BookDetailClientProps) {
           <div className="text-xs text-gray-700 leading-relaxed font-medium">
             {activeTab === 'description' && (
               <div className="space-y-3">
-                {((isUrdu ? book.description_ur : book.description_en) || book.description_ur || book.description_en) ? (
-                  <p className="font-serif font-bold text-gray-900 text-sm">
-                    {(isUrdu ? book.description_ur : book.description_en) || book.description_ur || book.description_en}
-                  </p>
+                {bookDesc ? (
+                  <p className="font-serif font-bold text-gray-900 text-sm">{bookDesc}</p>
                 ) : (
                   <p className="text-gray-400 italic font-medium">{isUrdu ? 'تفصیلات درج نہیں کی گئیں۔' : 'No description provided.'}</p>
                 )}
@@ -256,10 +266,8 @@ export function BookDetailClient({ book }: BookDetailClientProps) {
 
             {activeTab === 'benefits' && (
               <div className="space-y-3">
-                {((isUrdu ? book.highlights_ur : book.highlights_en) || book.highlights_ur || book.highlights_en) ? (
-                  <p className="font-serif font-bold text-gray-900 text-sm">
-                    {(isUrdu ? book.highlights_ur : book.highlights_en) || book.highlights_ur || book.highlights_en}
-                  </p>
+                {bookHighlights ? (
+                  <p className="font-serif font-bold text-gray-900 text-sm">{bookHighlights}</p>
                 ) : (
                   <p className="text-gray-400 italic font-medium">{isUrdu ? 'کتاب کے نمایاں نکات درج نہیں کیے گئے۔' : 'No literature highlights specified.'}</p>
                 )}
@@ -268,10 +276,8 @@ export function BookDetailClient({ book }: BookDetailClientProps) {
 
             {activeTab === 'usage' && (
               <div className="space-y-3">
-                {((isUrdu ? book.delivery_notes_ur : book.delivery_notes_en) || book.delivery_notes_ur || book.delivery_notes_en) ? (
-                  <p className="font-serif font-bold text-gray-900 text-sm">
-                    {(isUrdu ? book.delivery_notes_ur : book.delivery_notes_en) || book.delivery_notes_ur || book.delivery_notes_en}
-                  </p>
+                {bookDelivery ? (
+                  <p className="font-serif font-bold text-gray-900 text-sm">{bookDelivery}</p>
                 ) : (
                   <p className="text-gray-400 italic font-medium">{isUrdu ? 'ڈلیوری کی تفصیلات درج نہیں کی گئیں۔' : 'No delivery notes specified.'}</p>
                 )}
