@@ -18,8 +18,14 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 
 export default async function BookDetailPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
+  const decoded = decodeURIComponent(slug).toLowerCase();
   const books = await getBooks();
-  const book = books.find(b => b.slug_en === slug || b.slug_ur === slug);
+  const book = books.find(b => 
+    b.id === slug || 
+    (b.slug_en && b.slug_en.toLowerCase() === decoded) || 
+    (b.slug_ur && b.slug_ur.toLowerCase() === decoded) ||
+    (b.title_en && b.title_en.toLowerCase().replace(/[^a-z0-9]+/g, '-') === decoded)
+  );
 
   if (!book) {
     if (books.length > 0) {

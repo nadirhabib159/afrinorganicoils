@@ -72,18 +72,21 @@ export async function getProducts(options?: {
 
 export async function getProductBySlug(slug: string): Promise<Product | null> {
   try {
+    const decoded = decodeURIComponent(slug).toLowerCase();
     const { data, error } = await supabaseAdmin
       .from('products')
       .select('*')
-      .or(`slug_en.eq.${slug},slug_ur.eq.${slug}`)
-      .single();
+      .or(`slug_en.eq.${decoded},slug_ur.eq.${decoded},id.eq.${slug}`)
+      .maybeSingle();
 
-    if (error || !data) {
-      const all = await getProducts();
-      return all.find(p => p.slug_en === slug || p.slug_ur === slug) || null;
-    }
+    if (data) return data as Product;
 
-    return data as Product;
+    const all = await getProducts();
+    return all.find(p => 
+      p.id === slug || 
+      (p.slug_en && p.slug_en.toLowerCase() === decoded) || 
+      (p.slug_ur && p.slug_ur.toLowerCase() === decoded)
+    ) || null;
   } catch (e) {
     console.error('Error fetching product by slug:', e);
     return null;
