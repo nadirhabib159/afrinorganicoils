@@ -31,12 +31,12 @@ export async function POST(req: Request) {
         category_slug: book.category_slug || 'classical-pharmacopoeia',
         format: book.format || 'Hardcover Book',
         image_url: book.image_url || 'https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?auto=format&fit=crop&w=600&q=80',
-        description_en: book.description_en || book.description_ur || '',
-        description_ur: book.description_ur || book.description_en || '',
-        highlights_en: book.highlights_en || book.highlights_ur || '',
-        highlights_ur: book.highlights_ur || book.highlights_en || '',
-        delivery_notes_en: book.delivery_notes_en || book.delivery_notes_ur || '',
-        delivery_notes_ur: book.delivery_notes_ur || book.delivery_notes_en || '',
+        description_en: book.description_en?.trim() || book.description_ur?.trim() || null,
+        description_ur: book.description_ur?.trim() || book.description_en?.trim() || null,
+        highlights_en: book.highlights_en?.trim() || book.highlights_ur?.trim() || null,
+        highlights_ur: book.highlights_ur?.trim() || book.highlights_en?.trim() || null,
+        delivery_notes_en: book.delivery_notes_en?.trim() || book.delivery_notes_ur?.trim() || null,
+        delivery_notes_ur: book.delivery_notes_ur?.trim() || book.delivery_notes_en?.trim() || null,
         gallery_urls: book.gallery_urls || [],
         created_at: new Date().toISOString()
       };
@@ -77,12 +77,12 @@ export async function POST(req: Request) {
           format: book.format || 'Hardcover Book',
           image_url: book.image_url,
           gallery_urls: book.gallery_urls || [],
-          description_en: book.description_en || book.description_ur || '',
-          description_ur: book.description_ur || book.description_en || '',
-          highlights_en: book.highlights_en || book.highlights_ur || '',
-          highlights_ur: book.highlights_ur || book.highlights_en || '',
-          delivery_notes_en: book.delivery_notes_en || book.delivery_notes_ur || '',
-          delivery_notes_ur: book.delivery_notes_ur || book.delivery_notes_en || ''
+          description_en: book.description_en?.trim() || book.description_ur?.trim() || null,
+          description_ur: book.description_ur?.trim() || book.description_en?.trim() || null,
+          highlights_en: book.highlights_en?.trim() || book.highlights_ur?.trim() || null,
+          highlights_ur: book.highlights_ur?.trim() || book.highlights_en?.trim() || null,
+          delivery_notes_en: book.delivery_notes_en?.trim() || book.delivery_notes_ur?.trim() || null,
+          delivery_notes_ur: book.delivery_notes_ur?.trim() || book.delivery_notes_en?.trim() || null
         })
         .eq('id', id)
         .select();
