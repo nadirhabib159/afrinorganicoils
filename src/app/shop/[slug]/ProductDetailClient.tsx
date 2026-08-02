@@ -29,12 +29,23 @@ export const ProductDetailClient: React.FC<ProductDetailClientProps> = ({ produc
   const usage = locale === 'ur' ? product.usage_ur : product.usage_en;
   const precautions = locale === 'ur' ? product.precautions_ur : product.precautions_en;
 
-  const price = product.sale_price || product.regular_price;
-  const hasSale = product.sale_price && product.sale_price < product.regular_price;
+  const [selectedVariant, setSelectedVariant] = useState<any>(
+    Array.isArray(product.variants) && product.variants.length > 0 ? product.variants[0] : null
+  );
+
+  const price = selectedVariant
+    ? Number(selectedVariant.sale_price || selectedVariant.regular_price)
+    : Number(product.sale_price || product.regular_price);
+
+  const regularPrice = selectedVariant
+    ? Number(selectedVariant.regular_price)
+    : Number(product.regular_price);
+
+  const hasSale = price < regularPrice;
   const inWishlist = isInWishlist(product.id);
 
   const handleBuyNow = () => {
-    addToCart(product, quantity);
+    addToCart(product, quantity, selectedVariant);
     router.push('/checkout');
   };
 
@@ -103,10 +114,42 @@ export const ProductDetailClient: React.FC<ProductDetailClientProps> = ({ produc
                 </span>
                 {hasSale && (
                   <span className="text-sm text-gray-400 line-through font-semibold">
-                    Rs. {product.regular_price.toLocaleString()}
+                    Rs. {regularPrice.toLocaleString()}
                   </span>
                 )}
               </div>
+
+              {/* Interactive Size & Weight Variants Selector */}
+              {Array.isArray(product.variants) && product.variants.length > 0 && (
+                <div className="space-y-2 pt-3 border-t border-gray-100">
+                  <label className="font-bold text-xs text-gray-800 block">
+                    {locale === 'ur' ? 'سائز یا وزن کے پیک کا انتخاب کریں (Select Size/Weight):' : 'Select Size & Weight Package:'}
+                  </label>
+                  <div className="flex flex-wrap gap-2">
+                    {product.variants.map((v: any, idx: number) => {
+                      const isSelected = selectedVariant?.title_en === v.title_en;
+                      const vPrice = Number(v.sale_price || v.regular_price);
+                      return (
+                        <button
+                          key={v.id || idx}
+                          type="button"
+                          onClick={() => setSelectedVariant(v)}
+                          className={`px-3.5 py-2 rounded-xl text-xs font-bold transition-all border cursor-pointer flex items-center gap-2 ${
+                            isSelected
+                              ? 'bg-[#244f17] text-amber-300 border-[#244f17] shadow-md scale-[1.02]'
+                              : 'bg-emerald-50/50 hover:bg-emerald-100/50 text-emerald-950 border-emerald-800/20'
+                          }`}
+                        >
+                          <span>{locale === 'ur' ? v.title_ur : v.title_en}</span>
+                          <span className={`text-[10px] font-extrabold px-2 py-0.5 rounded-full ${isSelected ? 'bg-amber-300 text-emerald-950' : 'bg-emerald-200/60 text-[#244f17]'}`}>
+                            Rs. {vPrice.toLocaleString()}
+                          </span>
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
+              )}
 
               <p className="text-xs sm:text-sm text-gray-600 leading-relaxed border-t border-b border-gray-100 py-3">
                 {product.short_description_ur || product.short_description_en}
@@ -138,7 +181,7 @@ export const ProductDetailClient: React.FC<ProductDetailClientProps> = ({ produc
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <button
-                  onClick={() => addToCart(product, quantity)}
+                  onClick={() => addToCart(product, quantity, selectedVariant)}
                   className="bg-[#244f17] hover:bg-[#456f1c] text-white py-3 rounded-xl font-bold text-sm flex items-center justify-center gap-2 transition-colors shadow cursor-pointer"
                 >
                   <ShoppingBag className="w-4 h-4 text-amber-300" />

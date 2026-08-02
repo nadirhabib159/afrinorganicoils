@@ -26,6 +26,7 @@ export async function POST(req: Request) {
           gallery_urls: product.gallery_urls || [],
           short_description_en: product.short_description_en,
           short_description_ur: product.short_description_ur,
+          variants: product.enable_variants ? (product.variants || []) : [],
           status: 'published'
         }
       ]).select().single();
@@ -46,7 +47,8 @@ export async function POST(req: Request) {
         image_url: product.image_url,
         gallery_urls: product.gallery_urls || [],
         short_description_en: product.short_description_en,
-        short_description_ur: product.short_description_ur
+        short_description_ur: product.short_description_ur,
+        variants: product.enable_variants ? (product.variants || []) : []
       }).eq('id', id).select().single();
 
       if (error) throw error;

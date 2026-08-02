@@ -124,18 +124,32 @@ export default function AdminDashboardPage() {
     gallery_urls: string[];
     short_description_en: string;
     short_description_ur: string;
+    enable_variants: boolean;
+    variants: Array<{
+      id: string;
+      title_en: string;
+      title_ur: string;
+      regular_price: number;
+      sale_price: number;
+    }>;
   }>({
     sku: '',
     name_en: '',
     name_ur: '',
-    regular_price: 1500,
-    sale_price: 1200,
+    regular_price: 500,
+    sale_price: 300,
     stock_quantity: 100,
     category_slug: 'general-wellness',
     image_url: 'https://images.unsplash.com/photo-1608571423902-eed4a5ad8108?auto=format&fit=crop&w=600&q=80',
     gallery_urls: [],
     short_description_en: '',
-    short_description_ur: ''
+    short_description_ur: '',
+    enable_variants: false,
+    variants: [
+      { id: 'v1', title_en: 'Small (50g)', title_ur: 'چھوٹا (50 گرام)', regular_price: 350, sale_price: 300 },
+      { id: 'v2', title_en: 'Medium (100g)', title_ur: 'درمیانہ (100 گرام)', regular_price: 650, sale_price: 550 },
+      { id: 'v3', title_en: 'Large (250g)', title_ur: 'بڑا (250 گرام)', regular_price: 1400, sale_price: 1200 }
+    ]
   });
 
   const [categoryForm, setCategoryForm] = useState({
@@ -151,21 +165,25 @@ export default function AdminDashboardPage() {
     author_en: string;
     author_ur: string;
     price: number;
+    sale_price: number;
     category_slug: string;
     format: string;
     image_url: string;
     gallery_urls: string[];
+    description_en: string;
     description_ur: string;
   }>({
     title_en: '',
     title_ur: '',
-    author_en: 'Hakeem Nadir Habib',
-    author_ur: 'حکیم نادر حبیب',
-    price: 1500,
+    author_en: 'Hakeem Muhammad Tahir Yaseen',
+    author_ur: 'حکیم محمد طاہر یاسین',
+    price: 500,
+    sale_price: 300,
     category_slug: 'classical-pharmacopoeia',
-    format: 'Physical Book',
+    format: 'Physical Hardcover',
     image_url: 'https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?auto=format&fit=crop&w=600&q=80',
     gallery_urls: [],
+    description_en: '',
     description_ur: ''
   });
 
@@ -876,14 +894,20 @@ export default function AdminDashboardPage() {
                     sku: `IS-PRD-${Date.now().toString().slice(-4)}`,
                     name_en: '',
                     name_ur: '',
-                    regular_price: 1500,
-                    sale_price: 1200,
+                    regular_price: 500,
+                    sale_price: 300,
                     stock_quantity: 100,
                     category_slug: categories[0]?.slug_en || 'general-wellness',
                     image_url: 'https://images.unsplash.com/photo-1608571423902-eed4a5ad8108?auto=format&fit=crop&w=600&q=80',
                     gallery_urls: [],
                     short_description_en: '',
-                    short_description_ur: ''
+                    short_description_ur: '',
+                    enable_variants: false,
+                    variants: [
+                      { id: 'v1', title_en: 'Small (50g)', title_ur: 'چھوٹا (50 گرام)', regular_price: 350, sale_price: 300 },
+                      { id: 'v2', title_en: 'Medium (100g)', title_ur: 'درمیانہ (100 گرام)', regular_price: 650, sale_price: 550 },
+                      { id: 'v3', title_en: 'Large (250g)', title_ur: 'بڑا (250 گرام)', regular_price: 1400, sale_price: 1200 }
+                    ]
                   });
                   setShowProductModal(true);
                 }}
@@ -907,6 +931,7 @@ export default function AdminDashboardPage() {
                     <button
                       onClick={() => {
                         setEditingProduct(p);
+                        const hasVariants = Array.isArray(p.variants) && p.variants.length > 0;
                         setProductForm({
                           sku: p.sku,
                           name_en: p.name_en,
@@ -918,7 +943,13 @@ export default function AdminDashboardPage() {
                           image_url: p.image_url,
                           gallery_urls: p.gallery_urls || [],
                           short_description_en: p.short_description_en || '',
-                          short_description_ur: p.short_description_ur || ''
+                          short_description_ur: p.short_description_ur || '',
+                          enable_variants: hasVariants,
+                          variants: hasVariants ? (p.variants as any) : [
+                            { id: 'v1', title_en: 'Small (50g)', title_ur: 'چھوٹا (50 گرام)', regular_price: 350, sale_price: 300 },
+                            { id: 'v2', title_en: 'Medium (100g)', title_ur: 'درمیانہ (100 گرام)', regular_price: 650, sale_price: 550 },
+                            { id: 'v3', title_en: 'Large (250g)', title_ur: 'بڑا (250 گرام)', regular_price: 1400, sale_price: 1200 }
+                          ]
                         });
                         setShowProductModal(true);
                       }}
@@ -980,13 +1011,15 @@ export default function AdminDashboardPage() {
                   setBookForm({
                     title_en: '',
                     title_ur: '',
-                    author_en: 'Hakeem Nadir Habib',
-                    author_ur: 'حکیم نادر حبیب',
-                    price: 1500,
+                    author_en: 'Hakeem Muhammad Tahir Yaseen',
+                    author_ur: 'حکیم محمد طاہر یاسین',
+                    price: 500,
+                    sale_price: 300,
                     category_slug: 'classical-pharmacopoeia',
-                    format: 'Physical Book',
+                    format: 'Physical Hardcover',
                     image_url: 'https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?auto=format&fit=crop&w=600&q=80',
                     gallery_urls: [],
+                    description_en: '',
                     description_ur: ''
                   });
                   setShowBookModal(true);
@@ -1016,10 +1049,12 @@ export default function AdminDashboardPage() {
                           author_en: b.author_en,
                           author_ur: b.author_ur,
                           price: b.price,
+                          sale_price: (b as any).sale_price || b.price,
                           category_slug: (b as any).category_slug || 'classical-pharmacopoeia',
-                          format: b.format,
+                          format: b.format || 'Physical Hardcover',
                           image_url: b.image_url || '',
                           gallery_urls: (b as any).gallery_urls || [],
+                          description_en: b.description_en || '',
                           description_ur: b.description_ur || ''
                         });
                         setShowBookModal(true);
@@ -1574,11 +1609,15 @@ export default function AdminDashboardPage() {
       {/* Product Upload / Edit Modal */}
       {showProductModal && (
         <div className="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 flex items-center justify-center p-4 overflow-y-auto">
-          <div className="bg-white rounded-3xl p-6 max-w-lg w-full space-y-4 font-sans text-xs max-h-[90vh] overflow-y-auto">
-            <h3 className="font-serif font-bold text-lg text-gray-900">{editingProduct ? 'Edit Product' : 'New Product'}</h3>
+          <div className="bg-white rounded-3xl p-6 max-w-xl w-full space-y-4 font-sans text-xs max-h-[90vh] overflow-y-auto shadow-2xl">
+            <div className="flex justify-between items-center pb-2 border-b border-gray-100">
+              <h3 className="font-serif font-bold text-lg text-gray-900">{editingProduct ? 'Edit Herbal Product' : 'Add New Herbal Remedy Product'}</h3>
+              <button onClick={() => setShowProductModal(false)} className="text-gray-400 hover:text-gray-600 font-bold p-1">✕</button>
+            </div>
+            
             <form onSubmit={handleSaveProduct} className="space-y-4">
               <div>
-                <label className="font-bold text-gray-700 block mb-1">Select Product Category (شعبہ) *</label>
+                <label className="font-bold text-gray-700 block mb-1 text-xs">Select Product Category (شعبہ) *</label>
                 <select
                   value={productForm.category_slug}
                   onChange={(e) => setProductForm({ ...productForm, category_slug: e.target.value })}
@@ -1592,73 +1631,217 @@ export default function AdminDashboardPage() {
                 </select>
               </div>
 
-              <div className="grid grid-cols-2 gap-2">
-                <input
-                  type="text"
-                  placeholder="Product SKU"
-                  required
-                  value={productForm.sku}
-                  onChange={(e) => setProductForm({ ...productForm, sku: e.target.value })}
-                  className="w-full p-2.5 border rounded-xl"
-                />
-                <input
-                  type="number"
-                  placeholder="Stock Quantity"
-                  value={productForm.stock_quantity}
-                  onChange={(e) => setProductForm({ ...productForm, stock_quantity: Number(e.target.value) })}
-                  className="w-full p-2.5 border rounded-xl"
+              <div className="grid grid-cols-2 gap-3">
+                <div>
+                  <label className="font-bold text-gray-700 block mb-1 text-xs">Product SKU Code *</label>
+                  <input
+                    type="text"
+                    required
+                    value={productForm.sku}
+                    onChange={(e) => setProductForm({ ...productForm, sku: e.target.value })}
+                    placeholder="e.g. IS-PRD-1024"
+                    className="w-full p-2.5 border border-gray-300 rounded-xl font-medium focus:border-[#244f17]"
+                  />
+                </div>
+                <div>
+                  <label className="font-bold text-gray-700 block mb-1 text-xs">Stock Quantity *</label>
+                  <input
+                    type="number"
+                    required
+                    value={productForm.stock_quantity}
+                    onChange={(e) => setProductForm({ ...productForm, stock_quantity: Number(e.target.value) })}
+                    className="w-full p-2.5 border border-gray-300 rounded-xl font-medium focus:border-[#244f17]"
+                  />
+                </div>
+              </div>
+
+              <div className="grid grid-cols-2 gap-3">
+                <div>
+                  <label className="font-bold text-gray-700 block mb-1 text-xs">Product Name (English) *</label>
+                  <input
+                    type="text"
+                    required
+                    value={productForm.name_en}
+                    onChange={(e) => setProductForm({ ...productForm, name_en: e.target.value })}
+                    placeholder="e.g. Sharbat Sadar 250ml"
+                    className="w-full p-2.5 border border-gray-300 rounded-xl font-medium focus:border-[#244f17]"
+                  />
+                </div>
+                <div>
+                  <label className="font-bold text-gray-700 block mb-1 text-xs">پروڈکٹ کا نام (Urdu) *</label>
+                  <input
+                    type="text"
+                    required
+                    value={productForm.name_ur}
+                    onChange={(e) => setProductForm({ ...productForm, name_ur: e.target.value })}
+                    placeholder="مثال: شربت صدر"
+                    className="w-full p-2.5 border border-gray-300 rounded-xl font-bold focus:border-[#244f17] text-right"
+                  />
+                </div>
+              </div>
+
+              <div className="grid grid-cols-2 gap-3">
+                <div>
+                  <label className="font-bold text-gray-700 block mb-1 text-xs">Regular Price (Rs.) *</label>
+                  <input
+                    type="number"
+                    required
+                    value={productForm.regular_price}
+                    onChange={(e) => setProductForm({ ...productForm, regular_price: Number(e.target.value) })}
+                    className="w-full p-2.5 border border-gray-300 rounded-xl font-bold focus:border-[#244f17]"
+                  />
+                </div>
+                <div>
+                  <label className="font-bold text-gray-700 block mb-1 text-xs">Sale Discount Price (Rs.)</label>
+                  <input
+                    type="number"
+                    value={productForm.sale_price}
+                    onChange={(e) => setProductForm({ ...productForm, sale_price: Number(e.target.value) })}
+                    className="w-full p-2.5 border border-gray-300 rounded-xl font-bold text-emerald-800 focus:border-[#244f17]"
+                  />
+                </div>
+              </div>
+
+              {/* PRODUCT VARIANTS BUILDER (S / M / L Packs & Weight Options) */}
+              <div className="p-4 bg-emerald-50/70 border border-emerald-200 rounded-2xl space-y-3">
+                <div className="flex items-center justify-between">
+                  <label className="font-bold text-emerald-950 flex items-center gap-2 cursor-pointer">
+                    <input
+                      type="checkbox"
+                      checked={productForm.enable_variants}
+                      onChange={(e) => setProductForm({ ...productForm, enable_variants: e.target.checked })}
+                      className="w-4 h-4 rounded text-[#244f17]"
+                    />
+                    <span>Enable Size & Weight Variants (Small / Medium / Large Sizes)</span>
+                  </label>
+                  {productForm.enable_variants && (
+                    <button
+                      type="button"
+                      onClick={() => setProductForm(prev => ({
+                        ...prev,
+                        variants: [
+                          ...prev.variants,
+                          { id: `v_${Date.now()}`, title_en: 'Extra Pack (500g)', title_ur: 'بڑا پیک (500 گرام)', regular_price: 1500, sale_price: 1300 }
+                        ]
+                      }))}
+                      className="bg-[#244f17] text-white px-2.5 py-1 rounded-lg text-[10px] font-bold cursor-pointer"
+                    >
+                      + Add Size Variant
+                    </button>
+                  )}
+                </div>
+
+                {productForm.enable_variants && (
+                  <div className="space-y-2 pt-2 divide-y divide-emerald-200/60">
+                    {productForm.variants.map((v, idx) => (
+                      <div key={v.id || idx} className="pt-2 grid grid-cols-12 gap-2 items-center">
+                        <div className="col-span-4">
+                          <span className="text-[10px] text-gray-500 font-bold block">Size Name (EN)</span>
+                          <input
+                            type="text"
+                            value={v.title_en}
+                            onChange={(e) => {
+                              const updated = [...productForm.variants];
+                              updated[idx].title_en = e.target.value;
+                              setProductForm({ ...productForm, variants: updated });
+                            }}
+                            className="w-full p-1.5 border rounded text-xs"
+                          />
+                        </div>
+                        <div className="col-span-3">
+                          <span className="text-[10px] text-gray-500 font-bold block">نام (UR)</span>
+                          <input
+                            type="text"
+                            value={v.title_ur}
+                            onChange={(e) => {
+                              const updated = [...productForm.variants];
+                              updated[idx].title_ur = e.target.value;
+                              setProductForm({ ...productForm, variants: updated });
+                            }}
+                            className="w-full p-1.5 border rounded text-xs text-right"
+                          />
+                        </div>
+                        <div className="col-span-2">
+                          <span className="text-[10px] text-gray-500 font-bold block">Regular Price</span>
+                          <input
+                            type="number"
+                            value={v.regular_price}
+                            onChange={(e) => {
+                              const updated = [...productForm.variants];
+                              updated[idx].regular_price = Number(e.target.value);
+                              setProductForm({ ...productForm, variants: updated });
+                            }}
+                            className="w-full p-1.5 border rounded text-xs font-bold"
+                          />
+                        </div>
+                        <div className="col-span-2">
+                          <span className="text-[10px] text-gray-500 font-bold block">Sale Price</span>
+                          <input
+                            type="number"
+                            value={v.sale_price}
+                            onChange={(e) => {
+                              const updated = [...productForm.variants];
+                              updated[idx].sale_price = Number(e.target.value);
+                              setProductForm({ ...productForm, variants: updated });
+                            }}
+                            className="w-full p-1.5 border rounded text-xs font-bold text-emerald-800"
+                          />
+                        </div>
+                        <div className="col-span-1 text-center pt-3">
+                          <button
+                            type="button"
+                            onClick={() => {
+                              const updated = productForm.variants.filter((_, i) => i !== idx);
+                              setProductForm({ ...productForm, variants: updated });
+                            }}
+                            className="text-rose-600 font-bold text-xs hover:text-rose-800"
+                          >
+                            ✕
+                          </button>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                )}
+              </div>
+
+              <div>
+                <label className="font-bold text-gray-700 block mb-1 text-xs">Short Description (English)</label>
+                <textarea
+                  rows={2}
+                  value={productForm.short_description_en}
+                  onChange={(e) => setProductForm({ ...productForm, short_description_en: e.target.value })}
+                  placeholder="Pure Unani herbal medicine crafted with authentic traditional procedures."
+                  className="w-full p-2.5 border border-gray-300 rounded-xl font-medium focus:border-[#244f17]"
                 />
               </div>
 
-              <input
-                type="text"
-                placeholder="Product Name (English)"
-                required
-                value={productForm.name_en}
-                onChange={(e) => setProductForm({ ...productForm, name_en: e.target.value })}
-                className="w-full p-2.5 border rounded-xl"
-              />
-              <input
-                type="text"
-                placeholder="نام (Urdu)"
-                required
-                value={productForm.name_ur}
-                onChange={(e) => setProductForm({ ...productForm, name_ur: e.target.value })}
-                className="w-full p-2.5 border rounded-xl"
-              />
-              <div className="grid grid-cols-2 gap-2">
-                <input
-                  type="number"
-                  placeholder="Regular Price (PKR)"
-                  required
-                  value={productForm.regular_price}
-                  onChange={(e) => setProductForm({ ...productForm, regular_price: Number(e.target.value) })}
-                  className="w-full p-2.5 border rounded-xl"
-                />
-                <input
-                  type="number"
-                  placeholder="Sale Price (PKR)"
-                  value={productForm.sale_price}
-                  onChange={(e) => setProductForm({ ...productForm, sale_price: Number(e.target.value) })}
-                  className="w-full p-2.5 border rounded-xl"
+              <div>
+                <label className="font-bold text-gray-700 block mb-1 text-xs">مختصر تفصیل (Urdu)</label>
+                <textarea
+                  rows={2}
+                  value={productForm.short_description_ur}
+                  onChange={(e) => setProductForm({ ...productForm, short_description_ur: e.target.value })}
+                  placeholder="خالص یونانی جڑی بوٹیوں سے تیار کردہ نایاب دوا..."
+                  className="w-full p-2.5 border border-gray-300 rounded-xl font-bold focus:border-[#244f17] text-right"
                 />
               </div>
 
               <ImageUploader
-                label="Main Product Image"
+                label="Main Product Cover Image"
                 value={productForm.image_url}
                 onChange={(url) => setProductForm({ ...productForm, image_url: url })}
               />
 
               <MultiImageUploader
-                label="Gallery Product Images"
+                label="Gallery Additional Images"
                 values={productForm.gallery_urls}
                 onChange={(urls) => setProductForm({ ...productForm, gallery_urls: urls })}
               />
 
-              <div className="flex gap-2 pt-2">
-                <button type="button" onClick={() => setShowProductModal(false)} className="flex-1 bg-gray-200 py-2.5 rounded-xl font-bold cursor-pointer">Cancel</button>
-                <button type="submit" className="flex-1 bg-[#244f17] text-white py-2.5 rounded-xl font-bold cursor-pointer">Save Product</button>
+              <div className="flex gap-3 pt-2">
+                <button type="button" onClick={() => setShowProductModal(false)} className="flex-1 bg-gray-200 hover:bg-gray-300 py-3 rounded-xl font-bold cursor-pointer">Cancel</button>
+                <button type="submit" className="flex-1 bg-[#244f17] hover:bg-[#456f1c] text-white py-3 rounded-xl font-bold cursor-pointer">Save Product</button>
               </div>
             </form>
           </div>
@@ -1701,52 +1884,119 @@ export default function AdminDashboardPage() {
         </div>
       )}
 
-      {/* Book Modal */}
+      {/* Book Upload / Edit Modal */}
       {showBookModal && (
         <div className="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 flex items-center justify-center p-4 overflow-y-auto">
-          <div className="bg-white rounded-3xl p-6 max-w-sm w-full space-y-3 font-sans text-xs max-h-[90vh] overflow-y-auto">
-            <h3 className="font-serif font-bold text-base text-gray-900">{editingBook ? 'Edit Book' : 'Add Unani Book'}</h3>
+          <div className="bg-white rounded-3xl p-6 max-w-lg w-full space-y-4 font-sans text-xs max-h-[90vh] overflow-y-auto shadow-2xl">
+            <div className="flex justify-between items-center pb-2 border-b border-gray-100">
+              <h3 className="font-serif font-bold text-lg text-gray-900">{editingBook ? 'Edit Unani Literature Book' : 'Add Unani Literature Book'}</h3>
+              <button onClick={() => setShowBookModal(false)} className="text-gray-400 hover:text-gray-600 font-bold p-1">✕</button>
+            </div>
+
             <form onSubmit={handleSaveBook} className="space-y-3">
-              <input
-                type="text"
-                placeholder="Book Title (English)"
-                required
-                value={bookForm.title_en}
-                onChange={(e) => setBookForm({ ...bookForm, title_en: e.target.value })}
-                className="w-full p-2.5 border rounded-xl"
-              />
-              <input
-                type="text"
-                placeholder="عنوان (Urdu)"
-                required
-                value={bookForm.title_ur}
-                onChange={(e) => setBookForm({ ...bookForm, title_ur: e.target.value })}
-                className="w-full p-2.5 border rounded-xl"
-              />
-              <input
-                type="number"
-                placeholder="Price (PKR)"
-                required
-                value={bookForm.price}
-                onChange={(e) => setBookForm({ ...bookForm, price: Number(e.target.value) })}
-                className="w-full p-2.5 border rounded-xl"
-              />
-              
-              <ImageUploader
-                label="Book Cover Image"
-                value={bookForm.image_url}
-                onChange={(url) => setBookForm({ ...bookForm, image_url: url })}
-              />
+              <div className="grid grid-cols-2 gap-3">
+                <div>
+                  <label className="font-bold text-gray-700 block mb-1 text-xs">Book Title (English) *</label>
+                  <input
+                    type="text"
+                    required
+                    value={bookForm.title_en}
+                    onChange={(e) => setBookForm({ ...bookForm, title_en: e.target.value })}
+                    placeholder="e.g. Rehbar Nojawan"
+                    className="w-full p-2.5 border border-gray-300 rounded-xl font-medium focus:border-[#244f17]"
+                  />
+                </div>
+                <div>
+                  <label className="font-bold text-gray-700 block mb-1 text-xs">کتاب کا نام (Urdu) *</label>
+                  <input
+                    type="text"
+                    required
+                    value={bookForm.title_ur}
+                    onChange={(e) => setBookForm({ ...bookForm, title_ur: e.target.value })}
+                    placeholder="مثال: رہبر نوجوان"
+                    className="w-full p-2.5 border border-gray-300 rounded-xl font-bold focus:border-[#244f17] text-right"
+                  />
+                </div>
+              </div>
+
+              <div className="grid grid-cols-2 gap-3">
+                <div>
+                  <label className="font-bold text-gray-700 block mb-1 text-xs">Author Name (English) *</label>
+                  <input
+                    type="text"
+                    required
+                    value={bookForm.author_en}
+                    onChange={(e) => setBookForm({ ...bookForm, author_en: e.target.value })}
+                    className="w-full p-2.5 border border-gray-300 rounded-xl font-medium focus:border-[#244f17]"
+                  />
+                </div>
+                <div>
+                  <label className="font-bold text-gray-700 block mb-1 text-xs">مصنف کا نام (Urdu) *</label>
+                  <input
+                    type="text"
+                    required
+                    value={bookForm.author_ur}
+                    onChange={(e) => setBookForm({ ...bookForm, author_ur: e.target.value })}
+                    className="w-full p-2.5 border border-gray-300 rounded-xl font-bold focus:border-[#244f17] text-right"
+                  />
+                </div>
+              </div>
+
+              <div className="grid grid-cols-3 gap-3">
+                <div>
+                  <label className="font-bold text-gray-700 block mb-1 text-xs">Regular Price (Rs.) *</label>
+                  <input
+                    type="number"
+                    required
+                    value={bookForm.price}
+                    onChange={(e) => setBookForm({ ...bookForm, price: Number(e.target.value) })}
+                    className="w-full p-2.5 border border-gray-300 rounded-xl font-bold focus:border-[#244f17]"
+                  />
+                </div>
+                <div>
+                  <label className="font-bold text-gray-700 block mb-1 text-xs">Sale Price (Rs.)</label>
+                  <input
+                    type="number"
+                    value={bookForm.sale_price}
+                    onChange={(e) => setBookForm({ ...bookForm, sale_price: Number(e.target.value) })}
+                    className="w-full p-2.5 border border-gray-300 rounded-xl font-bold text-emerald-800 focus:border-[#244f17]"
+                  />
+                </div>
+                <div>
+                  <label className="font-bold text-gray-700 block mb-1 text-xs">Format Type *</label>
+                  <select
+                    value={bookForm.format}
+                    onChange={(e) => setBookForm({ ...bookForm, format: e.target.value })}
+                    className="w-full p-2.5 border border-gray-300 rounded-xl font-bold text-xs bg-gray-50 focus:border-[#244f17]"
+                  >
+                    <option value="Physical Hardcover">Physical Hardcover</option>
+                    <option value="Paperback Softcover">Paperback Softcover</option>
+                    <option value="E-Book / PDF">E-Book / PDF</option>
+                  </select>
+                </div>
+              </div>
+
+              <div>
+                <label className="font-bold text-gray-700 block mb-1 text-xs">Detailed Description & Literature Highlights (Urdu) *</label>
+                <textarea
+                  rows={3}
+                  required
+                  value={bookForm.description_ur}
+                  onChange={(e) => setBookForm({ ...bookForm, description_ur: e.target.value })}
+                  placeholder="طب یونانی اور مجربات سلیمانی کا جامع 2-جلدی انسائیکلوپیڈیا..."
+                  className="w-full p-2.5 border border-gray-300 rounded-xl font-bold focus:border-[#244f17] text-right"
+                />
+              </div>
 
               <MultiImageUploader
-                label="Book Gallery Images"
+                label="Book Gallery Additional Images"
                 values={bookForm.gallery_urls}
                 onChange={(urls) => setBookForm({ ...bookForm, gallery_urls: urls })}
               />
 
-              <div className="flex gap-2 pt-2">
-                <button type="button" onClick={() => setShowBookModal(false)} className="flex-1 bg-gray-200 py-2 rounded-xl font-bold cursor-pointer">Cancel</button>
-                <button type="submit" className="flex-1 bg-[#244f17] text-white py-2 rounded-xl font-bold cursor-pointer">Save Book</button>
+              <div className="flex gap-3 pt-2">
+                <button type="button" onClick={() => setShowBookModal(false)} className="flex-1 bg-gray-200 hover:bg-gray-300 py-3 rounded-xl font-bold cursor-pointer">Cancel</button>
+                <button type="submit" className="flex-1 bg-[#244f17] hover:bg-[#456f1c] text-white py-3 rounded-xl font-bold cursor-pointer">Save Book</button>
               </div>
             </form>
           </div>

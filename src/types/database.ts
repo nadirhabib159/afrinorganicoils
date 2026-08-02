@@ -52,6 +52,7 @@ export interface Product {
   rating_count: number;
   image_url: string;
   gallery_urls?: string[];
+  variants?: ProductVariant[];
   published_at?: string;
   created_at: string;
   updated_at: string;
