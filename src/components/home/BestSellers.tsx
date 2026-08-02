@@ -40,9 +40,9 @@ export const BestSellers: React.FC<BestSellersProps> = ({ products }) => {
           </Link>
         </div>
 
-        {/* Products Grid */}
+        {/* Products Grid - Strictly 4 Products Max */}
         <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-4 gap-4 sm:gap-6">
-          {products.map((product) => {
+          {products.slice(0, 4).map((product) => {
             const name = locale === 'ur' ? product.name_ur : product.name_en;
             const shortDesc = locale === 'ur' ? product.short_description_ur : product.short_description_en;
             const slug = locale === 'ur' ? product.slug_ur : product.slug_en;

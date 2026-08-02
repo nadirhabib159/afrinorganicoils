@@ -10,6 +10,8 @@ export default function VideosPage() {
   const isUrdu = locale === 'ur';
 
   const [videos, setVideos] = useState<any[]>([]);
+  const [currentPage, setCurrentPage] = useState<number>(1);
+  const ITEMS_PER_PAGE = 10;
 
   useEffect(() => {
     fetch('/api/admin/data')
@@ -23,6 +25,9 @@ export default function VideosPage() {
       })
       .catch(() => setVideos(dummyVideos));
   }, []);
+
+  const totalPages = Math.ceil(videos.length / ITEMS_PER_PAGE) || 1;
+  const paginatedVideos = videos.slice((currentPage - 1) * ITEMS_PER_PAGE, currentPage * ITEMS_PER_PAGE);
 
   const dummyVideos = [
     {
@@ -63,34 +68,84 @@ export default function VideosPage() {
 
       {/* Videos Grid */}
       <div className="max-w-5xl mx-auto px-4 sm:px-8 py-10">
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-          {videos.map((vid) => {
-            const videoUrl = vid.embed_url || vid.video_url || (vid.video_id ? `https://www.youtube.com/embed/${vid.video_id}` : 'https://www.youtube.com/embed/dQw4w9WgXcQ');
-            return (
-              <div key={vid.id} className="bg-white rounded-3xl overflow-hidden border border-emerald-900/10 shadow-lg hover:shadow-xl transition-all space-y-3 p-4">
-                <div className="relative aspect-video rounded-2xl overflow-hidden bg-black shadow-inner">
-                  <iframe
-                    src={videoUrl}
-                    title={vid.title_en || vid.title_ur}
-                    className="w-full h-full border-0"
-                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                    allowFullScreen
-                  />
-                </div>
+        <div className="space-y-8">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+            {paginatedVideos.map((vid) => {
+              const videoUrl = vid.embed_url || vid.video_url || (vid.video_id ? `https://www.youtube.com/embed/${vid.video_id}` : 'https://www.youtube.com/embed/dQw4w9WgXcQ');
+              return (
+                <div key={vid.id} className="bg-white rounded-3xl overflow-hidden border border-emerald-900/10 shadow-lg hover:shadow-xl transition-all space-y-3 p-4">
+                  <div className="relative aspect-video rounded-2xl overflow-hidden bg-black shadow-inner">
+                    <iframe
+                      src={videoUrl}
+                      title={vid.title_en || vid.title_ur}
+                      className="w-full h-full border-0"
+                      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                      allowFullScreen
+                    />
+                  </div>
 
-                <div className="px-2 pb-2 space-y-1">
-                  <h3 className="font-serif font-bold text-sm text-gray-900 leading-snug">
-                    {isUrdu ? vid.title_ur : vid.title_en}
-                  </h3>
-                  {vid.description_ur && (
-                    <p className="text-xs text-gray-600 font-medium">
-                      {isUrdu ? vid.description_ur : vid.description_en}
-                    </p>
-                  )}
+                  <div className="px-2 pb-2 space-y-1">
+                    <h3 className="font-serif font-bold text-sm text-gray-900 leading-snug">
+                      {isUrdu ? vid.title_ur : vid.title_en}
+                    </h3>
+                    {vid.description_ur && (
+                      <p className="text-xs text-gray-600 font-medium">
+                        {isUrdu ? vid.description_ur : vid.description_en}
+                      </p>
+                    )}
+                  </div>
                 </div>
-              </div>
-            );
-          })}
+              );
+            })}
+          </div>
+
+          {/* 10-Item Pagination Bar */}
+          {totalPages > 1 && (
+            <div className="flex items-center justify-center gap-1.5 pt-6 text-xs font-bold">
+              <button
+                disabled={currentPage === 1}
+                onClick={() => {
+                  setCurrentPage(p => p - 1);
+                  window.scrollTo({ top: 300, behavior: 'smooth' });
+                }}
+                className="px-3 py-1.5 rounded-lg border border-gray-300 bg-white hover:bg-gray-50 text-gray-700 disabled:opacity-40 cursor-pointer disabled:cursor-not-allowed shadow-sm"
+              >
+                {isUrdu ? 'سابقہ' : 'Previous'}
+              </button>
+
+              {[...Array(totalPages)].map((_, i) => {
+                const pageNum = i + 1;
+                const isActive = currentPage === pageNum;
+                return (
+                  <button
+                    key={pageNum}
+                    onClick={() => {
+                      setCurrentPage(pageNum);
+                      window.scrollTo({ top: 300, behavior: 'smooth' });
+                    }}
+                    className={`px-3 py-1.5 rounded-lg font-bold shadow-sm transition-all cursor-pointer ${
+                      isActive
+                        ? 'bg-[#244f17] text-amber-300 border border-emerald-800 scale-105'
+                        : 'bg-white text-gray-700 border border-gray-300 hover:bg-gray-50'
+                    }`}
+                  >
+                    {pageNum}
+                  </button>
+                );
+              })}
+
+              <button
+                disabled={currentPage === totalPages}
+                onClick={() => {
+                  setCurrentPage(p => p + 1);
+                  window.scrollTo({ top: 300, behavior: 'smooth' });
+                }}
+                className="px-3 py-1.5 rounded-lg border border-gray-300 bg-white hover:bg-gray-50 text-gray-700 disabled:opacity-40 cursor-pointer disabled:cursor-not-allowed shadow-sm"
+              >
+                {isUrdu ? 'اگلا' : 'Next'}
+              </button>
+            </div>
+          )}
         </div>
       </div>
 

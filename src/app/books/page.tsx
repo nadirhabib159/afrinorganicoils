@@ -11,6 +11,8 @@ export default function BooksPage() {
   const { locale, t } = useLocale();
   const [books, setBooks] = useState<Book[]>([]);
   const [loading, setLoading] = useState(true);
+  const [currentPage, setCurrentPage] = useState<number>(1);
+  const ITEMS_PER_PAGE = 10;
 
   useEffect(() => {
     async function loadBooks() {
@@ -22,6 +24,9 @@ export default function BooksPage() {
   }, []);
 
   const isUrdu = locale === 'ur';
+
+  const totalPages = Math.ceil(books.length / ITEMS_PER_PAGE) || 1;
+  const paginatedBooks = books.slice((currentPage - 1) * ITEMS_PER_PAGE, currentPage * ITEMS_PER_PAGE);
 
   return (
     <div className="bg-[#f8f2e5] min-h-screen font-sans pb-16 notranslate" translate="no">
@@ -50,44 +55,94 @@ export default function BooksPage() {
             {isUrdu ? 'کتب حکمت اپلوڈ ہو رہی ہیں...' : 'Loading Hikmat Books...'}
           </div>
         ) : (
-          <div className="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 gap-2.5 sm:gap-6">
-            {books.map((b) => (
-              <div key={b.id} className="bg-white rounded-2xl sm:rounded-3xl p-2.5 sm:p-5 border border-emerald-900/10 shadow-md hover:shadow-xl transition-all flex flex-col justify-between space-y-2 sm:space-y-4">
-                
-                <div className="relative aspect-[3/4] bg-[#f8f2e5] rounded-xl sm:rounded-2xl overflow-hidden border border-emerald-800/20">
-                  <img src={b.image_url} alt={b.title_en} className="w-full h-full object-cover" />
-                  <div className="absolute top-1.5 left-1.5 bg-[#e1ad24] text-emerald-950 text-[9px] sm:text-[10px] font-extrabold px-2 py-0.5 rounded-full shadow">
-                    {b.format || 'Book'}
+          <div className="space-y-6">
+            <div className="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 gap-2.5 sm:gap-6">
+              {paginatedBooks.map((b) => (
+                <div key={b.id} className="bg-white rounded-2xl sm:rounded-3xl p-2.5 sm:p-5 border border-emerald-900/10 shadow-md hover:shadow-xl transition-all flex flex-col justify-between space-y-2 sm:space-y-4">
+                  
+                  <div className="relative aspect-[3/4] bg-[#f8f2e5] rounded-xl sm:rounded-2xl overflow-hidden border border-emerald-800/20">
+                    <img src={b.image_url} alt={b.title_en} className="w-full h-full object-cover" />
+                    <div className="absolute top-1.5 left-1.5 bg-[#e1ad24] text-emerald-950 text-[9px] sm:text-[10px] font-extrabold px-2 py-0.5 rounded-full shadow">
+                      {b.format || 'Book'}
+                    </div>
                   </div>
-                </div>
 
-                <div className="space-y-0.5 sm:space-y-1">
-                  <h3 className="font-serif font-bold text-xs sm:text-base text-gray-900 line-clamp-2 leading-tight">
-                    {isUrdu ? b.title_ur : b.title_en}
-                  </h3>
-                  <span className="text-[10px] sm:text-[11px] text-gray-500 font-medium block truncate">
-                    {isUrdu ? `مصنف: ${b.author_ur}` : `Author: ${b.author_en}`}
-                  </span>
-                  <p className="text-xs text-gray-600 line-clamp-2 pt-1 hidden sm:block">
-                    {isUrdu ? b.description_ur : (b.description_en || b.description_ur)}
-                  </p>
-                </div>
+                  <div className="space-y-0.5 sm:space-y-1">
+                    <h3 className="font-serif font-bold text-xs sm:text-base text-gray-900 line-clamp-2 leading-tight">
+                      {isUrdu ? b.title_ur : b.title_en}
+                    </h3>
+                    <span className="text-[10px] sm:text-[11px] text-gray-500 font-medium block truncate">
+                      {isUrdu ? `مصنف: ${b.author_ur}` : `Author: ${b.author_en}`}
+                    </span>
+                    <p className="text-xs text-gray-600 line-clamp-2 pt-1 hidden sm:block">
+                      {isUrdu ? b.description_ur : (b.description_en || b.description_ur)}
+                    </p>
+                  </div>
 
-                <div className="pt-1.5 sm:pt-2 border-t flex items-center justify-between gap-1">
-                  <span className="font-serif font-extrabold text-xs sm:text-lg text-[#244f17] shrink-0">
-                    Rs. {Number(b.price).toLocaleString()}
-                  </span>
-                  <Link
-                    href={`/books/${b.slug_en || b.id}`}
-                    className="bg-[#244f17] hover:bg-[#456f1c] text-amber-300 px-2 py-1.5 sm:px-3.5 sm:py-2 rounded-lg sm:rounded-xl text-[10px] sm:text-xs font-bold flex items-center gap-1 shadow cursor-pointer text-center justify-center shrink-0"
-                  >
-                    <BookOpen className="w-3 h-3 sm:w-4 sm:h-4 text-amber-300 shrink-0" />
-                    <span>{isUrdu ? 'آرڈر' : 'Order'}</span>
-                  </Link>
-                </div>
+                  <div className="pt-1.5 sm:pt-2 border-t flex items-center justify-between gap-1">
+                    <span className="font-serif font-extrabold text-xs sm:text-lg text-[#244f17] shrink-0">
+                      Rs. {Number(b.price).toLocaleString()}
+                    </span>
+                    <Link
+                      href={`/books/${b.slug_en || b.id}`}
+                      className="bg-[#244f17] hover:bg-[#456f1c] text-amber-300 px-2 py-1.5 sm:px-3.5 sm:py-2 rounded-lg sm:rounded-xl text-[10px] sm:text-xs font-bold flex items-center gap-1 shadow cursor-pointer text-center justify-center shrink-0"
+                    >
+                      <BookOpen className="w-3 h-3 sm:w-4 sm:h-4 text-amber-300 shrink-0" />
+                      <span>{isUrdu ? 'آرڈر' : 'Order'}</span>
+                    </Link>
+                  </div>
 
+                </div>
+              ))}
+            </div>
+
+            {/* 10-Item Pagination Bar */}
+            {totalPages > 1 && (
+              <div className="flex items-center justify-center gap-1.5 pt-6 text-xs font-bold">
+                <button
+                  disabled={currentPage === 1}
+                  onClick={() => {
+                    setCurrentPage(p => p - 1);
+                    window.scrollTo({ top: 300, behavior: 'smooth' });
+                  }}
+                  className="px-3 py-1.5 rounded-lg border border-gray-300 bg-white hover:bg-gray-50 text-gray-700 disabled:opacity-40 cursor-pointer disabled:cursor-not-allowed shadow-sm"
+                >
+                  {isUrdu ? 'سابقہ' : 'Previous'}
+                </button>
+
+                {[...Array(totalPages)].map((_, i) => {
+                  const pageNum = i + 1;
+                  const isActive = currentPage === pageNum;
+                  return (
+                    <button
+                      key={pageNum}
+                      onClick={() => {
+                        setCurrentPage(pageNum);
+                        window.scrollTo({ top: 300, behavior: 'smooth' });
+                      }}
+                      className={`px-3 py-1.5 rounded-lg font-bold shadow-sm transition-all cursor-pointer ${
+                        isActive
+                          ? 'bg-[#244f17] text-amber-300 border border-emerald-800 scale-105'
+                          : 'bg-white text-gray-700 border border-gray-300 hover:bg-gray-50'
+                      }`}
+                    >
+                      {pageNum}
+                    </button>
+                  );
+                })}
+
+                <button
+                  disabled={currentPage === totalPages}
+                  onClick={() => {
+                    setCurrentPage(p => p + 1);
+                    window.scrollTo({ top: 300, behavior: 'smooth' });
+                  }}
+                  className="px-3 py-1.5 rounded-lg border border-gray-300 bg-white hover:bg-gray-50 text-gray-700 disabled:opacity-40 cursor-pointer disabled:cursor-not-allowed shadow-sm"
+                >
+                  {isUrdu ? 'اگلا' : 'Next'}
+                </button>
               </div>
-            ))}
+            )}
           </div>
         )}
       </div>

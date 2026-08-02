@@ -10,6 +10,8 @@ export default function BlogsPage() {
   const isUrdu = locale === 'ur';
 
   const [blogs, setBlogs] = useState<any[]>([]);
+  const [currentPage, setCurrentPage] = useState<number>(1);
+  const ITEMS_PER_PAGE = 10;
 
   useEffect(() => {
     fetch('/api/admin/data')
@@ -23,6 +25,9 @@ export default function BlogsPage() {
       })
       .catch(() => setBlogs(dummyBlogs));
   }, []);
+
+  const totalPages = Math.ceil(blogs.length / ITEMS_PER_PAGE) || 1;
+  const paginatedBlogs = blogs.slice((currentPage - 1) * ITEMS_PER_PAGE, currentPage * ITEMS_PER_PAGE);
 
   const dummyBlogs = [
     {
@@ -71,55 +76,105 @@ export default function BlogsPage() {
 
       {/* Main Blogs Grid */}
       <div className="max-w-5xl mx-auto px-4 sm:px-8 py-10">
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 items-stretch">
-          {blogs.map((post) => (
-            <article key={post.id} className="bg-white rounded-3xl overflow-hidden border border-emerald-900/10 shadow-lg hover:shadow-xl transition-all flex flex-col justify-between h-full">
-              
-              {/* Fixed Aspect Image Container */}
-              <div className="relative w-full h-48 sm:h-52 overflow-hidden bg-gray-100 shrink-0">
-                <img
-                  src={post.image_url || 'https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?auto=format&fit=crop&w=600&q=80'}
-                  alt={isUrdu ? post.title_ur : post.title_en}
-                  className="w-full h-full object-cover"
-                />
-                <div className="absolute top-3 left-3 bg-[#244f17] text-amber-300 px-3 py-1 rounded-full text-[10px] font-extrabold shadow">
-                  {post.category || 'Qanoon Mufrad Azaa'}
+        <div className="space-y-8">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 items-stretch">
+            {paginatedBlogs.map((post) => (
+              <article key={post.id} className="bg-white rounded-3xl overflow-hidden border border-emerald-900/10 shadow-lg hover:shadow-xl transition-all flex flex-col justify-between h-full">
+                
+                {/* Fixed Aspect Image Container */}
+                <div className="relative w-full h-48 sm:h-52 overflow-hidden bg-gray-100 shrink-0">
+                  <img
+                    src={post.image_url || 'https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?auto=format&fit=crop&w=600&q=80'}
+                    alt={isUrdu ? post.title_ur : post.title_en}
+                    className="w-full h-full object-cover"
+                  />
+                  <div className="absolute top-3 left-3 bg-[#244f17] text-amber-300 px-3 py-1 rounded-full text-[10px] font-extrabold shadow">
+                    {post.category || 'Qanoon Mufrad Azaa'}
+                  </div>
                 </div>
-              </div>
 
-              {/* Content Body */}
-              <div className="p-6 space-y-3 flex-1 flex flex-col justify-between">
-                <div className="space-y-2">
-                  <div className="flex items-center gap-3 text-[11px] text-gray-500 font-semibold">
-                    <span className="flex items-center gap-1">
-                      <Calendar className="w-3.5 h-3.5 text-[#244f17]" />
-                      {new Date(post.created_at || Date.now()).toLocaleDateString()}
-                    </span>
-                    <span>•</span>
-                    <span className="flex items-center gap-1">
-                      <User className="w-3.5 h-3.5 text-[#244f17]" />
-                      {post.author || 'Hakeem Muhammad Tahir Yaseen'}
-                    </span>
+                {/* Content Body */}
+                <div className="p-6 space-y-3 flex-1 flex flex-col justify-between">
+                  <div className="space-y-2">
+                    <div className="flex items-center gap-3 text-[11px] text-gray-500 font-semibold">
+                      <span className="flex items-center gap-1">
+                        <Calendar className="w-3.5 h-3.5 text-[#244f17]" />
+                        {new Date(post.created_at || Date.now()).toLocaleDateString()}
+                      </span>
+                      <span>•</span>
+                      <span className="flex items-center gap-1">
+                        <User className="w-3.5 h-3.5 text-[#244f17]" />
+                        {post.author || 'Hakeem Muhammad Tahir Yaseen'}
+                      </span>
+                    </div>
+
+                    <h2 className="font-serif font-extrabold text-lg text-gray-900 leading-snug">
+                      {isUrdu ? post.title_ur : post.title_en}
+                    </h2>
+
+                    <p className="text-xs text-gray-600 leading-relaxed line-clamp-3">
+                      {isUrdu ? post.excerpt_ur || post.content_ur : post.excerpt_en || post.content_en}
+                    </p>
                   </div>
 
-                  <h2 className="font-serif font-extrabold text-lg text-gray-900 leading-snug">
-                    {isUrdu ? post.title_ur : post.title_en}
-                  </h2>
-
-                  <p className="text-xs text-gray-600 leading-relaxed line-clamp-3">
-                    {isUrdu ? post.excerpt_ur || post.content_ur : post.excerpt_en || post.content_en}
-                  </p>
+                  <div className="pt-3 border-t">
+                    <button className="text-xs font-bold text-[#244f17] hover:underline flex items-center gap-1 cursor-pointer">
+                      <span>{isUrdu ? 'مضمون پڑھیں ←' : 'Read Article →'}</span>
+                    </button>
+                  </div>
                 </div>
 
-                <div className="pt-3 border-t">
-                  <button className="text-xs font-bold text-[#244f17] hover:underline flex items-center gap-1 cursor-pointer">
-                    <span>{isUrdu ? 'مضمون پڑھیں ←' : 'Read Article →'}</span>
+              </article>
+            ))}
+          </div>
+
+          {/* 10-Item Pagination Bar */}
+          {totalPages > 1 && (
+            <div className="flex items-center justify-center gap-1.5 pt-6 text-xs font-bold">
+              <button
+                disabled={currentPage === 1}
+                onClick={() => {
+                  setCurrentPage(p => p - 1);
+                  window.scrollTo({ top: 300, behavior: 'smooth' });
+                }}
+                className="px-3 py-1.5 rounded-lg border border-gray-300 bg-white hover:bg-gray-50 text-gray-700 disabled:opacity-40 cursor-pointer disabled:cursor-not-allowed shadow-sm"
+              >
+                {isUrdu ? 'سابقہ' : 'Previous'}
+              </button>
+
+              {[...Array(totalPages)].map((_, i) => {
+                const pageNum = i + 1;
+                const isActive = currentPage === pageNum;
+                return (
+                  <button
+                    key={pageNum}
+                    onClick={() => {
+                      setCurrentPage(pageNum);
+                      window.scrollTo({ top: 300, behavior: 'smooth' });
+                    }}
+                    className={`px-3 py-1.5 rounded-lg font-bold shadow-sm transition-all cursor-pointer ${
+                      isActive
+                        ? 'bg-[#244f17] text-amber-300 border border-emerald-800 scale-105'
+                        : 'bg-white text-gray-700 border border-gray-300 hover:bg-gray-50'
+                    }`}
+                  >
+                    {pageNum}
                   </button>
-                </div>
-              </div>
+                );
+              })}
 
-            </article>
-          ))}
+              <button
+                disabled={currentPage === totalPages}
+                onClick={() => {
+                  setCurrentPage(p => p + 1);
+                  window.scrollTo({ top: 300, behavior: 'smooth' });
+                }}
+                className="px-3 py-1.5 rounded-lg border border-gray-300 bg-white hover:bg-gray-50 text-gray-700 disabled:opacity-40 cursor-pointer disabled:cursor-not-allowed shadow-sm"
+              >
+                {isUrdu ? 'اگلا' : 'Next'}
+              </button>
+            </div>
+          )}
         </div>
       </div>
 

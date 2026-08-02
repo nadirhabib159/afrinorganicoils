@@ -30,11 +30,17 @@ function ShopContent({ initialProducts, categories }: ShopClientProps) {
   const [sortBy, setSortBy] = useState<string>('default');
   const [searchQuery, setSearchQuery] = useState<string>(searchParam);
   const [mobileFilterOpen, setMobileFilterOpen] = useState<boolean>(false);
+  const [currentPage, setCurrentPage] = useState<number>(1);
+  const ITEMS_PER_PAGE = 10;
 
   useEffect(() => {
     if (categoryParam) setSelectedCategory(categoryParam);
     if (searchParam) setSearchQuery(searchParam);
   }, [categoryParam, searchParam]);
+
+  useEffect(() => {
+    setCurrentPage(1);
+  }, [selectedCategory, searchQuery, maxPrice, sortBy]);
 
   // Lock body scroll on mobile when filter drawer modal is open
   useEffect(() => {
@@ -93,6 +99,12 @@ function ShopContent({ initialProducts, categories }: ShopClientProps) {
       return 0;
     });
   }, [initialProducts, selectedCategory, maxPrice, sortBy, searchQuery]);
+
+  const totalPages = Math.ceil(filteredProducts.length / ITEMS_PER_PAGE) || 1;
+  const paginatedProducts = useMemo(() => {
+    const start = (currentPage - 1) * ITEMS_PER_PAGE;
+    return filteredProducts.slice(start, start + ITEMS_PER_PAGE);
+  }, [filteredProducts, currentPage]);
 
   // Shared Filter Controls Component
   const renderFilterInner = (isMobile: boolean = false) => (
@@ -306,71 +318,121 @@ function ShopContent({ initialProducts, categories }: ShopClientProps) {
               </p>
             </div>
           ) : (
-            <div className="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-4">
-              {filteredProducts.map((product) => {
-                const name = locale === 'ur' ? product.name_ur : product.name_en;
-                const slug = locale === 'ur' ? product.slug_ur : product.slug_en;
-                const inWishlist = isInWishlist(product.id);
-                const hasSale = product.sale_price && product.sale_price < product.regular_price;
+            <div className="space-y-6">
+              <div className="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-4">
+                {paginatedProducts.map((product) => {
+                  const name = locale === 'ur' ? product.name_ur : product.name_en;
+                  const slug = locale === 'ur' ? product.slug_ur : product.slug_en;
+                  const inWishlist = isInWishlist(product.id);
+                  const hasSale = product.sale_price && product.sale_price < product.regular_price;
 
-                return (
-                  <div
-                    key={product.id}
-                    className="bg-white rounded-xl overflow-hidden shadow-sm hover:shadow-xl border border-gray-200 transition-all flex flex-col justify-between group"
-                  >
-                    <div className="relative aspect-square bg-[#f8f2e5] overflow-hidden">
-                      <img
-                        src={product.image_url}
-                        alt={name}
-                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
-                      />
-                      <button
-                        onClick={() => toggleWishlist(product)}
-                        className="absolute top-2 right-2 p-1.5 rounded-full bg-white/80 hover:bg-white text-rose-500 shadow transition-colors cursor-pointer"
-                      >
-                        <Heart className={`w-4 h-4 ${inWishlist ? 'fill-rose-500' : ''}`} />
-                      </button>
-                    </div>
-
-                    <div className="p-3.5 flex-1 flex flex-col justify-between space-y-2">
-                      <div>
-                        <div className="flex items-center gap-1 text-amber-400 text-xs mb-1">
-                          <Star className="w-3.5 h-3.5 fill-amber-400" />
-                          <span className="font-bold text-gray-800">{product.rating_avg}</span>
-                        </div>
-
-                        <Link href={`/shop/${slug}`} className="block">
-                          <h3 className="font-bold text-xs sm:text-sm text-gray-900 group-hover:text-[#244f17] line-clamp-2 leading-snug">
-                            {name}
-                          </h3>
-                        </Link>
-                      </div>
-
-                      <div className="space-y-2 pt-2 border-t border-gray-100">
-                        <div className="flex items-baseline gap-1.5">
-                          <span className="text-sm font-extrabold font-serif text-[#244f17]">
-                            Rs. {(product.sale_price || product.regular_price).toLocaleString()}
-                          </span>
-                          {hasSale && (
-                            <span className="text-[10px] text-gray-400 line-through">
-                              Rs. {product.regular_price.toLocaleString()}
-                            </span>
-                          )}
-                        </div>
-
+                  return (
+                    <div
+                      key={product.id}
+                      className="bg-white rounded-xl overflow-hidden shadow-sm hover:shadow-xl border border-gray-200 transition-all flex flex-col justify-between group"
+                    >
+                      <div className="relative aspect-square bg-[#f8f2e5] overflow-hidden">
+                        <img
+                          src={product.image_url}
+                          alt={name}
+                          className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                        />
                         <button
-                          onClick={() => addToCart(product)}
-                          className="w-full bg-[#244f17] hover:bg-[#456f1c] text-white py-2 rounded-lg font-bold text-xs flex items-center justify-center gap-1 transition-colors shadow cursor-pointer"
+                          onClick={() => toggleWishlist(product)}
+                          className="absolute top-2 right-2 p-1.5 rounded-full bg-white/80 hover:bg-white text-rose-500 shadow transition-colors cursor-pointer"
                         >
-                          <ShoppingBag className="w-3.5 h-3.5 text-amber-300" />
-                          <span>{t('add_to_cart')}</span>
+                          <Heart className={`w-4 h-4 ${inWishlist ? 'fill-rose-500' : ''}`} />
                         </button>
                       </div>
-                    </div>
 
-                  </div>
-                );
-              })}
+                      <div className="p-3.5 flex-1 flex flex-col justify-between space-y-2">
+                        <div>
+                          <div className="flex items-center gap-1 text-amber-400 text-xs mb-1">
+                            <Star className="w-3.5 h-3.5 fill-amber-400" />
+                            <span className="font-bold text-gray-800">{product.rating_avg}</span>
+                          </div>
+
+                          <Link href={`/shop/${slug}`} className="block">
+                            <h3 className="font-bold text-xs sm:text-sm text-gray-900 group-hover:text-[#244f17] line-clamp-2 leading-snug">
+                              {name}
+                            </h3>
+                          </Link>
+                        </div>
+
+                        <div className="space-y-2 pt-2 border-t border-gray-100">
+                          <div className="flex items-baseline gap-1.5">
+                            <span className="text-sm font-extrabold font-serif text-[#244f17]">
+                              Rs. {(product.sale_price || product.regular_price).toLocaleString()}
+                            </span>
+                            {hasSale && (
+                              <span className="text-[10px] text-gray-400 line-through">
+                                Rs. {product.regular_price.toLocaleString()}
+                              </span>
+                            )}
+                          </div>
+
+                          <button
+                            onClick={() => addToCart(product)}
+                            className="w-full bg-[#244f17] hover:bg-[#456f1c] text-white py-2 rounded-lg font-bold text-xs flex items-center justify-center gap-1 transition-colors shadow cursor-pointer"
+                          >
+                            <ShoppingBag className="w-3.5 h-3.5 text-amber-300" />
+                            <span>{t('add_to_cart')}</span>
+                          </button>
+                        </div>
+                      </div>
+
+                    </div>
+                  );
+                })}
+              </div>
+
+              {/* 10-Item Pagination Bar */}
+              {totalPages > 1 && (
+                <div className="flex items-center justify-center gap-1.5 pt-6 text-xs font-bold">
+                  <button
+                    disabled={currentPage === 1}
+                    onClick={() => {
+                      setCurrentPage(p => p - 1);
+                      window.scrollTo({ top: 300, behavior: 'smooth' });
+                    }}
+                    className="px-3 py-1.5 rounded-lg border border-gray-300 bg-white hover:bg-gray-50 text-gray-700 disabled:opacity-40 cursor-pointer disabled:cursor-not-allowed shadow-sm"
+                  >
+                    {locale === 'ur' ? 'سابقہ' : 'Previous'}
+                  </button>
+
+                  {[...Array(totalPages)].map((_, i) => {
+                    const pageNum = i + 1;
+                    const isActive = currentPage === pageNum;
+                    return (
+                      <button
+                        key={pageNum}
+                        onClick={() => {
+                          setCurrentPage(pageNum);
+                          window.scrollTo({ top: 300, behavior: 'smooth' });
+                        }}
+                        className={`px-3 py-1.5 rounded-lg font-bold shadow-sm transition-all cursor-pointer ${
+                          isActive
+                            ? 'bg-[#244f17] text-amber-300 border border-emerald-800 scale-105'
+                            : 'bg-white text-gray-700 border border-gray-300 hover:bg-gray-50'
+                        }`}
+                      >
+                        {pageNum}
+                      </button>
+                    );
+                  })}
+
+                  <button
+                    disabled={currentPage === totalPages}
+                    onClick={() => {
+                      setCurrentPage(p => p + 1);
+                      window.scrollTo({ top: 300, behavior: 'smooth' });
+                    }}
+                    className="px-3 py-1.5 rounded-lg border border-gray-300 bg-white hover:bg-gray-50 text-gray-700 disabled:opacity-40 cursor-pointer disabled:cursor-not-allowed shadow-sm"
+                  >
+                    {locale === 'ur' ? 'اگلا' : 'Next'}
+                  </button>
+                </div>
+              )}
             </div>
           )}
 
