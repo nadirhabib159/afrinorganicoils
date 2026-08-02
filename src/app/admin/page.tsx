@@ -410,22 +410,31 @@ export default function AdminDashboardPage() {
     });
   };
 
-  // Book Actions (Update vs Create Fix!)
+  // Book Actions
   const handleSaveBook = async (e: React.FormEvent) => {
     e.preventDefault();
     const action = editingBook ? 'update_book' : 'create_book';
     const id = editingBook ? editingBook.id : undefined;
 
-    await fetch('/api/admin/books', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ action, id, book: bookForm })
-    });
+    try {
+      const res = await fetch('/api/admin/books', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ action, id, book: bookForm })
+      });
+      const data = await res.json();
 
-    setShowBookModal(false);
-    setEditingBook(null);
-    showToast(editingBook ? 'Unani Book Updated!' : 'Unani Book Saved!');
-    fetchAdminData();
+      if (data.success) {
+        setShowBookModal(false);
+        setEditingBook(null);
+        showToast(editingBook ? 'Book Details Updated!' : 'New Book Added to Catalogue!');
+        fetchAdminData();
+      } else {
+        showToast(data.error || 'Failed to save book', 'error');
+      }
+    } catch (err: any) {
+      showToast(err.message || 'Network error saving book', 'error');
+    }
   };
 
   const handleDeleteBook = (bookId: string) => {

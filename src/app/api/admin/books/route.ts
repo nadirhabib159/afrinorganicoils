@@ -1,5 +1,6 @@
 import { NextResponse } from 'next/server';
 import { supabaseAdmin, supabase } from '@/lib/supabase';
+import crypto from 'crypto';
 
 export async function POST(req: Request) {
   try {
@@ -9,39 +10,79 @@ export async function POST(req: Request) {
 
     // 1. Create New Book
     if (action === 'create_book') {
-      const slug = book.title_en
+      const bookId = id || crypto.randomUUID();
+      const slug_en = book.title_en
         ? book.title_en.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)+/g, '')
         : `book-${Date.now()}`;
+      
+      const slug_ur = book.title_ur
+        ? book.title_ur.trim().replace(/\s+/g, '-')
+        : `book-ur-${Date.now()}`;
+
+      const newBook = {
+        id: bookId,
+        title_en: book.title_en || 'Untitled Book',
+        title_ur: book.title_ur || 'کتاب',
+        slug_en,
+        slug_ur,
+        author_en: book.author_en || 'Hakeem Muhammad Tahir Yaseen',
+        author_ur: book.author_ur || 'حکیم محمد طاہر یاسین',
+        price: Number(book.price) || 0,
+        category_slug: book.category_slug || 'classical-pharmacopoeia',
+        format: book.format || 'Hardcover Book',
+        image_url: book.image_url || 'https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?auto=format&fit=crop&w=600&q=80',
+        description_en: book.description_en || book.description_ur || '',
+        description_ur: book.description_ur || book.description_en || '',
+        gallery_urls: book.gallery_urls || [],
+        created_at: new Date().toISOString()
+      };
 
       const { data, error } = await db
         .from('books')
-        .insert([{ ...book, slug }])
+        .insert([newBook])
         .select();
 
-      if (error) throw error;
+      if (error) {
+        console.error('Error inserting book into Supabase:', error);
+        throw new Error(error.message);
+      }
       return NextResponse.json({ success: true, book: data[0] });
     }
 
     // 2. Update Existing Book
     if (action === 'update_book') {
+      const slug_en = book.title_en
+        ? book.title_en.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)+/g, '')
+        : `book-${Date.now()}`;
+
+      const slug_ur = book.title_ur
+        ? book.title_ur.trim().replace(/\s+/g, '-')
+        : `book-ur-${Date.now()}`;
+
       const { data, error } = await db
         .from('books')
         .update({
           title_en: book.title_en,
           title_ur: book.title_ur,
+          slug_en,
+          slug_ur,
           author_en: book.author_en,
           author_ur: book.author_ur,
           price: Number(book.price),
           category_slug: book.category_slug || 'classical-pharmacopoeia',
-          format: book.format || 'Physical Book',
+          format: book.format || 'Hardcover Book',
           image_url: book.image_url,
           gallery_urls: book.gallery_urls || [],
-          description_ur: book.description_ur
+          description_en: book.description_en || book.description_ur || '',
+          description_ur: book.description_ur || book.description_en || ''
         })
         .eq('id', id)
         .select();
 
-      if (error) throw error;
+      if (error) {
+        console.error('Error updating book in Supabase:', error);
+        throw new Error(error.message);
+      }
       return NextResponse.json({ success: true, book: data[0] });
     }
 
@@ -95,6 +136,7 @@ export async function POST(req: Request) {
 
     return NextResponse.json({ error: 'Invalid action' }, { status: 400 });
   } catch (err: any) {
+    console.error('API /api/admin/books Error:', err);
     return NextResponse.json({ error: err.message }, { status: 500 });
   }
 }
