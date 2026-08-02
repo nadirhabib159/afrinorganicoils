@@ -6,6 +6,7 @@ import { useSearchParams } from 'next/navigation';
 import { useLocale } from '@/context/LocaleContext';
 import { useCart } from '@/context/CartContext';
 import { useWishlist } from '@/context/WishlistContext';
+import { useSettings } from '@/context/SettingsContext';
 import { Product, Category } from '@/types/database';
 import { Star, Heart, ShoppingBag, Filter, ChevronRight, PhoneCall, ShieldCheck, X } from 'lucide-react';
 
@@ -22,6 +23,7 @@ function ShopContent({ initialProducts, categories }: ShopClientProps) {
   const { locale, t } = useLocale();
   const { addToCart } = useCart();
   const { toggleWishlist, isInWishlist } = useWishlist();
+  const { settings } = useSettings();
 
   const [selectedCategory, setSelectedCategory] = useState<string>(categoryParam);
   const [maxPrice, setMaxPrice] = useState<number>(5000);
@@ -197,18 +199,28 @@ function ShopContent({ initialProducts, categories }: ShopClientProps) {
         />
       </div>
 
-      {/* Help Contact Card */}
-      <div className="bg-[#f4edde] p-4 rounded-xl space-y-2 text-xs border border-amber-300">
-        <h5 className="font-bold text-gray-900 flex items-center gap-1.5">
-          <PhoneCall className="w-4 h-4 text-emerald-700" />
-          <span>{locale === 'ur' ? 'طبی مشورہ کے لیے:' : 'Need Expert Help?'}</span>
+      {/* Help Contact Card (BOUND TO GENERAL SETTINGS!) */}
+      <div className="bg-[#f4edde] p-3.5 rounded-xl space-y-2 text-xs border border-amber-300 shadow-sm">
+        <h5 className="font-bold text-gray-900 flex items-center gap-1.5 text-xs">
+          <PhoneCall className="w-4 h-4 text-emerald-700 shrink-0" />
+          <span>{locale === 'ur' ? 'طبی مشورہ و ہیلپ لائن' : 'Need Expert Help?'}</span>
         </h5>
-        <p className="text-gray-600 text-[11px]">
-          {locale === 'ur' ? 'حکیم صاحب سے دوا کے چناؤ کے لیے رابطہ کریں۔' : 'Speak directly with our senior physician.'}
+        <p className="text-gray-600 text-[11px] leading-tight">
+          {locale === 'ur'
+            ? 'حکیم محمد طاہر یاسین سے براہِ راست دوا کے انتخاب کے لیے رابطہ کریں۔'
+            : 'Speak directly with Hakeem Muhammad Tahir Yaseen for medical guidance.'
+          }
         </p>
-        <a href="tel:+923001234567" className="block font-bold text-[#244f17] hover:underline">
-          +92 300 1234567
-        </a>
+        <div className="pt-1 space-y-1 font-mono font-bold text-[#244f17] text-xs">
+          <a href="tel:03014185965" className="block hover:underline flex items-center gap-1">
+            <span>0301-4185965</span>
+            <span className="text-[10px] text-gray-500 font-sans font-normal">(Hakeem Tahir Yaseen)</span>
+          </a>
+          <a href={`tel:${settings.company_phone || '03447014392'}`} className="block hover:underline flex items-center gap-1">
+            <span>{settings.company_phone || '0344-7014392'}</span>
+            <span className="text-[10px] text-gray-500 font-sans font-normal">(Order Helpline)</span>
+          </a>
+        </div>
       </div>
     </div>
   );
