@@ -244,32 +244,26 @@ export function BookDetailClient({ book }: BookDetailClientProps) {
           <div className="text-xs text-gray-700 leading-relaxed font-medium">
             {activeTab === 'description' && (
               <div className="space-y-3">
-                <p>
-                  Written by Hakeem Suleman over 40 years of medical practice containing thousands of tested Unani prescriptions.
-                </p>
                 <p className="font-serif font-bold text-gray-900 text-sm">
-                  {book.description_ur}
+                  {book.description_ur || book.description_en || 'طبِ یونانی اور مجربات سلیمانی کا جامع 2-جلدی انسائیکلوپیڈیا۔'}
                 </p>
               </div>
             )}
 
             {activeTab === 'benefits' && (
-              <ul className="space-y-2">
-                <li className="flex items-center gap-2">
-                  <CheckCircle2 className="w-4 h-4 text-emerald-700" />
-                  <span>Complete reference guide for practicing Unani physicians and herbalists.</span>
-                </li>
-                <li className="flex items-center gap-2">
-                  <CheckCircle2 className="w-4 h-4 text-emerald-700" />
-                  <span>Tested classical formulations for digestive, respiratory, and neurological ailments.</span>
-                </li>
-              </ul>
+              <div className="space-y-3">
+                <p className="font-serif font-bold text-gray-900 text-sm">
+                  {book.highlights_ur || book.highlights_en || 'حکیم سلیمان صاحب کی 40 سالہ طبی تحقیق، طب یونانی اور مجربات سلیمانی پر مبنی مستند طبی مواد۔'}
+                </p>
+              </div>
             )}
 
             {activeTab === 'usage' && (
-              <p>
-                Printed on high-quality paper with durable hardbound cover casing. Shipped securely via TCS / Leopard Courier across Pakistan.
-              </p>
+              <div className="space-y-3">
+                <p className="font-serif font-bold text-gray-900 text-sm">
+                  {book.delivery_notes_ur || book.delivery_notes_en || 'پاکستان بھر میں محفوظ ہارڈ کاپی کی باحفاظت ڈلیوری ٹی سی ایس اور ٹی پی ایس کے ذریعے دستیاب ہے۔'}
+                </p>
+              </div>
             )}
           </div>
         </div>

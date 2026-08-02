@@ -33,6 +33,10 @@ export async function POST(req: Request) {
         image_url: book.image_url || 'https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?auto=format&fit=crop&w=600&q=80',
         description_en: book.description_en || book.description_ur || '',
         description_ur: book.description_ur || book.description_en || '',
+        highlights_en: book.highlights_en || book.highlights_ur || '',
+        highlights_ur: book.highlights_ur || book.highlights_en || '',
+        delivery_notes_en: book.delivery_notes_en || book.delivery_notes_ur || '',
+        delivery_notes_ur: book.delivery_notes_ur || book.delivery_notes_en || '',
         gallery_urls: book.gallery_urls || [],
         created_at: new Date().toISOString()
       };
@@ -74,7 +78,11 @@ export async function POST(req: Request) {
           image_url: book.image_url,
           gallery_urls: book.gallery_urls || [],
           description_en: book.description_en || book.description_ur || '',
-          description_ur: book.description_ur || book.description_en || ''
+          description_ur: book.description_ur || book.description_en || '',
+          highlights_en: book.highlights_en || book.highlights_ur || '',
+          highlights_ur: book.highlights_ur || book.highlights_en || '',
+          delivery_notes_en: book.delivery_notes_en || book.delivery_notes_ur || '',
+          delivery_notes_ur: book.delivery_notes_ur || book.delivery_notes_en || ''
         })
         .eq('id', id)
         .select();

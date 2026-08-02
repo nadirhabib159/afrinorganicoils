@@ -26,6 +26,10 @@ export async function POST(req: Request) {
           gallery_urls: product.gallery_urls || [],
           short_description_en: product.short_description_en,
           short_description_ur: product.short_description_ur,
+          benefits_en: product.benefits_en,
+          benefits_ur: product.benefits_ur,
+          usage_en: product.usage_en,
+          usage_ur: product.usage_ur,
           variants: product.enable_variants ? (product.variants || []) : [],
           status: 'published'
         }
@@ -48,6 +52,10 @@ export async function POST(req: Request) {
         gallery_urls: product.gallery_urls || [],
         short_description_en: product.short_description_en,
         short_description_ur: product.short_description_ur,
+        benefits_en: product.benefits_en,
+        benefits_ur: product.benefits_ur,
+        usage_en: product.usage_en,
+        usage_ur: product.usage_ur,
         variants: product.enable_variants ? (product.variants || []) : []
       }).eq('id', id).select().single();
 

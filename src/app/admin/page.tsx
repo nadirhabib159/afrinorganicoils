@@ -124,6 +124,10 @@ export default function AdminDashboardPage() {
     gallery_urls: string[];
     short_description_en: string;
     short_description_ur: string;
+    benefits_en: string;
+    benefits_ur: string;
+    usage_en: string;
+    usage_ur: string;
     enable_variants: boolean;
     variants: Array<{
       id: string;
@@ -144,6 +148,10 @@ export default function AdminDashboardPage() {
     gallery_urls: [],
     short_description_en: '',
     short_description_ur: '',
+    benefits_en: '',
+    benefits_ur: '',
+    usage_en: '',
+    usage_ur: '',
     enable_variants: false,
     variants: [
       { id: 'v1', title_en: 'Small (50g)', title_ur: 'چھوٹا (50 گرام)', regular_price: 350, sale_price: 300 },
@@ -172,6 +180,10 @@ export default function AdminDashboardPage() {
     gallery_urls: string[];
     description_en: string;
     description_ur: string;
+    highlights_en: string;
+    highlights_ur: string;
+    delivery_notes_en: string;
+    delivery_notes_ur: string;
   }>({
     title_en: '',
     title_ur: '',
@@ -184,7 +196,11 @@ export default function AdminDashboardPage() {
     image_url: 'https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?auto=format&fit=crop&w=600&q=80',
     gallery_urls: [],
     description_en: '',
-    description_ur: ''
+    description_ur: '',
+    highlights_en: '',
+    highlights_ur: '',
+    delivery_notes_en: '',
+    delivery_notes_ur: ''
   });
 
   const [blogForm, setBlogForm] = useState({
@@ -902,6 +918,10 @@ export default function AdminDashboardPage() {
                     gallery_urls: [],
                     short_description_en: '',
                     short_description_ur: '',
+                    benefits_en: '',
+                    benefits_ur: '',
+                    usage_en: '',
+                    usage_ur: '',
                     enable_variants: false,
                     variants: [
                       { id: 'v1', title_en: 'Small (50g)', title_ur: 'چھوٹا (50 گرام)', regular_price: 350, sale_price: 300 },
@@ -944,6 +964,10 @@ export default function AdminDashboardPage() {
                           gallery_urls: p.gallery_urls || [],
                           short_description_en: p.short_description_en || '',
                           short_description_ur: p.short_description_ur || '',
+                          benefits_en: (p as any).benefits_en || '',
+                          benefits_ur: (p as any).benefits_ur || '',
+                          usage_en: (p as any).usage_en || '',
+                          usage_ur: (p as any).usage_ur || '',
                           enable_variants: hasVariants,
                           variants: hasVariants ? (p.variants as any) : [
                             { id: 'v1', title_en: 'Small (50g)', title_ur: 'چھوٹا (50 گرام)', regular_price: 350, sale_price: 300 },
@@ -1020,7 +1044,11 @@ export default function AdminDashboardPage() {
                     image_url: 'https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?auto=format&fit=crop&w=600&q=80',
                     gallery_urls: [],
                     description_en: '',
-                    description_ur: ''
+                    description_ur: '',
+                    highlights_en: '',
+                    highlights_ur: '',
+                    delivery_notes_en: '',
+                    delivery_notes_ur: ''
                   });
                   setShowBookModal(true);
                 }}
@@ -1055,7 +1083,11 @@ export default function AdminDashboardPage() {
                           image_url: b.image_url || '',
                           gallery_urls: (b as any).gallery_urls || [],
                           description_en: b.description_en || '',
-                          description_ur: b.description_ur || ''
+                          description_ur: b.description_ur || '',
+                          highlights_en: (b as any).highlights_en || '',
+                          highlights_ur: (b as any).highlights_ur || '',
+                          delivery_notes_en: (b as any).delivery_notes_en || '',
+                          delivery_notes_ur: (b as any).delivery_notes_ur || ''
                         });
                         setShowBookModal(true);
                       }}
@@ -1827,6 +1859,54 @@ export default function AdminDashboardPage() {
                 />
               </div>
 
+              {/* TAB 2: HEALTH BENEFITS */}
+              <div className="grid grid-cols-2 gap-3">
+                <div>
+                  <label className="font-bold text-gray-700 block mb-1 text-xs">Health Benefits (English)</label>
+                  <textarea
+                    rows={2}
+                    value={productForm.benefits_en}
+                    onChange={(e) => setProductForm({ ...productForm, benefits_en: e.target.value })}
+                    placeholder="e.g. Strengthens heart and respiratory system."
+                    className="w-full p-2.5 border border-gray-300 rounded-xl font-medium focus:border-[#244f17]"
+                  />
+                </div>
+                <div>
+                  <label className="font-bold text-gray-700 block mb-1 text-xs">فوائد (Urdu)</label>
+                  <textarea
+                    rows={2}
+                    value={productForm.benefits_ur}
+                    onChange={(e) => setProductForm({ ...productForm, benefits_ur: e.target.value })}
+                    placeholder="مثال: دل و دماغ اور عضلات کو مقوی بناتا ہے..."
+                    className="w-full p-2.5 border border-gray-300 rounded-xl font-bold focus:border-[#244f17] text-right"
+                  />
+                </div>
+              </div>
+
+              {/* TAB 3: USAGE INSTRUCTIONS */}
+              <div className="grid grid-cols-2 gap-3">
+                <div>
+                  <label className="font-bold text-gray-700 block mb-1 text-xs">Usage Instructions (English)</label>
+                  <textarea
+                    rows={2}
+                    value={productForm.usage_en}
+                    onChange={(e) => setProductForm({ ...productForm, usage_en: e.target.value })}
+                    placeholder="e.g. 1 teaspoon twice daily after meals with milk."
+                    className="w-full p-2.5 border border-gray-300 rounded-xl font-medium focus:border-[#244f17]"
+                  />
+                </div>
+                <div>
+                  <label className="font-bold text-gray-700 block mb-1 text-xs">طریقہ استعمال (Urdu)</label>
+                  <textarea
+                    rows={2}
+                    value={productForm.usage_ur}
+                    onChange={(e) => setProductForm({ ...productForm, usage_ur: e.target.value })}
+                    placeholder="مثال: ایک چمچ صبح و شام ہمراہ نیم گرم دودھ..."
+                    className="w-full p-2.5 border border-gray-300 rounded-xl font-bold focus:border-[#244f17] text-right"
+                  />
+                </div>
+              </div>
+
               <ImageUploader
                 label="Main Product Cover Image"
                 value={productForm.image_url}
@@ -1976,10 +2056,11 @@ export default function AdminDashboardPage() {
                 </div>
               </div>
 
+              {/* BOOK TAB 1: DESCRIPTION & SUMMARY */}
               <div>
-                <label className="font-bold text-gray-700 block mb-1 text-xs">Detailed Description & Literature Highlights (Urdu) *</label>
+                <label className="font-bold text-gray-700 block mb-1 text-xs">Description & Summary (Urdu) *</label>
                 <textarea
-                  rows={3}
+                  rows={2}
                   required
                   value={bookForm.description_ur}
                   onChange={(e) => setBookForm({ ...bookForm, description_ur: e.target.value })}
@@ -1987,6 +2068,36 @@ export default function AdminDashboardPage() {
                   className="w-full p-2.5 border border-gray-300 rounded-xl font-bold focus:border-[#244f17] text-right"
                 />
               </div>
+
+              {/* BOOK TAB 2: KEY LITERATURE HIGHLIGHTS */}
+              <div>
+                <label className="font-bold text-gray-700 block mb-1 text-xs">Key Literature Highlights (Urdu / English)</label>
+                <textarea
+                  rows={2}
+                  value={bookForm.highlights_ur}
+                  onChange={(e) => setBookForm({ ...bookForm, highlights_ur: e.target.value })}
+                  placeholder="مثال: 40 سالہ طبی تجربات پر مبنی نایاب سلیمانی نسخہ جات اور تشخیص..."
+                  className="w-full p-2.5 border border-gray-300 rounded-xl font-bold focus:border-[#244f17] text-right"
+                />
+              </div>
+
+              {/* BOOK TAB 3: DELIVERY & HARDCOPY NOTES */}
+              <div>
+                <label className="font-bold text-gray-700 block mb-1 text-xs">Delivery & Hardcopy Notes (Urdu / English)</label>
+                <textarea
+                  rows={2}
+                  value={bookForm.delivery_notes_ur}
+                  onChange={(e) => setBookForm({ ...bookForm, delivery_notes_ur: e.target.value })}
+                  placeholder="مثال: پاکستان بھر میں 100% اصل مجلد پرنٹ ہارڈ کاپی کی محفوظ ڈلیوری..."
+                  className="w-full p-2.5 border border-gray-300 rounded-xl font-bold focus:border-[#244f17] text-right"
+                />
+              </div>
+
+              <ImageUploader
+                label="Book Cover Front Image"
+                value={bookForm.image_url}
+                onChange={(url) => setBookForm({ ...bookForm, image_url: url })}
+              />
 
               <MultiImageUploader
                 label="Book Gallery Additional Images"

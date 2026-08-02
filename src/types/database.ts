@@ -162,9 +162,14 @@ export interface Book {
   author_en: string;
   author_ur: string;
   price: number;
+  sale_price?: number | null;
   image_url?: string;
   format: string;
   description_en?: string;
   description_ur?: string;
+  highlights_en?: string;
+  highlights_ur?: string;
+  delivery_notes_en?: string;
+  delivery_notes_ur?: string;
   download_url?: string;
 }
