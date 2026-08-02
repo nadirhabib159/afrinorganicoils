@@ -112,7 +112,7 @@ export function Header() {
               {locale === 'ur' ? 'یٰسین دواخانہ دنیا پور' : 'Yaseen Dawa Khana'}
             </div>
             <div className="text-[10px] text-emerald-200 font-sans tracking-widest uppercase">
-              {locale === 'ur' ? '1929 سے قائم شدہ خالص یونانی دواخانہ' : 'Dunyapur Unani Remedies'}
+              {locale === 'ur' ? '1957 سے قائم شدہ قانون مفرد اعضاء دواخانہ' : 'Dunyapur Qanoon Mufrad Azaa Remedies'}
             </div>
           </div>
         </Link>

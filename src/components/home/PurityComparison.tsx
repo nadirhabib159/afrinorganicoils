@@ -60,8 +60,8 @@ export const PurityComparison: React.FC = () => {
           {/* Card 2: Botanical Visual Center Card (Hidden on small mobile screens to keep layout super compact) */}
           <div className="relative rounded-2xl overflow-hidden shadow-lg border border-amber-300 min-h-[250px] hidden md:flex items-center justify-center p-6 text-center text-white">
             <img
-              src="https://images.unsplash.com/photo-1512290900676-26c2a4d4b53b?auto=format&fit=crop&w=600&q=80"
-              alt="Natural Herbs"
+              src="https://images.unsplash.com/photo-1540420773420-3366772f4999?auto=format&fit=crop&w=800&q=80"
+              alt="Natural Botanical Herbs"
               className="absolute inset-0 w-full h-full object-cover brightness-50"
             />
             <div className="relative z-10 space-y-3">

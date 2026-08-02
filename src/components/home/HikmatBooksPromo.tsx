@@ -31,19 +31,19 @@ export const HikmatBooksPromo: React.FC = () => {
 
             <p className="text-xs sm:text-sm text-gray-600 leading-relaxed">
               {locale === 'ur'
-                ? 'اپنے امراض کے لیے سینئر معالج یونانی سے گھر بیٹھے آن لائن مشورہ حاصل کریں اور تجویز کردہ ادویات پارسل کے ذریعے منگوائیں۔'
-                : 'Consult senior Unani physicians online or via phone/WhatsApp to receive personalized herbal treatment plans delivered directly to your doorstep.'
+                ? 'اپنے امراض کے لیے سینئر معالج قانون مفرد اعضاء سے گھر بیٹھے آن لائن مشورہ حاصل کریں اور تجویز کردہ ادویات پارسل کے ذریعے منگوائیں۔'
+                : 'Consult senior Qanoon Mufrad Azaa physicians online or via phone/WhatsApp to receive personalized herbal treatment plans delivered directly to your doorstep.'
               }
             </p>
 
             <ul className="space-y-2 text-xs font-medium text-gray-700">
               <li className="flex items-center gap-2">
                 <CheckCircle className="w-4 h-4 text-emerald-700" />
-                <span>{locale === 'ur' ? 'یونانی اصولِ علاج کے مطابق تشخیص' : 'Principles of Unani Diagnosis & Temperament'}</span>
+                <span>{locale === 'ur' ? 'قانون مفرد اعضاء اصولِ علاج کے مطابق تشخیص' : 'Principles of Qanoon Mufrad Azaa Diagnosis'}</span>
               </li>
               <li className="flex items-center gap-2">
                 <CheckCircle className="w-4 h-4 text-emerald-700" />
-                <span>{locale === 'ur' ? 'کلاسیکی کتبِ طب سے تصدیق شدہ نسخے' : 'Prescriptions from Classical Unani Pharmacopoeia'}</span>
+                <span>{locale === 'ur' ? 'کلاسیکی کتبِ طب سے تصدیق شدہ نسخے' : 'Prescriptions from Classical Pharmacopoeia'}</span>
               </li>
               <li className="flex items-center gap-2">
                 <CheckCircle className="w-4 h-4 text-emerald-700" />

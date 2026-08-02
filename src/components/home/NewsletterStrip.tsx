@@ -44,8 +44,8 @@ export const NewsletterStrip: React.FC = () => {
 
           <p className="text-xs sm:text-sm text-emerald-100">
             {locale === 'ur'
-              ? 'گھر بیٹھے یونانی علاج کی جدید ترین معلومات اور رعایت حاصل کرنے کے لیے اپنا ای میل درج کریں۔'
-              : 'Join our mailing list to receive authentic Unani wellness tips, herbal remedy guides, and seasonal discounts.'
+              ? 'گھر بیٹھے قانون مفرد اعضاء علاج کی معلومات اور رعایت حاصل کرنے کے لیے اپنا ای میل درج کریں۔'
+              : 'Join our mailing list to receive authentic Qanoon Mufrad Azaa wellness tips and herbal remedy guides.'
             }
           </p>
         </div>

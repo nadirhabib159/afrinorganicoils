@@ -25,7 +25,7 @@ export const BestSellers: React.FC<BestSellersProps> = ({ products }) => {
         <div className="flex flex-col sm:flex-row justify-between items-center gap-4">
           <div className="space-y-1 text-center sm:text-left">
             <span className="text-xs font-bold uppercase tracking-widest text-[#456f1c]">
-              {locale === 'ur' ? 'کلاسیکی یونانی ادویات' : 'Classical Unani Medicine'}
+              {locale === 'ur' ? 'کلاسیکی قانون مفرد اعضاء ادویات' : 'Classical Qanoon Mufrad Azaa Medicine'}
             </span>
             <h2 className="text-2xl sm:text-3xl font-serif font-bold text-[#163c22]">
               {t('best_sellers')}

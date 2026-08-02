@@ -44,6 +44,11 @@ const translations: Record<string, Record<Locale, string>> = {
   quick_view: { en: 'Quick View', ur: 'فوری معائنہ' },
   in_stock: { en: 'In Stock', ur: 'دستیاب ہے' },
   out_of_stock: { en: 'Out of Stock', ur: 'ختم ہو چکا ہے' },
+  best_sellers: { en: 'Best Sellers', ur: 'مقبول ترین ادویات' },
+  what_customers_say: { en: 'What Our Customers Say', ur: 'ہمارے صارفین کی رائے' },
+  newsletter_title: { en: 'Subscribe To Our Newsletter', ur: 'نیوز لیٹر کی رکنیت حاصل کریں' },
+  hot: { en: 'HOT', ur: 'مقبول' },
+  sale: { en: 'SALE', ur: 'سیل' },
 
   // Consultation Page
   consult_page_title: { en: 'Online Qanoon Mufrad Azaa Medical Consultation', ur: 'آن لائن طبی مشورہ و دواخانہ اپائنٹمنٹ' },
