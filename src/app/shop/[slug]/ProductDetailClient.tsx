@@ -23,19 +23,19 @@ export const ProductDetailClient: React.FC<ProductDetailClientProps> = ({ produc
   const [quantity, setQuantity] = useState(1);
   const [activeTab, setActiveTab] = useState<'desc' | 'benefits' | 'usage' | 'precautions'>('desc');
 
-  const name = (locale === 'ur' ? product.name_ur : product.name_en) || product.name_ur || product.name_en;
+  const name = (locale === 'ur' ? product.name_ur : product.name_en) || product.name_ur || product.name_en || '';
 
-  const desc = (locale === 'ur' ? (product.description_ur || product.short_description_ur) : (product.description_en || product.short_description_en)) 
-    || product.description_ur || product.short_description_ur || product.description_en || product.short_description_en
-    || 'خالص یونانی نسخہ جات کے مطابق تیار کردہ طب یونانی کی اعلیٰ دوا۔';
+  const desc = (locale === 'ur' 
+    ? (product.description_ur || product.short_description_ur || product.description_en || product.short_description_en) 
+    : (product.description_en || product.short_description_en || product.description_ur || product.short_description_ur)) || '';
 
-  const benefits = (locale === 'ur' ? product.benefits_ur : product.benefits_en) 
-    || product.benefits_ur || product.benefits_en
-    || 'اعصابی، قلبی اور عضلاتی طاقت کی بحالی، اعضاء رئیسہ کی تقویت اور جسمانی توانائی کا اعلیٰ ذریعہ۔';
+  const benefits = (locale === 'ur' 
+    ? (product.benefits_ur || product.benefits_en) 
+    : (product.benefits_en || product.benefits_ur)) || '';
 
-  const usage = (locale === 'ur' ? product.usage_ur : product.usage_en) 
-    || product.usage_ur || product.usage_en
-    || 'ایک چمچ (5 گرام) صبح و شام بعد از غذا ہمراہ نیم گرم دودھ یا عرقِ سونف استعمال کریں۔';
+  const usage = (locale === 'ur' 
+    ? (product.usage_ur || product.usage_en) 
+    : (product.usage_en || product.usage_ur)) || '';
 
   const [selectedVariant, setSelectedVariant] = useState<any>(
     Array.isArray(product.variants) && product.variants.length > 0 ? product.variants[0] : null
@@ -253,9 +253,15 @@ export const ProductDetailClient: React.FC<ProductDetailClientProps> = ({ produc
           </div>
 
           <div className="text-sm text-gray-700 leading-relaxed pt-2">
-            {activeTab === 'desc' && <p>{desc || product.description_ur || product.description_en}</p>}
-            {activeTab === 'benefits' && <p>{benefits || product.benefits_ur || product.benefits_en}</p>}
-            {activeTab === 'usage' && <p>{usage || product.usage_ur || product.usage_en}</p>}
+            {activeTab === 'desc' && (
+              desc ? <p>{desc}</p> : <p className="text-gray-400 italic font-medium">{locale === 'ur' ? 'تفصیلات درج نہیں کی گئیں۔' : 'No description provided.'}</p>
+            )}
+            {activeTab === 'benefits' && (
+              benefits ? <p>{benefits}</p> : <p className="text-gray-400 italic font-medium">{locale === 'ur' ? 'فوائد کی تفصیلات درج نہیں کی گئیں۔' : 'No health benefits specified.'}</p>
+            )}
+            {activeTab === 'usage' && (
+              usage ? <p>{usage}</p> : <p className="text-gray-400 italic font-medium">{locale === 'ur' ? 'طریقہ استعمال درج نہیں کیا گیا۔' : 'No usage instructions specified.'}</p>
+            )}
           </div>
 
           {/* Medical Disclaimer Banner */}

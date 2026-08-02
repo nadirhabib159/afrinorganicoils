@@ -244,25 +244,37 @@ export function BookDetailClient({ book }: BookDetailClientProps) {
           <div className="text-xs text-gray-700 leading-relaxed font-medium">
             {activeTab === 'description' && (
               <div className="space-y-3">
-                <p className="font-serif font-bold text-gray-900 text-sm">
-                  {(isUrdu ? book.description_ur : book.description_en) || book.description_ur || book.description_en || 'طبِ یونانی اور مجربات سلیمانی کا جامع 2-جلدی انسائیکلوپیڈیا۔'}
-                </p>
+                {((isUrdu ? book.description_ur : book.description_en) || book.description_ur || book.description_en) ? (
+                  <p className="font-serif font-bold text-gray-900 text-sm">
+                    {(isUrdu ? book.description_ur : book.description_en) || book.description_ur || book.description_en}
+                  </p>
+                ) : (
+                  <p className="text-gray-400 italic font-medium">{isUrdu ? 'تفصیلات درج نہیں کی گئیں۔' : 'No description provided.'}</p>
+                )}
               </div>
             )}
 
             {activeTab === 'benefits' && (
               <div className="space-y-3">
-                <p className="font-serif font-bold text-gray-900 text-sm">
-                  {(isUrdu ? book.highlights_ur : book.highlights_en) || book.highlights_ur || book.highlights_en || 'حکیم سلیمان صاحب کی 40 سالہ طبی تحقیق، طب یونانی اور مجربات سلیمانی پر مبنی مستند طبی مواد۔'}
-                </p>
+                {((isUrdu ? book.highlights_ur : book.highlights_en) || book.highlights_ur || book.highlights_en) ? (
+                  <p className="font-serif font-bold text-gray-900 text-sm">
+                    {(isUrdu ? book.highlights_ur : book.highlights_en) || book.highlights_ur || book.highlights_en}
+                  </p>
+                ) : (
+                  <p className="text-gray-400 italic font-medium">{isUrdu ? 'کتاب کے نمایاں نکات درج نہیں کیے گئے۔' : 'No literature highlights specified.'}</p>
+                )}
               </div>
             )}
 
             {activeTab === 'usage' && (
               <div className="space-y-3">
-                <p className="font-serif font-bold text-gray-900 text-sm">
-                  {(isUrdu ? book.delivery_notes_ur : book.delivery_notes_en) || book.delivery_notes_ur || book.delivery_notes_en || 'پاکستان بھر میں محفوظ ہارڈ کاپی کی باحفاظت ڈلیوری ٹی سی ایس اور ٹی پی ایس کے ذریعے دستیاب ہے۔'}
-                </p>
+                {((isUrdu ? book.delivery_notes_ur : book.delivery_notes_en) || book.delivery_notes_ur || book.delivery_notes_en) ? (
+                  <p className="font-serif font-bold text-gray-900 text-sm">
+                    {(isUrdu ? book.delivery_notes_ur : book.delivery_notes_en) || book.delivery_notes_ur || book.delivery_notes_en}
+                  </p>
+                ) : (
+                  <p className="text-gray-400 italic font-medium">{isUrdu ? 'ڈلیوری کی تفصیلات درج نہیں کی گئیں۔' : 'No delivery notes specified.'}</p>
+                )}
               </div>
             )}
           </div>
