@@ -16,11 +16,11 @@ interface SettingsContextType {
 }
 
 const defaultSettings: GeneralSettings = {
-  company_name: 'Yaseen Dawa Khana Dunyapur',
-  company_address: 'Main Bazar, Dunyapur, District Lodhran, Punjab, Pakistan',
-  company_phone: '+92 300 1234567',
-  whatsapp_number: '923447014392',
-  invoice_footer_notes: 'Thank you for choosing Yaseen Dawa Khana Dunyapur. Pure Unani Herbal Medicine Since 1929.'
+  company_name: 'Afrin Organic Oils (SMC-Private) Limited',
+  company_address: 'Plot No. D-108, Civil Area, Okara Cantt, Okara, Punjab, Pakistan',
+  company_phone: '0307-7771368',
+  whatsapp_number: '923077771368',
+  invoice_footer_notes: 'Thank you for choosing Afrin Organic Oils. Certified 100% Pure Cold-Pressed Botanical Oils.'
 };
 
 const SettingsContext = createContext<SettingsContextType | undefined>(undefined);

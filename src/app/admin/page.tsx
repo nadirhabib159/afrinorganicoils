@@ -2,40 +2,40 @@
 
 import React, { useState, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
-import { Product, Order, Category, Book } from '@/types/database';
+import { Product, Order, Category, ProductVariant } from '@/types/database';
 import { useSettings } from '@/context/SettingsContext';
 import { InvoiceModal } from '@/components/admin/InvoiceModal';
-import { AppointmentSlipModal } from '@/components/admin/AppointmentSlipModal';
 import { ImageUploader } from '@/components/admin/ImageUploader';
-import { MultiImageUploader } from '@/components/admin/MultiImageUploader';
 import { Toast } from '@/components/ui/Toast';
 import { ConfirmModal } from '@/components/ui/ConfirmModal';
 import { 
   ShoppingBag, 
   Package, 
-  Users, 
   DollarSign, 
   Plus, 
   Edit, 
   Trash2, 
   LogOut, 
-  Calendar, 
   Mail, 
   CheckCircle,
   RefreshCw,
   Search,
-  FileText,
   Settings,
-  BookOpen,
-  Video,
-  BarChart3,
   Layers,
-  Sparkles,
+  Building2,
+  Printer,
+  ShieldCheck,
+  MapPin,
   Phone,
-  MessageCircle,
-  Truck,
-  Printer
+  Sparkles,
+  Tag,
+  Star,
+  Flame,
+  Check,
+  Image as ImageIcon
 } from 'lucide-react';
+
+const SIZE_PRESETS = ['30ml', '50ml', '100ml', '250ml', '500ml', '1 Liter'];
 
 export default function AdminDashboardPage() {
   const router = useRouter();
@@ -49,29 +49,23 @@ export default function AdminDashboardPage() {
   }, []);
 
   const [activeTab, setActiveTab] = useState<
-    'overview' | 'orders' | 'products' | 'categories' | 'books' | 'book_orders' | 'appointments' | 'inquiries' | 'blogs' | 'videos' | 'delivery_locations' | 'general' | 'analytics'
+    'overview' | 'orders' | 'products' | 'categories' | 'distributors' | 'inquiries' | 'general'
   >('overview');
 
   // Master Data State
   const [orders, setOrders] = useState<Order[]>([]);
   const [products, setProducts] = useState<Product[]>([]);
   const [categories, setCategories] = useState<Category[]>([]);
-  const [books, setBooks] = useState<Book[]>([]);
-  const [bookOrders, setBookOrders] = useState<any[]>([]);
-  const [appointments, setAppointments] = useState<any[]>([]);
+  const [distributors, setDistributors] = useState<any[]>([]);
   const [contacts, setContacts] = useState<any[]>([]);
-  const [blogs, setBlogs] = useState<any[]>([]);
-  const [videos, setVideos] = useState<any[]>([]);
-  const [deliveryLocations, setDeliveryLocations] = useState<any[]>([]);
-  const [analytics, setAnalytics] = useState<any[]>([]);
 
-  // General Contact Settings State
+  // General Settings State
   const [generalSettings, setGeneralSettings] = useState({
-    company_name: 'Yaseen Dawa Khana Dunyapur',
-    company_address: 'Main Bazar, Dunyapur, District Lodhran, Punjab, Pakistan',
-    company_phone: '+92 300 1234567',
-    whatsapp_number: '923447014392',
-    invoice_footer_notes: 'Thank you for choosing Yaseen Dawa Khana Dunyapur. Pure Unani Herbal Medicine Since 1929.'
+    company_name: 'Afrin Organic Oils (SMC-Private) Limited',
+    company_address: 'Plot No. D-108, Civil Area, Okara Cantt, Okara, Punjab, Pakistan',
+    company_phone: '0307-7771368',
+    whatsapp_number: '923077771368',
+    invoice_footer_notes: 'Thank you for choosing Afrin Organic Oils. Certified 100% Pure Cold-Pressed Botanical Oils.'
   });
 
   const [loading, setLoading] = useState(true);
@@ -92,533 +86,153 @@ export default function AdminDashboardPage() {
 
   // Modal States
   const [selectedInvoiceOrder, setSelectedInvoiceOrder] = useState<Order | null>(null);
-  const [selectedAppointmentSlip, setSelectedAppointmentSlip] = useState<any | null>(null);
-
   const [showProductModal, setShowProductModal] = useState(false);
   const [editingProduct, setEditingProduct] = useState<Product | null>(null);
 
   const [showCategoryModal, setShowCategoryModal] = useState(false);
+  const [editingCategory, setEditingCategory] = useState<Category | null>(null);
 
-  const [showBookModal, setShowBookModal] = useState(false);
-  const [editingBook, setEditingBook] = useState<Book | null>(null);
+  const [showDistributorModal, setShowDistributorModal] = useState(false);
+  const [editingDistributor, setEditingDistributor] = useState<any | null>(null);
 
-  const [showBlogModal, setShowBlogModal] = useState(false);
-  const [editingBlog, setEditingBlog] = useState<any | null>(null);
-
-  const [showVideoModal, setShowVideoModal] = useState(false);
-  const [editingVideo, setEditingVideo] = useState<any | null>(null);
-
-  const [editingOrder, setEditingOrder] = useState<Order | null>(null);
-  const [editingBookOrder, setEditingBookOrder] = useState<any | null>(null);
-
-  // Form States
-  const [productForm, setProductForm] = useState<{
-    sku: string;
-    name_en: string;
-    name_ur: string;
-    regular_price: number;
-    sale_price: number;
-    stock_quantity: number;
-    category_slug: string;
-    image_url: string;
-    gallery_urls: string[];
-    short_description_en: string;
-    short_description_ur: string;
-    benefits_en: string;
-    benefits_ur: string;
-    usage_en: string;
-    usage_ur: string;
-    enable_variants: boolean;
-    variants: Array<{
-      id: string;
-      title_en: string;
-      title_ur: string;
-      regular_price: number;
-      sale_price: number;
-    }>;
-  }>({
+  // Advanced Product & Variants Form State
+  const [productForm, setProductForm] = useState({
     sku: '',
     name_en: '',
     name_ur: '',
-    regular_price: 500,
-    sale_price: 300,
+    category_slug: 'carrier-oils',
+    regular_price: 950,
+    sale_price: 850,
     stock_quantity: 100,
-    category_slug: 'general-wellness',
+    status: 'in_stock' as 'in_stock' | 'out_of_stock',
     image_url: 'https://images.unsplash.com/photo-1608571423902-eed4a5ad8108?auto=format&fit=crop&w=600&q=80',
-    gallery_urls: [],
+    images: [] as string[],
     short_description_en: '',
     short_description_ur: '',
+    full_description_en: '',
+    full_description_ur: '',
     benefits_en: '',
     benefits_ur: '',
-    usage_en: '',
-    usage_ur: '',
-    enable_variants: false,
-    variants: [
-      { id: 'v1', title_en: 'Small (50g)', title_ur: 'چھوٹا (50 گرام)', regular_price: 350, sale_price: 300 },
-      { id: 'v2', title_en: 'Medium (100g)', title_ur: 'درمیانہ (100 گرام)', regular_price: 650, sale_price: 550 },
-      { id: 'v3', title_en: 'Large (250g)', title_ur: 'بڑا (250 گرام)', regular_price: 1400, sale_price: 1200 }
-    ]
+    usage_instructions_en: '',
+    usage_instructions_ur: '',
+    ingredients_en: '',
+    ingredients_ur: '',
+    is_featured: false,
+    is_bestseller: false,
+    is_new_arrival: false,
+    variants: [] as ProductVariant[]
   });
 
   const [categoryForm, setCategoryForm] = useState({
     name_en: '',
     name_ur: '',
-    image_url: 'https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?auto=format&fit=crop&w=400&q=80',
-    product_count_display: 10
+    image_url: 'https://images.unsplash.com/photo-1608571423902-eed4a5ad8108?auto=format&fit=crop&w=400&q=80',
+    product_count_display: 10,
+    display_order: 1
   });
 
-  const [bookForm, setBookForm] = useState<{
-    title_en: string;
-    title_ur: string;
-    author_en: string;
-    author_ur: string;
-    price: number;
-    sale_price: number;
-    category_slug: string;
-    format: string;
-    image_url: string;
-    gallery_urls: string[];
-    description_en: string;
-    description_ur: string;
-    highlights_en: string;
-    highlights_ur: string;
-    delivery_notes_en: string;
-    delivery_notes_ur: string;
-  }>({
-    title_en: '',
-    title_ur: '',
-    author_en: 'Hakeem Muhammad Tahir Yaseen',
-    author_ur: 'حکیم محمد طاہر یاسین',
-    price: 500,
-    sale_price: 300,
-    category_slug: 'classical-pharmacopoeia',
-    format: 'Physical Hardcover',
-    image_url: 'https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?auto=format&fit=crop&w=600&q=80',
-    gallery_urls: [],
-    description_en: '',
-    description_ur: '',
-    highlights_en: '',
-    highlights_ur: '',
-    delivery_notes_en: '',
-    delivery_notes_ur: ''
+  const [distributorForm, setDistributorForm] = useState({
+    city: 'Okara',
+    name_en: '',
+    name_ur: '',
+    contact_person: '',
+    phone: '0307-7771368',
+    address_en: '',
+    is_hub: false,
+    display_order: 1
   });
 
-  const [blogForm, setBlogForm] = useState({
-    title_en: '',
-    title_ur: '',
-    excerpt_en: '',
-    excerpt_ur: '',
-    content_en: '',
-    content_ur: '',
-    author: 'Hakeem Nadir Habib',
-    category: 'Unani Herbal Medicine',
-    image_url: 'https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?auto=format&fit=crop&w=600&q=80',
-    gallery_urls: [] as string[]
+  const [orderStatusFilter, setOrderStatusFilter] = useState<string>('all');
+
+  const handleUpdateOrderStatus = async (orderId: string, status: string) => {
+    try {
+      const res = await fetch('/api/admin/orders', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ action: 'update_status', id: orderId, status })
+      });
+      const data = await res.json();
+      if (data.success) {
+        setToast({ message: `Order status updated to ${status.toUpperCase()}!`, type: 'success' });
+        fetchMasterData();
+      } else {
+        setToast({ message: `Failed: ${data.error}`, type: 'error' });
+      }
+    } catch (err: any) {
+      setToast({ message: `Error: ${err.message}`, type: 'error' });
+    }
+  };
+
+  const handleDeleteOrder = (orderId: string, orderNumber: string) => {
+    setConfirmState({
+      isOpen: true,
+      title: 'Delete Order',
+      message: `Are you sure you want to delete order "${orderNumber}"?`,
+      onConfirm: async () => {
+        try {
+          const res = await fetch('/api/admin/orders', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ action: 'delete', id: orderId })
+          });
+          const data = await res.json();
+          if (data.success) {
+            setToast({ message: 'Order deleted successfully!', type: 'success' });
+            fetchMasterData();
+          } else {
+            setToast({ message: `Failed: ${data.error}`, type: 'error' });
+          }
+        } catch (err: any) {
+          setToast({ message: `Error: ${err.message}`, type: 'error' });
+        } finally {
+          setConfirmState((prev) => ({ ...prev, isOpen: false }));
+        }
+      }
+    });
+  };
+
+  const filteredOrders = orders.filter((o) => {
+    if (orderStatusFilter === 'all') return true;
+    return o.status?.toLowerCase() === orderStatusFilter.toLowerCase();
   });
 
-  const [videoForm, setVideoForm] = useState({
-    title_en: '',
-    title_ur: '',
-    video_url: '',
-    description_en: '',
-    description_ur: '',
-    category: 'Unani Video Lectures'
-  });
-
+  // Session Validation
   useEffect(() => {
     const session = localStorage.getItem('sulemani_admin_session');
     if (session !== 'authenticated') {
       router.push('/admin/login');
     } else {
       setAuthenticated(true);
-      fetchAdminData();
+      fetchMasterData();
     }
   }, [router]);
 
-  const showToast = (message: string, type: 'success' | 'error' = 'success') => {
-    setToast({ message, type });
-  };
-
-  const askConfirmation = (title: string, message: string, onConfirm: () => void) => {
-    setConfirmState({
-      isOpen: true,
-      title,
-      message,
-      onConfirm: () => {
-        setConfirmState(prev => ({ ...prev, isOpen: false }));
-        onConfirm();
-      }
-    });
-  };
-
-  const [showDeliveryModal, setShowDeliveryModal] = useState(false);
-  const [editingLocation, setEditingLocation] = useState<any | null>(null);
-  const [deliverySearchQuery, setDeliverySearchQuery] = useState('');
-  const [locationForm, setLocationForm] = useState({
-    city_name_en: '',
-    city_name_ur: '',
-    shipping_cost: 250,
-    is_active: true,
-    display_order: 50
-  });
-
-  const fetchDeliveryLocations = async () => {
-    try {
-      const res = await fetch('/api/admin/delivery-locations');
-      const data = await res.json();
-      if (data.success) {
-        setDeliveryLocations(data.locations || []);
-      }
-    } catch (err) {
-      console.error('Failed to fetch delivery locations', err);
-    }
-  };
-
-  const handleSaveLocation = async () => {
-    try {
-      const res = await fetch('/api/admin/delivery-locations', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          action: editingLocation ? 'update_location' : 'create_location',
-          id: editingLocation?.id,
-          location: locationForm
-        })
-      });
-      const data = await res.json();
-      if (data.success) {
-        showToast(editingLocation ? 'City shipping rate updated!' : 'New city delivery location added!');
-        setShowDeliveryModal(false);
-        fetchDeliveryLocations();
-      } else {
-        showToast(data.error || 'Failed to save city location', 'error');
-      }
-    } catch (err: any) {
-      showToast(err.message, 'error');
-    }
-  };
-
-  const handleDeleteLocation = (id: string, cityName: string) => {
-    askConfirmation('Delete Delivery Location', `Are you sure you want to delete ${cityName}?`, async () => {
-      try {
-        const res = await fetch('/api/admin/delivery-locations', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ action: 'delete_location', id })
-        });
-        const data = await res.json();
-        if (data.success) {
-          showToast('City location deleted');
-          fetchDeliveryLocations();
-        }
-      } catch (err: any) {
-        showToast(err.message, 'error');
-      }
-    });
-  };
-
-  const fetchAdminData = async () => {
+  const fetchMasterData = async () => {
     setLoading(true);
     try {
-      fetchDeliveryLocations();
-      const res = await fetch('/api/admin/data');
+      const res = await fetch('/api/admin/data', { cache: 'no-store' });
       const data = await res.json();
 
       if (data.success) {
         setOrders(data.orders || []);
         setProducts(data.products || []);
         setCategories(data.categories || []);
-        setBooks(data.books || []);
-        setBookOrders(data.bookOrders || []);
-        setAppointments(data.appointments || []);
+        setDistributors(data.distributors || []);
         setContacts(data.contacts || []);
-        setBlogs(data.blogs || []);
-        setVideos(data.videos || []);
-        setAnalytics(data.analytics || []);
 
-        const savedSettings = data.settings?.find((s: any) => s.key === 'company_invoice_details');
-        if (savedSettings?.value) {
-          setGeneralSettings(prev => ({ ...prev, ...savedSettings.value }));
+        if (data.settings && data.settings.length > 0) {
+          const sMap: any = {};
+          data.settings.forEach((s: any) => { sMap[s.key] = s.value; });
+          setGeneralSettings((prev) => ({ ...prev, ...sMap }));
         }
+      } else {
+        setToast({ message: `Error: ${data.error}`, type: 'error' });
       }
-    } catch (err) {
-      console.error('Failed to fetch admin data via API', err);
+    } catch (err: any) {
+      setToast({ message: `Fetch Error: ${err.message}`, type: 'error' });
     } finally {
       setLoading(false);
     }
-  };
-
-  // Remedies Orders Actions
-  const handleUpdateOrderStatus = async (orderId: string, newStatus: string) => {
-    await fetch('/api/admin/orders', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ action: 'update_status', id: orderId, status: newStatus })
-    });
-    showToast('Order status updated');
-    fetchAdminData();
-  };
-
-  const handleDeleteOrder = (orderId: string) => {
-    askConfirmation('Delete Order', 'Are you sure you want to delete this order permanently?', async () => {
-      await fetch('/api/admin/orders', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ action: 'delete', id: orderId })
-      });
-      showToast('Order deleted successfully');
-      fetchAdminData();
-    });
-  };
-
-  const handleSaveOrderEdit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!editingOrder) return;
-    await fetch('/api/admin/orders', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        action: 'edit_details',
-        id: editingOrder.id,
-        customer_name: editingOrder.customer_name,
-        customer_phone: editingOrder.customer_phone,
-        customer_email: editingOrder.customer_email,
-        shipping_address: editingOrder.shipping_address
-      })
-    });
-    setEditingOrder(null);
-    showToast('Order details updated');
-    fetchAdminData();
-  };
-
-  // Book Orders Actions
-  const handleUpdateBookOrderStatus = async (orderId: string, newStatus: string) => {
-    await fetch('/api/admin/books', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ action: 'update_book_order_status', id: orderId, status: newStatus })
-    });
-    showToast('Book order status updated');
-    fetchAdminData();
-  };
-
-  const handleSaveBookOrderEdit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!editingBookOrder) return;
-    await fetch('/api/admin/books', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        action: 'edit_book_order',
-        id: editingBookOrder.id,
-        customer_name: editingBookOrder.customer_name,
-        customer_phone: editingBookOrder.customer_phone,
-        shipping_address: editingBookOrder.shipping_address
-      })
-    });
-    setEditingBookOrder(null);
-    showToast('Book order details updated');
-    fetchAdminData();
-  };
-
-  const handleDeleteBookOrder = (orderId: string) => {
-    askConfirmation('Delete Book Order', 'Delete this book purchase record permanently?', async () => {
-      await fetch('/api/admin/books', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ action: 'delete_book_order', id: orderId })
-      });
-      showToast('Book order deleted');
-      fetchAdminData();
-    });
-  };
-
-  // Inquiries Actions
-  const handleDeleteContact = (contactId: string) => {
-    askConfirmation('Delete Inquiry', 'Are you sure you want to delete this customer inquiry?', async () => {
-      await fetch('/api/admin/data', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ action: 'delete_contact', id: contactId })
-      });
-      showToast('Inquiry deleted from Supabase');
-      fetchAdminData();
-    });
-  };
-
-  // General Settings Action
-  const handleSaveGeneralSettings = async (e: React.FormEvent) => {
-    e.preventDefault();
-    await fetch('/api/admin/settings', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ key: 'company_invoice_details', value: generalSettings })
-    });
-    await refetchSettings();
-    showToast('General Settings Saved! Storefront Updated in Real-Time.');
-  };
-
-  // Product Actions
-  const handleSaveProduct = async (e: React.FormEvent) => {
-    e.preventDefault();
-    const action = editingProduct ? 'update' : 'create';
-    const id = editingProduct ? editingProduct.id : undefined;
-
-    await fetch('/api/admin/products', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ action, id, product: productForm })
-    });
-
-    setShowProductModal(false);
-    setEditingProduct(null);
-    showToast(editingProduct ? 'Product Updated!' : 'New Product Created!');
-    fetchAdminData();
-  };
-
-  const handleDeleteProduct = (productId: string) => {
-    askConfirmation('Delete Product', 'Are you sure you want to delete this product from the database?', async () => {
-      await fetch('/api/admin/products', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ action: 'delete', id: productId })
-      });
-      showToast('Product deleted from database');
-      fetchAdminData();
-    });
-  };
-
-  // Category Actions
-  const handleSaveCategory = async (e: React.FormEvent) => {
-    e.preventDefault();
-    await fetch('/api/admin/categories', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ action: 'create', category: categoryForm })
-    });
-    setShowCategoryModal(false);
-    showToast('Product Category Added!');
-    fetchAdminData();
-  };
-
-  const handleDeleteCategory = (catId: string) => {
-    askConfirmation('Delete Category', 'Delete this category?', async () => {
-      await fetch('/api/admin/categories', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ action: 'delete', id: catId })
-      });
-      showToast('Category deleted');
-      fetchAdminData();
-    });
-  };
-
-  // Book Actions
-  const handleSaveBook = async (e: React.FormEvent) => {
-    e.preventDefault();
-    const action = editingBook ? 'update_book' : 'create_book';
-    const id = editingBook ? editingBook.id : undefined;
-
-    try {
-      const res = await fetch('/api/admin/books', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ action, id, book: bookForm })
-      });
-      const data = await res.json();
-
-      if (data.success) {
-        setShowBookModal(false);
-        setEditingBook(null);
-        showToast(editingBook ? 'Book Details Updated!' : 'New Book Added to Catalogue!');
-        fetchAdminData();
-      } else {
-        showToast(data.error || 'Failed to save book', 'error');
-      }
-    } catch (err: any) {
-      showToast(err.message || 'Network error saving book', 'error');
-    }
-  };
-
-  const handleDeleteBook = (bookId: string) => {
-    askConfirmation('Delete Book', 'Are you sure you want to delete this book permanently?', async () => {
-      await fetch('/api/admin/books', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ action: 'delete_book', id: bookId })
-      });
-      showToast('Book deleted');
-      fetchAdminData();
-    });
-  };
-
-  // Blog Actions
-  const handleSaveBlog = async (e: React.FormEvent) => {
-    e.preventDefault();
-    const action = editingBlog ? 'update' : 'create';
-    const id = editingBlog ? editingBlog.id : undefined;
-
-    await fetch('/api/admin/blogs', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ action, id, blog: blogForm })
-    });
-
-    setShowBlogModal(false);
-    setEditingBlog(null);
-    showToast(editingBlog ? 'Blog Article Updated!' : 'New Blog Article Created!');
-    fetchAdminData();
-  };
-
-  const handleDeleteBlog = (blogId: string) => {
-    askConfirmation('Delete Blog Article', 'Delete this blog article from the storefront?', async () => {
-      await fetch('/api/admin/blogs', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ action: 'delete', id: blogId })
-      });
-      showToast('Blog deleted');
-      fetchAdminData();
-    });
-  };
-
-  // Video Actions
-  const handleSaveVideo = async (e: React.FormEvent) => {
-    e.preventDefault();
-    const action = editingVideo ? 'update' : 'create';
-    const id = editingVideo ? editingVideo.id : undefined;
-
-    try {
-      const res = await fetch('/api/admin/videos', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ action, id, video: videoForm })
-      });
-      const data = await res.json();
-
-      if (data.success) {
-        setShowVideoModal(false);
-        setEditingVideo(null);
-        showToast(editingVideo ? 'Video Lecture Updated!' : 'New Video Lecture Added!');
-        fetchAdminData();
-      } else {
-        showToast(data.error || 'Failed to save video lecture', 'error');
-      }
-    } catch (err: any) {
-      showToast(err.message || 'Network error saving video', 'error');
-    }
-  };
-
-  const handleDeleteVideo = (videoId: string) => {
-    askConfirmation('Delete Video Lecture', 'Delete this video lecture from the storefront?', async () => {
-      await fetch('/api/admin/videos', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ action: 'delete', id: videoId })
-      });
-      showToast('Video lecture deleted');
-      fetchAdminData();
-    });
   };
 
   const handleLogout = () => {
@@ -626,999 +240,248 @@ export default function AdminDashboardPage() {
     router.push('/admin/login');
   };
 
+  // Category Operations
+  const handleSaveCategory = async (e: React.FormEvent) => {
+    e.preventDefault();
+    try {
+      const action = editingCategory ? 'update' : 'create';
+      const res = await fetch('/api/admin/categories', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          action,
+          id: editingCategory?.id,
+          category: categoryForm
+        })
+      });
+
+      const data = await res.json();
+      if (data.success) {
+        setToast({
+          message: editingCategory ? 'Category updated!' : 'New Category created successfully!',
+          type: 'success'
+        });
+        setShowCategoryModal(false);
+        setEditingCategory(null);
+        fetchMasterData();
+      } else {
+        setToast({ message: `Failed: ${data.error}`, type: 'error' });
+      }
+    } catch (err: any) {
+      setToast({ message: `Error: ${err.message}`, type: 'error' });
+    }
+  };
+
+  const handleDeleteCategory = (catId: string, name: string) => {
+    setConfirmState({
+      isOpen: true,
+      title: 'Delete Category',
+      message: `Are you sure you want to delete category "${name}"?`,
+      onConfirm: async () => {
+        try {
+          const res = await fetch('/api/admin/categories', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ action: 'delete', id: catId })
+          });
+          const data = await res.json();
+          if (data.success) {
+            setToast({ message: 'Category deleted!', type: 'success' });
+            fetchMasterData();
+          } else {
+            setToast({ message: `Failed: ${data.error}`, type: 'error' });
+          }
+        } catch (err: any) {
+          setToast({ message: `Error: ${err.message}`, type: 'error' });
+        } finally {
+          setConfirmState((prev) => ({ ...prev, isOpen: false }));
+        }
+      }
+    });
+  };
+
+  // Product Operations
+  const handleSaveProduct = async (e: React.FormEvent) => {
+    e.preventDefault();
+    try {
+      const action = editingProduct ? 'update' : 'create';
+      const res = await fetch('/api/admin/products', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          action,
+          id: editingProduct?.id,
+          product: productForm
+        })
+      });
+
+      const data = await res.json();
+      if (data.success) {
+        setToast({
+          message: editingProduct ? 'Product updated!' : 'New Product created successfully!',
+          type: 'success'
+        });
+        setShowProductModal(false);
+        setEditingProduct(null);
+        fetchMasterData();
+      } else {
+        setToast({ message: `Failed: ${data.error}`, type: 'error' });
+      }
+    } catch (err: any) {
+      setToast({ message: `Error: ${err.message}`, type: 'error' });
+    }
+  };
+
+  const handleDeleteProduct = (prodId: string, name: string) => {
+    setConfirmState({
+      isOpen: true,
+      title: 'Delete Product',
+      message: `Are you sure you want to delete product "${name}"?`,
+      onConfirm: async () => {
+        try {
+          const res = await fetch('/api/admin/products', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ action: 'delete', id: prodId })
+          });
+          const data = await res.json();
+          if (data.success) {
+            setToast({ message: 'Product deleted!', type: 'success' });
+            fetchMasterData();
+          } else {
+            setToast({ message: `Failed: ${data.error}`, type: 'error' });
+          }
+        } catch (err: any) {
+          setToast({ message: `Error: ${err.message}`, type: 'error' });
+        } finally {
+          setConfirmState((prev) => ({ ...prev, isOpen: false }));
+        }
+      }
+    });
+  };
+
+  // Size Variant Helper Actions
+  const handleAddVariant = (presetSize?: string) => {
+    const newVariant: ProductVariant = {
+      size: presetSize || '100ml',
+      price: productForm.regular_price || 950,
+      sale_price: productForm.sale_price || 850,
+      sku: `${productForm.sku || 'AFR'}-${(productForm.variants?.length || 0) + 1}`,
+      stock_quantity: 50,
+      status: 'in_stock'
+    };
+    setProductForm({
+      ...productForm,
+      variants: [...(productForm.variants || []), newVariant]
+    });
+  };
+
+  const handleUpdateVariant = (index: number, updated: Partial<ProductVariant>) => {
+    const list = [...(productForm.variants || [])];
+    list[index] = { ...list[index], ...updated };
+    setProductForm({ ...productForm, variants: list });
+  };
+
+  const handleRemoveVariant = (index: number) => {
+    const list = [...(productForm.variants || [])];
+    list.splice(index, 1);
+    setProductForm({ ...productForm, variants: list });
+  };
+
+  // Image Helper Actions
+  const handleAddImage = (url: string) => {
+    if (!url) return;
+    const currentImages = productForm.images || [];
+    if (!currentImages.includes(url)) {
+      setProductForm({
+        ...productForm,
+        image_url: productForm.image_url || url,
+        images: [...currentImages, url]
+      });
+    }
+  };
+
+  const handleRemoveImage = (index: number) => {
+    const list = [...(productForm.images || [])];
+    list.splice(index, 1);
+    setProductForm({
+      ...productForm,
+      image_url: list[0] || '',
+      images: list
+    });
+  };
+
+  // Distributor Operations
+  const handleSaveDistributor = async (e: React.FormEvent) => {
+    e.preventDefault();
+    try {
+      const action = editingDistributor ? 'update' : 'create';
+      const res = await fetch('/api/admin/distributors', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          action,
+          id: editingDistributor?.id,
+          distributor: distributorForm
+        })
+      });
+
+      const data = await res.json();
+      if (data.success) {
+        setToast({
+          message: editingDistributor ? 'Distributor updated!' : 'New Distributor added!',
+          type: 'success'
+        });
+        setShowDistributorModal(false);
+        setEditingDistributor(null);
+        fetchMasterData();
+      } else {
+        setToast({ message: `Failed: ${data.error}`, type: 'error' });
+      }
+    } catch (err: any) {
+      setToast({ message: `Error: ${err.message}`, type: 'error' });
+    }
+  };
+
+  // General Settings Save
+  const handleSaveSettings = async (e: React.FormEvent) => {
+    e.preventDefault();
+    try {
+      const res = await fetch('/api/admin/settings', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ settings: generalSettings })
+      });
+      const data = await res.json();
+      if (data.success) {
+        setToast({ message: 'Settings saved & updated!', type: 'success' });
+        refetchSettings();
+      } else {
+        setToast({ message: `Failed: ${data.error}`, type: 'error' });
+      }
+    } catch (err: any) {
+      setToast({ message: `Error: ${err.message}`, type: 'error' });
+    }
+  };
+
   if (!authenticated) return null;
 
-  const totalRevenue = orders.reduce((sum, o) => sum + Number(o.grand_total || 0), 0);
+  const totalRevenue = orders.reduce((sum, o) => sum + (o.grand_total || 0), 0);
 
   return (
-    <div dir="ltr" lang="en" className="bg-gray-100 min-h-screen font-sans flex flex-col notranslate" translate="no">
+    <div dir="ltr" lang="en" className="min-h-screen bg-[#FAF6EF] font-sans text-[#1A201C] flex flex-col notranslate" translate="no">
       
-      {/* Top Header */}
-      <header className="bg-[#244f17] text-white px-6 py-4 flex items-center justify-between shadow-lg border-b-2 border-[#e1ad24]">
-        <div className="flex items-center gap-3">
-          <div className="w-10 h-10 rounded-full bg-[#e1ad24] text-emerald-950 flex items-center justify-center font-bold text-xl shadow">
-            🌿
-          </div>
-          <div>
-            <h1 className="font-serif font-extrabold text-xl text-amber-300">
-              Yaseen Dawa Khana Dunyapur Admin Suite
-            </h1>
-            <p className="text-[10px] text-emerald-200">Management & Control Center</p>
-          </div>
-        </div>
+      {/* Toast Feedback */}
+      {toast && <Toast message={toast.message} type={toast.type} onClose={() => setToast(null)} />}
 
-        <div className="flex items-center gap-3 text-xs font-bold">
-          <button
-            onClick={() => setActiveTab('general')}
-            className="flex items-center gap-1.5 bg-[#e1ad24] text-emerald-950 hover:bg-amber-400 px-3.5 py-2 rounded-xl transition-colors shadow cursor-pointer"
-          >
-            <Settings className="w-4 h-4" />
-            <span>General Settings</span>
-          </button>
-          <button
-            onClick={fetchAdminData}
-            className="flex items-center gap-1.5 bg-emerald-800 hover:bg-emerald-700 px-3.5 py-2 rounded-xl transition-colors cursor-pointer"
-          >
-            <RefreshCw className="w-4 h-4" />
-            <span>Sync</span>
-          </button>
-          <button
-            onClick={handleLogout}
-            className="flex items-center gap-1.5 bg-rose-700 hover:bg-rose-800 px-3.5 py-2 rounded-xl text-white transition-colors cursor-pointer"
-          >
-            <LogOut className="w-4 h-4" />
-            <span>Logout</span>
-          </button>
-        </div>
-      </header>
-
-      {/* Main Container */}
-      <div className="flex-1 max-w-7xl w-full mx-auto p-6 space-y-6">
-        
-        {/* Navigation Tabs */}
-        <div className="flex flex-wrap bg-white p-2 rounded-2xl border border-gray-200 shadow-sm gap-2 text-xs font-bold">
-          <button
-            onClick={() => setActiveTab('overview')}
-            className={`px-4 py-2 rounded-xl transition-colors cursor-pointer ${activeTab === 'overview' ? 'bg-[#244f17] text-amber-300 shadow' : 'text-gray-600 hover:bg-gray-100'}`}
-          >
-            Dashboard Overview
-          </button>
-          <button
-            onClick={() => setActiveTab('orders')}
-            className={`px-4 py-2 rounded-xl transition-colors cursor-pointer ${activeTab === 'orders' ? 'bg-[#244f17] text-amber-300 shadow' : 'text-gray-600 hover:bg-gray-100'}`}
-          >
-            Products Orders ({orders.length})
-          </button>
-          <button
-            onClick={() => setActiveTab('products')}
-            className={`px-4 py-2 rounded-xl transition-colors cursor-pointer ${activeTab === 'products' ? 'bg-[#244f17] text-amber-300 shadow' : 'text-gray-600 hover:bg-gray-100'}`}
-          >
-            Products Catalog ({products.length})
-          </button>
-          <button
-            onClick={() => setActiveTab('categories')}
-            className={`px-4 py-2 rounded-xl transition-colors cursor-pointer ${activeTab === 'categories' ? 'bg-[#244f17] text-amber-300 shadow' : 'text-gray-600 hover:bg-gray-100'}`}
-          >
-            Product Categories ({categories.length})
-          </button>
-          <button
-            onClick={() => setActiveTab('books')}
-            className={`px-4 py-2 rounded-xl transition-colors cursor-pointer ${activeTab === 'books' ? 'bg-[#244f17] text-amber-300 shadow' : 'text-gray-600 hover:bg-gray-100'}`}
-          >
-            Books Catalogue ({books.length})
-          </button>
-          <button
-            onClick={() => setActiveTab('book_orders')}
-            className={`px-4 py-2 rounded-xl transition-colors cursor-pointer ${activeTab === 'book_orders' ? 'bg-[#244f17] text-amber-300 shadow' : 'text-gray-600 hover:bg-gray-100'}`}
-          >
-            Books Orders ({bookOrders.length})
-          </button>
-          <button
-            onClick={() => setActiveTab('appointments')}
-            className={`px-4 py-2 rounded-xl transition-colors cursor-pointer ${activeTab === 'appointments' ? 'bg-[#244f17] text-amber-300 shadow' : 'text-gray-600 hover:bg-gray-100'}`}
-          >
-            Clinic Appointments ({appointments.length})
-          </button>
-          <button
-            onClick={() => setActiveTab('inquiries')}
-            className={`px-4 py-2 rounded-xl transition-colors cursor-pointer ${activeTab === 'inquiries' ? 'bg-[#244f17] text-amber-300 shadow' : 'text-gray-600 hover:bg-gray-100'}`}
-          >
-            Inquiries ({contacts.length})
-          </button>
-          <button
-            onClick={() => setActiveTab('blogs')}
-            className={`px-4 py-2 rounded-xl transition-colors cursor-pointer ${activeTab === 'blogs' ? 'bg-[#244f17] text-amber-300 shadow' : 'text-gray-600 hover:bg-gray-100'}`}
-          >
-            Blogs Management ({blogs.length})
-          </button>
-          <button
-            onClick={() => setActiveTab('videos')}
-            className={`px-4 py-2 rounded-xl transition-colors cursor-pointer ${activeTab === 'videos' ? 'bg-[#244f17] text-amber-300 shadow' : 'text-gray-600 hover:bg-gray-100'}`}
-          >
-            Videos Management ({videos.length})
-          </button>
-          <button
-            onClick={() => setActiveTab('delivery_locations')}
-            className={`px-4 py-2 rounded-xl transition-colors cursor-pointer ${activeTab === 'delivery_locations' ? 'bg-[#244f17] text-amber-300 shadow' : 'text-gray-600 hover:bg-gray-100'}`}
-          >
-            🚚 Delivery Locations ({deliveryLocations.length})
-          </button>
-          <button
-            onClick={() => setActiveTab('general')}
-            className={`px-4 py-2 rounded-xl transition-colors cursor-pointer ${activeTab === 'general' ? 'bg-[#244f17] text-amber-300 shadow' : 'text-gray-600 hover:bg-gray-100'}`}
-          >
-            General Settings
-          </button>
-          <button
-            onClick={() => setActiveTab('analytics')}
-            className={`px-4 py-2 rounded-xl transition-colors cursor-pointer ${activeTab === 'analytics' ? 'bg-[#244f17] text-amber-300 shadow' : 'text-gray-600 hover:bg-gray-100'}`}
-          >
-            Analytics
-          </button>
-        </div>
-
-        {/* TAB 1: OVERVIEW */}
-        {activeTab === 'overview' && (
-          <div className="space-y-6">
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-              <div className="bg-white p-5 rounded-2xl border border-gray-200 shadow-sm space-y-1">
-                <span className="text-xs text-gray-500 font-bold">Total Sales Revenue</span>
-                <div className="text-2xl font-serif font-bold text-[#244f17]">
-                  Rs. {totalRevenue.toLocaleString()}
-                </div>
-              </div>
-              <div className="bg-white p-5 rounded-2xl border border-gray-200 shadow-sm space-y-1">
-                <span className="text-xs text-gray-500 font-bold">Total Orders</span>
-                <div className="text-2xl font-serif font-bold text-gray-900">
-                  {orders.length}
-                </div>
-              </div>
-              <div className="bg-white p-5 rounded-2xl border border-gray-200 shadow-sm space-y-1">
-                <span className="text-xs text-gray-500 font-bold">Total Active Medicines</span>
-                <div className="text-2xl font-serif font-bold text-gray-900">
-                  {products.length}
-                </div>
-              </div>
-              <div className="bg-white p-5 rounded-2xl border border-gray-200 shadow-sm space-y-1">
-                <span className="text-xs text-gray-500 font-bold">Clinic Appointments</span>
-                <div className="text-2xl font-serif font-bold text-emerald-700">
-                  {appointments.length}
-                </div>
-              </div>
-            </div>
-
-            <div className="bg-white p-6 rounded-2xl border border-gray-200 shadow-sm space-y-4">
-              <h3 className="font-serif font-bold text-lg text-gray-900">Recent Customer Orders</h3>
-              <div className="overflow-x-auto">
-                <table className="w-full text-left text-xs">
-                  <thead className="bg-gray-50 text-gray-700 uppercase">
-                    <tr>
-                      <th className="p-3">Order #</th>
-                      <th className="p-3">Customer</th>
-                      <th className="p-3">Phone</th>
-                      <th className="p-3">Amount</th>
-                      <th className="p-3">Status</th>
-                      <th className="p-3">Invoice</th>
-                    </tr>
-                  </thead>
-                  <tbody className="divide-y divide-gray-100">
-                    {orders.slice(0, 5).map((o) => (
-                      <tr key={o.id}>
-                        <td className="p-3 font-bold text-[#244f17]">{o.order_number}</td>
-                        <td className="p-3 font-semibold">{o.customer_name}</td>
-                        <td className="p-3">{o.customer_phone}</td>
-                        <td className="p-3 font-bold">Rs. {Number(o.grand_total).toLocaleString()}</td>
-                        <td className="p-3">
-                          <span className="bg-amber-100 text-amber-800 text-[10px] font-bold px-2 py-0.5 rounded">
-                            {o.status}
-                          </span>
-                        </td>
-                        <td className="p-3">
-                          <button
-                            onClick={() => setSelectedInvoiceOrder(o)}
-                            className="bg-[#244f17] text-white px-2.5 py-1 rounded text-[11px] font-bold cursor-pointer"
-                          >
-                            Invoice
-                          </button>
-                        </td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
-            </div>
-          </div>
-        )}
-
-        {/* TAB 2: REMEDIES ORDERS MANAGEMENT */}
-        {activeTab === 'orders' && (
-          <div className="bg-white p-6 rounded-2xl border border-gray-200 shadow-sm space-y-4">
-            <div className="flex justify-between items-center pb-2 border-b border-gray-100">
-              <h3 className="font-serif font-bold text-lg text-gray-900">Manage Customer Orders</h3>
-            </div>
-            <div className="overflow-x-auto">
-              <table className="w-full text-left text-xs">
-                <thead className="bg-gray-50 text-gray-700 uppercase">
-                  <tr>
-                    <th className="p-3">Order #</th>
-                    <th className="p-3">Date</th>
-                    <th className="p-3">Customer</th>
-                    <th className="p-3">Phone</th>
-                    <th className="p-3">Amount</th>
-                    <th className="p-3">Status</th>
-                    <th className="p-3 text-center">Actions</th>
-                  </tr>
-                </thead>
-                <tbody className="divide-y divide-gray-100">
-                  {orders.map((o) => (
-                    <tr key={o.id}>
-                      <td className="p-3 font-bold text-[#244f17]">{o.order_number}</td>
-                      <td className="p-3 text-gray-500">{new Date(o.created_at || Date.now()).toLocaleDateString()}</td>
-                      <td className="p-3 font-semibold">{o.customer_name}</td>
-                      <td className="p-3">{o.customer_phone}</td>
-                      <td className="p-3 font-bold">Rs. {Number(o.grand_total).toLocaleString()}</td>
-                      <td className="p-3">
-                        <select
-                          value={o.status}
-                          onChange={(e) => handleUpdateOrderStatus(o.id, e.target.value)}
-                          className="bg-gray-50 border border-gray-300 rounded p-1 text-[11px] font-bold"
-                        >
-                          <option value="pending">pending</option>
-                          <option value="confirmed">confirmed</option>
-                          <option value="shipped">shipped</option>
-                          <option value="delivered">delivered</option>
-                          <option value="cancelled">cancelled</option>
-                        </select>
-                      </td>
-                      <td className="p-3 flex items-center justify-center gap-2">
-                        <button
-                          onClick={() => setSelectedInvoiceOrder(o)}
-                          className="bg-[#244f17] hover:bg-[#456f1c] text-amber-300 font-bold px-2.5 py-1 rounded text-[11px] cursor-pointer"
-                        >
-                          Generate Invoice
-                        </button>
-                        <button
-                          onClick={() => setEditingOrder(o)}
-                          className="bg-blue-600 hover:bg-blue-700 text-white px-2 py-1 rounded text-[11px] cursor-pointer"
-                        >
-                          Edit
-                        </button>
-                        <button
-                          onClick={() => handleDeleteOrder(o.id)}
-                          className="bg-rose-600 hover:bg-rose-700 text-white px-2 py-1 rounded text-[11px] cursor-pointer"
-                        >
-                          Delete
-                        </button>
-                      </td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-          </div>
-        )}
-
-        {/* TAB 3: PRODUCTS CATALOG */}
-        {activeTab === 'products' && (
-          <div className="bg-white p-6 rounded-2xl border border-gray-200 shadow-sm space-y-4">
-            <div className="flex justify-between items-center">
-              <h3 className="font-serif font-bold text-lg text-gray-900">Products Catalog Management</h3>
-              <button
-                onClick={() => {
-                  setEditingProduct(null);
-                  setProductForm({
-                    sku: `IS-PRD-${Date.now().toString().slice(-4)}`,
-                    name_en: '',
-                    name_ur: '',
-                    regular_price: 500,
-                    sale_price: 300,
-                    stock_quantity: 100,
-                    category_slug: categories[0]?.slug_en || 'general-wellness',
-                    image_url: 'https://images.unsplash.com/photo-1608571423902-eed4a5ad8108?auto=format&fit=crop&w=600&q=80',
-                    gallery_urls: [],
-                    short_description_en: '',
-                    short_description_ur: '',
-                    benefits_en: '',
-                    benefits_ur: '',
-                    usage_en: '',
-                    usage_ur: '',
-                    enable_variants: false,
-                    variants: [
-                      { id: 'v1', title_en: 'Small (50g)', title_ur: 'چھوٹا (50 گرام)', regular_price: 350, sale_price: 300 },
-                      { id: 'v2', title_en: 'Medium (100g)', title_ur: 'درمیانہ (100 گرام)', regular_price: 650, sale_price: 550 },
-                      { id: 'v3', title_en: 'Large (250g)', title_ur: 'بڑا (250 گرام)', regular_price: 1400, sale_price: 1200 }
-                    ]
-                  });
-                  setShowProductModal(true);
-                }}
-                className="bg-[#244f17] hover:bg-[#456f1c] text-amber-300 px-4 py-2 rounded-xl text-xs font-bold flex items-center gap-1.5 shadow cursor-pointer"
-              >
-                <Plus className="w-4 h-4 text-amber-300" />
-                <span>New Product</span>
-              </button>
-            </div>
-
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-              {products.map((p) => (
-                <div key={p.id} className="border border-gray-200 p-4 rounded-xl flex gap-3 items-center justify-between bg-white shadow-sm">
-                  <img src={p.image_url} alt={p.name_en} className="w-16 h-16 object-cover rounded-lg shrink-0 border" />
-                  <div className="flex-1 space-y-1 text-xs">
-                    <h4 className="font-bold text-gray-900 line-clamp-1">{p.name_ur}</h4>
-                    <span className="text-gray-500 block">{p.name_en}</span>
-                    <span className="font-bold text-[#244f17] block">Rs. {p.sale_price || p.regular_price}</span>
-                  </div>
-                  <div className="flex flex-col gap-1">
-                    <button
-                      onClick={() => {
-                        setEditingProduct(p);
-                        const hasVariants = Array.isArray(p.variants) && p.variants.length > 0;
-                        setProductForm({
-                          sku: p.sku,
-                          name_en: p.name_en,
-                          name_ur: p.name_ur,
-                          regular_price: p.regular_price,
-                          sale_price: p.sale_price || p.regular_price,
-                          stock_quantity: p.stock_quantity,
-                          category_slug: (p as any).category_slug || 'general-wellness',
-                          image_url: p.image_url,
-                          gallery_urls: p.gallery_urls || [],
-                          short_description_en: p.short_description_en || '',
-                          short_description_ur: p.short_description_ur || '',
-                          benefits_en: (p as any).benefits_en || '',
-                          benefits_ur: (p as any).benefits_ur || '',
-                          usage_en: (p as any).usage_en || '',
-                          usage_ur: (p as any).usage_ur || '',
-                          enable_variants: hasVariants,
-                          variants: hasVariants ? (p.variants as any) : [
-                            { id: 'v1', title_en: 'Small (50g)', title_ur: 'چھوٹا (50 گرام)', regular_price: 350, sale_price: 300 },
-                            { id: 'v2', title_en: 'Medium (100g)', title_ur: 'درمیانہ (100 گرام)', regular_price: 650, sale_price: 550 },
-                            { id: 'v3', title_en: 'Large (250g)', title_ur: 'بڑا (250 گرام)', regular_price: 1400, sale_price: 1200 }
-                          ]
-                        });
-                        setShowProductModal(true);
-                      }}
-                      className="text-blue-600 hover:text-blue-800 p-1 cursor-pointer"
-                    >
-                      <Edit className="w-4 h-4" />
-                    </button>
-                    <button
-                      onClick={() => handleDeleteProduct(p.id)}
-                      className="text-rose-600 hover:text-rose-800 p-1 cursor-pointer"
-                    >
-                      <Trash2 className="w-4 h-4" />
-                    </button>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-        )}
-
-        {/* TAB 4: PRODUCT CATEGORIES */}
-        {activeTab === 'categories' && (
-          <div className="bg-white p-6 rounded-2xl border border-gray-200 shadow-sm space-y-4">
-            <div className="flex justify-between items-center">
-              <h3 className="font-serif font-bold text-lg text-gray-900">Product Categories Management</h3>
-              <button
-                onClick={() => setShowCategoryModal(true)}
-                className="bg-[#244f17] hover:bg-[#456f1c] text-white px-4 py-2 rounded-xl text-xs font-bold flex items-center gap-1 shadow cursor-pointer"
-              >
-                <Plus className="w-4 h-4 text-amber-300" />
-                <span>Add Category</span>
-              </button>
-            </div>
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-              {categories.map((c) => (
-                <div key={c.id} className="border border-gray-200 p-3 rounded-xl flex items-center gap-3 bg-white">
-                  <img src={c.image_url} alt={c.name_en} className="w-12 h-12 rounded-full object-cover shrink-0" />
-                  <div className="flex-1 text-xs space-y-0.5">
-                    <h4 className="font-bold text-gray-900">{c.name_ur}</h4>
-                    <span className="text-gray-500 block text-[10px]">{c.name_en}</span>
-                  </div>
-                  <button onClick={() => handleDeleteCategory(c.id)} className="text-rose-600 cursor-pointer">
-                    <Trash2 className="w-4 h-4" />
-                  </button>
-                </div>
-              ))}
-            </div>
-          </div>
-        )}
-
-        {/* TAB 5: BOOKS CATALOGUE */}
-        {activeTab === 'books' && (
-          <div className="bg-white p-6 rounded-2xl border border-gray-200 shadow-sm space-y-4">
-            <div className="flex justify-between items-center">
-              <h3 className="font-serif font-bold text-lg text-gray-900">Books Catalogue</h3>
-              <button
-                onClick={() => {
-                  setEditingBook(null);
-                  setBookForm({
-                    title_en: '',
-                    title_ur: '',
-                    author_en: 'Hakeem Muhammad Tahir Yaseen',
-                    author_ur: 'حکیم محمد طاہر یاسین',
-                    price: 500,
-                    sale_price: 300,
-                    category_slug: 'classical-pharmacopoeia',
-                    format: 'Physical Hardcover',
-                    image_url: 'https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?auto=format&fit=crop&w=600&q=80',
-                    gallery_urls: [],
-                    description_en: '',
-                    description_ur: '',
-                    highlights_en: '',
-                    highlights_ur: '',
-                    delivery_notes_en: '',
-                    delivery_notes_ur: ''
-                  });
-                  setShowBookModal(true);
-                }}
-                className="bg-[#244f17] text-white px-4 py-2 rounded-xl text-xs font-bold flex items-center gap-1 cursor-pointer"
-              >
-                <Plus className="w-4 h-4 text-amber-300" />
-                <span>Add Book</span>
-              </button>
-            </div>
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-              {books.map((b) => (
-                <div key={b.id} className="border p-4 rounded-xl flex gap-3 items-center justify-between bg-white">
-                  <img src={b.image_url} alt={b.title_en} className="w-16 h-20 object-cover rounded" />
-                  <div className="flex-1 text-xs space-y-1">
-                    <h4 className="font-bold text-gray-900">{b.title_ur}</h4>
-                    <p className="text-gray-500">Author: {b.author_ur}</p>
-                    <span className="font-bold text-[#244f17]">Rs. {b.price}</span>
-                  </div>
-                  <div className="flex flex-col gap-2">
-                    <button
-                      onClick={() => {
-                        setEditingBook(b);
-                        setBookForm({
-                          title_en: b.title_en,
-                          title_ur: b.title_ur,
-                          author_en: b.author_en,
-                          author_ur: b.author_ur,
-                          price: b.price,
-                          sale_price: (b as any).sale_price || b.price,
-                          category_slug: (b as any).category_slug || 'classical-pharmacopoeia',
-                          format: b.format || 'Physical Hardcover',
-                          image_url: b.image_url || '',
-                          gallery_urls: (b as any).gallery_urls || [],
-                          description_en: b.description_en || '',
-                          description_ur: b.description_ur || '',
-                          highlights_en: (b as any).highlights_en || '',
-                          highlights_ur: (b as any).highlights_ur || '',
-                          delivery_notes_en: (b as any).delivery_notes_en || '',
-                          delivery_notes_ur: (b as any).delivery_notes_ur || ''
-                        });
-                        setShowBookModal(true);
-                      }}
-                      className="text-blue-600 cursor-pointer p-1"
-                    >
-                      <Edit className="w-4 h-4" />
-                    </button>
-                    <button onClick={() => handleDeleteBook(b.id)} className="text-rose-600 cursor-pointer p-1">
-                      <Trash2 className="w-4 h-4" />
-                    </button>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-        )}
-
-        {/* TAB 6: BOOKS ORDERS TABLE */}
-        {activeTab === 'book_orders' && (
-          <div className="bg-white p-6 rounded-2xl border border-gray-200 shadow-sm space-y-4">
-            <div className="flex justify-between items-center pb-2 border-b border-gray-100">
-              <h3 className="font-serif font-bold text-lg text-gray-900">Books Customer Orders</h3>
-            </div>
-            <div className="overflow-x-auto">
-              <table className="w-full text-left text-xs">
-                <thead className="bg-gray-50 text-gray-700 uppercase">
-                  <tr>
-                    <th className="p-3">Order #</th>
-                    <th className="p-3">Date</th>
-                    <th className="p-3">Customer</th>
-                    <th className="p-3">Phone</th>
-                    <th className="p-3">Amount</th>
-                    <th className="p-3">Status</th>
-                    <th className="p-3 text-center">Actions</th>
-                  </tr>
-                </thead>
-                <tbody className="divide-y divide-gray-100">
-                  {bookOrders.length === 0 ? (
-                    <tr>
-                      <td colSpan={7} className="p-4 text-center text-gray-500">No book orders recorded yet.</td>
-                    </tr>
-                  ) : (
-                    bookOrders.map((bo) => (
-                      <tr key={bo.id}>
-                        <td className="p-3 font-bold text-[#244f17]">{bo.order_number}</td>
-                        <td className="p-3 text-gray-500">{new Date(bo.created_at || Date.now()).toLocaleDateString()}</td>
-                        <td className="p-3 font-semibold">{bo.customer_name}</td>
-                        <td className="p-3">{bo.customer_phone}</td>
-                        <td className="p-3 font-bold">Rs. {Number(bo.amount).toLocaleString()}</td>
-                        <td className="p-3">
-                          <select
-                            value={bo.status || 'pending'}
-                            onChange={(e) => handleUpdateBookOrderStatus(bo.id, e.target.value)}
-                            className="bg-gray-50 border border-gray-300 rounded p-1 text-[11px] font-bold"
-                          >
-                            <option value="pending">pending</option>
-                            <option value="confirmed">confirmed</option>
-                            <option value="shipped">shipped</option>
-                            <option value="delivered">delivered</option>
-                            <option value="cancelled">cancelled</option>
-                          </select>
-                        </td>
-                        <td className="p-3 flex items-center justify-center gap-2">
-                          <button
-                            onClick={() => setSelectedInvoiceOrder({
-                              id: bo.id,
-                              order_number: bo.order_number,
-                              customer_name: bo.customer_name,
-                              customer_phone: bo.customer_phone,
-                              customer_email: bo.customer_email || 'customer@gmail.com',
-                              shipping_address: bo.shipping_address,
-                              subtotal: bo.amount,
-                              tax_total: 0,
-                              shipping_fee: 0,
-                              grand_total: bo.amount,
-                              status: bo.status || 'pending',
-                              created_at: bo.created_at || new Date().toISOString()
-                            } as unknown as Order)}
-                            className="bg-[#244f17] hover:bg-[#456f1c] text-amber-300 font-bold px-2.5 py-1 rounded text-[11px] cursor-pointer"
-                          >
-                            Generate Invoice
-                          </button>
-                          <button
-                            onClick={() => setEditingBookOrder(bo)}
-                            className="bg-blue-600 hover:bg-blue-700 text-white px-2 py-1 rounded text-[11px] cursor-pointer"
-                          >
-                            Edit
-                          </button>
-                          <button
-                            onClick={() => handleDeleteBookOrder(bo.id)}
-                            className="bg-rose-600 hover:bg-rose-700 text-white px-2 py-1 rounded text-[11px] cursor-pointer"
-                          >
-                            Delete
-                          </button>
-                        </td>
-                      </tr>
-                    ))
-                  )}
-                </tbody>
-              </table>
-            </div>
-          </div>
-        )}
-
-        {/* TAB 7: CLINIC APPOINTMENTS */}
-        {activeTab === 'appointments' && (
-          <div className="bg-white p-6 rounded-2xl border border-gray-200 shadow-sm space-y-4">
-            <h3 className="font-serif font-bold text-lg text-gray-900">Patient Clinic Appointments</h3>
-            <div className="space-y-3">
-              {appointments.map((apt) => (
-                <div key={apt.id} className="p-4 bg-gray-50 rounded-xl border border-gray-200 text-xs flex justify-between items-center">
-                  <div className="space-y-1">
-                    <div className="flex items-center gap-2 font-bold">
-                      <span className="text-[#244f17]">{apt.appointment_number || 'YS-APT'} - {apt.patient_name}</span>
-                      <span className="bg-amber-100 text-amber-800 text-[10px] px-2 py-0.5 rounded">{apt.mode}</span>
-                    </div>
-                    <p className="text-gray-600">Phone: {apt.phone} | Age: {apt.age || 35} | City: {apt.city || 'Dunyapur'}</p>
-                    <p className="text-gray-800 font-medium">Concern: {apt.main_concern}</p>
-                  </div>
-                  <button
-                    onClick={() => setSelectedAppointmentSlip(apt)}
-                    className="bg-[#244f17] text-amber-300 font-bold px-3 py-1.5 rounded-xl text-xs flex items-center gap-1 shadow cursor-pointer"
-                  >
-                    <Printer className="w-4 h-4" />
-                    <span>Print Token Slip</span>
-                  </button>
-                </div>
-              ))}
-            </div>
-          </div>
-        )}
-
-        {/* TAB 8: INQUIRIES WITH DELETE BUTTON */}
-        {activeTab === 'inquiries' && (
-          <div className="bg-white p-6 rounded-2xl border border-gray-200 shadow-sm space-y-4">
-            <h3 className="font-serif font-bold text-lg text-gray-900">Customer Inquiries</h3>
-            <div className="space-y-3">
-              {contacts.map((c) => (
-                <div key={c.id} className="p-4 bg-gray-50 rounded-xl border border-gray-200 text-xs flex justify-between items-start">
-                  <div className="space-y-1">
-                    <div className="flex items-center gap-2 font-bold">
-                      <span className="text-[#244f17]">{c.name}</span>
-                      <span className="text-gray-500 font-mono">({c.phone || c.email})</span>
-                      <span className="text-gray-400 text-[10px]">{new Date(c.created_at || Date.now()).toLocaleDateString()}</span>
-                    </div>
-                    <p className="text-gray-700 font-medium">{c.message}</p>
-                  </div>
-                  <button
-                    onClick={() => handleDeleteContact(c.id)}
-                    className="bg-rose-600 hover:bg-rose-700 text-white px-3 py-1.5 rounded-xl font-bold text-xs cursor-pointer"
-                  >
-                    Delete Inquiry
-                  </button>
-                </div>
-              ))}
-            </div>
-          </div>
-        )}
-
-        {/* TAB 9: BLOGS MANAGEMENT */}
-        {activeTab === 'blogs' && (
-          <div className="bg-white p-6 rounded-2xl border border-gray-200 shadow-sm space-y-4">
-            <div className="flex justify-between items-center">
-              <h3 className="font-serif font-bold text-lg text-gray-900">Health Blogs Management</h3>
-              <button
-                onClick={() => {
-                  setEditingBlog(null);
-                  setBlogForm({
-                    title_en: '',
-                    title_ur: '',
-                    excerpt_en: '',
-                    excerpt_ur: '',
-                    content_en: '',
-                    content_ur: '',
-                    author: 'Hakeem Nadir Habib',
-                    category: 'Unani Herbal Medicine',
-                    image_url: 'https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?auto=format&fit=crop&w=600&q=80',
-                    gallery_urls: []
-                  });
-                  setShowBlogModal(true);
-                }}
-                className="bg-[#244f17] text-white px-4 py-2 rounded-xl text-xs font-bold flex items-center gap-1 cursor-pointer"
-              >
-                <Plus className="w-4 h-4 text-amber-300" />
-                <span>Add Blog Article</span>
-              </button>
-            </div>
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-              {blogs.map((b) => (
-                <div key={b.id} className="border p-4 rounded-xl flex gap-3 items-center justify-between bg-white">
-                  <img src={b.image_url} alt={b.title_en} className="w-20 h-20 object-cover rounded-lg border" />
-                  <div className="flex-1 text-xs space-y-1">
-                    <h4 className="font-bold text-gray-900">{b.title_ur}</h4>
-                    <p className="text-gray-500 line-clamp-1">{b.title_en}</p>
-                    <span className="text-emerald-700 font-bold block">Author: {b.author}</span>
-                  </div>
-                  <div className="flex flex-col gap-2">
-                    <button
-                      onClick={() => {
-                        setEditingBlog(b);
-                        setBlogForm({
-                          title_en: b.title_en,
-                          title_ur: b.title_ur,
-                          excerpt_en: b.excerpt_en || '',
-                          excerpt_ur: b.excerpt_ur || '',
-                          content_en: b.content_en || '',
-                          content_ur: b.content_ur || '',
-                          author: b.author || 'Hakeem Nadir Habib',
-                          category: b.category || 'Unani Herbal Medicine',
-                          image_url: b.image_url || '',
-                          gallery_urls: b.gallery_urls || []
-                        });
-                        setShowBlogModal(true);
-                      }}
-                      className="text-blue-600 cursor-pointer p-1"
-                    >
-                      <Edit className="w-4 h-4" />
-                    </button>
-                    <button onClick={() => handleDeleteBlog(b.id)} className="text-rose-600 cursor-pointer p-1">
-                      <Trash2 className="w-4 h-4" />
-                    </button>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-        )}
-
-        {/* TAB 10: VIDEOS MANAGEMENT */}
-        {activeTab === 'videos' && (
-          <div className="bg-white p-6 rounded-2xl border border-gray-200 shadow-sm space-y-4">
-            <div className="flex justify-between items-center">
-              <h3 className="font-serif font-bold text-lg text-gray-900">Video Lectures Management</h3>
-              <button
-                onClick={() => {
-                  setEditingVideo(null);
-                  setVideoForm({
-                    title_en: '',
-                    title_ur: '',
-                    video_url: '',
-                    description_en: '',
-                    description_ur: '',
-                    category: 'Unani Video Lectures'
-                  });
-                  setShowVideoModal(true);
-                }}
-                className="bg-[#244f17] hover:bg-[#456f1c] text-amber-300 px-4 py-2 rounded-xl text-xs font-bold flex items-center gap-1.5 shadow cursor-pointer"
-              >
-                <Plus className="w-4 h-4 text-amber-300" />
-                <span>Add Video Lecture</span>
-              </button>
-            </div>
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-              {videos.length === 0 ? (
-                <div className="col-span-2 p-8 text-center text-gray-500 bg-gray-50 rounded-2xl border border-dashed">
-                  No video lectures added yet. Click "+ Add Video Lecture" to add your first YouTube video!
-                </div>
-              ) : (
-                videos.map((v) => {
-                  const embedUrl = v.video_url || (v.video_id ? `https://www.youtube.com/embed/${v.video_id}` : '');
-                  return (
-                    <div key={v.id} className="border p-4 rounded-2xl flex gap-4 items-center justify-between bg-white shadow-sm hover:shadow transition-all">
-                      <div className="w-32 h-20 bg-black rounded-xl overflow-hidden relative shrink-0 shadow">
-                        {embedUrl ? (
-                          <iframe
-                            src={embedUrl}
-                            title={v.title_en || v.title_ur}
-                            className="w-full h-full pointer-events-none border-0"
-                          />
-                        ) : (
-                          <div className="w-full h-full flex items-center justify-center text-amber-300 text-xs font-bold">No Video</div>
-                        )}
-                      </div>
-                      <div className="flex-1 text-xs space-y-1">
-                        <h4 className="font-bold text-gray-900 leading-snug">{v.title_ur}</h4>
-                        <p className="text-gray-500 line-clamp-1">{v.title_en}</p>
-                        <span className="text-emerald-700 font-mono text-[10px] block truncate max-w-xs">
-                          {v.video_url || `ID: ${v.video_id}`}
-                        </span>
-                      </div>
-                      <div className="flex flex-col gap-2 shrink-0">
-                        <button
-                          onClick={() => {
-                            setEditingVideo(v);
-                            setVideoForm({
-                              title_en: v.title_en || '',
-                              title_ur: v.title_ur || '',
-                              video_url: v.video_url || (v.video_id ? `https://www.youtube.com/watch?v=${v.video_id}` : ''),
-                              description_en: v.description_en || '',
-                              description_ur: v.description_ur || '',
-                              category: v.category || 'Unani Video Lectures'
-                            });
-                            setShowVideoModal(true);
-                          }}
-                          className="bg-blue-50 text-blue-600 hover:bg-blue-100 p-2 rounded-lg cursor-pointer transition-colors"
-                          title="Edit Video"
-                        >
-                          <Edit className="w-4 h-4" />
-                        </button>
-                        <button
-                          onClick={() => handleDeleteVideo(v.id)}
-                          className="bg-rose-50 text-rose-600 hover:bg-rose-100 p-2 rounded-lg cursor-pointer transition-colors"
-                          title="Delete Video"
-                        >
-                          <Trash2 className="w-4 h-4" />
-                        </button>
-                      </div>
-                    </div>
-                  );
-                })
-              )}
-            </div>
-          </div>
-        )}
-
-        {/* TAB 11: GENERAL SETTINGS */}
-        {activeTab === 'general' && (
-          <div className="bg-white p-6 rounded-2xl border border-gray-200 shadow-sm space-y-6 text-xs max-w-2xl">
-            <h3 className="font-serif font-bold text-lg text-gray-900 border-b pb-2">Website General Settings & Helpline Numbers</h3>
-            <form onSubmit={handleSaveGeneralSettings} className="space-y-4">
-              <div>
-                <label className="font-bold text-gray-800 block mb-1">WhatsApp Helpline Number (واٹس ایپ نمبر)</label>
-                <div className="flex items-center gap-2">
-                  <MessageCircle className="w-5 h-5 text-[#25D366]" />
-                  <input
-                    type="text"
-                    required
-                    value={generalSettings.whatsapp_number}
-                    onChange={(e) => setGeneralSettings({ ...generalSettings, whatsapp_number: e.target.value })}
-                    placeholder="923447014392"
-                    className="w-full p-3 border rounded-xl font-mono font-bold"
-                  />
-                </div>
-              </div>
-
-              <div>
-                <label className="font-bold text-gray-800 block mb-1">Calling Phone Number (کالنگ نمبر)</label>
-                <div className="flex items-center gap-2">
-                  <Phone className="w-5 h-5 text-emerald-800" />
-                  <input
-                    type="text"
-                    required
-                    value={generalSettings.company_phone}
-                    onChange={(e) => setGeneralSettings({ ...generalSettings, company_phone: e.target.value })}
-                    placeholder="+92 300 1234567"
-                    className="w-full p-3 border rounded-xl font-mono font-bold"
-                  />
-                </div>
-              </div>
-
-              <div>
-                <label className="font-bold text-gray-800 block mb-1">Dawakhana Physical Address (عنوان / پتہ)</label>
-                <input
-                  type="text"
-                  required
-                  value={generalSettings.company_address}
-                  onChange={(e) => setGeneralSettings({ ...generalSettings, company_address: e.target.value })}
-                  className="w-full p-3 border rounded-xl"
-                />
-              </div>
-
-              <div>
-                <label className="font-bold text-gray-800 block mb-1">Invoice Receipt Footer Note</label>
-                <textarea
-                  rows={2}
-                  value={generalSettings.invoice_footer_notes}
-                  onChange={(e) => setGeneralSettings({ ...generalSettings, invoice_footer_notes: e.target.value })}
-                  className="w-full p-3 border rounded-xl"
-                />
-              </div>
-
-              <button
-                type="submit"
-                className="bg-[#244f17] text-white px-6 py-3 rounded-xl font-bold shadow text-xs cursor-pointer"
-              >
-                Save General Settings
-              </button>
-            </form>
-          </div>
-        )}
-
-        {/* TAB: DELIVERY LOCATIONS */}
-        {activeTab === 'delivery_locations' && (
-          <div className="space-y-6">
-            <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 bg-white p-5 rounded-2xl border border-gray-200 shadow-sm">
-              <div>
-                <h3 className="font-serif font-bold text-lg text-gray-900 flex items-center gap-2">
-                  <span>🚚 Pakistan Delivery Locations & Shipping Rates</span>
-                  <span className="bg-[#244f17] text-amber-300 px-2.5 py-0.5 rounded-full text-xs font-sans">
-                    {deliveryLocations.length} Cities
-                  </span>
-                </h3>
-                <p className="text-xs text-gray-500 pt-1">
-                  Manage city-wise shipping charges across Pakistan. Shipping charges dynamically update at Checkout based on the customer's selected city.
-                </p>
-              </div>
-
-              <button
-                onClick={() => {
-                  setEditingLocation(null);
-                  setLocationForm({
-                    city_name_en: '',
-                    city_name_ur: '',
-                    shipping_cost: 250,
-                    is_active: true,
-                    display_order: deliveryLocations.length + 1
-                  });
-                  setShowDeliveryModal(true);
-                }}
-                className="bg-[#244f17] hover:bg-[#346d22] text-amber-300 px-4 py-2.5 rounded-xl font-bold text-xs flex items-center gap-2 shadow cursor-pointer shrink-0"
-              >
-                <Plus className="w-4 h-4" />
-                <span>+ Add City Location</span>
-              </button>
-            </div>
-
-            {/* Search Filter */}
-            <div className="bg-white p-4 rounded-2xl border border-gray-200 shadow-sm flex items-center gap-3">
-              <Search className="w-4 h-4 text-gray-400 shrink-0" />
-              <input
-                type="text"
-                placeholder="Search Pakistan city name (English or Urdu)..."
-                value={deliverySearchQuery}
-                onChange={(e) => setDeliverySearchQuery(e.target.value)}
-                className="w-full text-xs outline-none bg-transparent"
-              />
-              {deliverySearchQuery && (
-                <button
-                  onClick={() => setDeliverySearchQuery('')}
-                  className="text-xs text-gray-400 hover:text-gray-600 font-bold"
-                >
-                  Clear
-                </button>
-              )}
-            </div>
-
-            {/* Delivery Locations Table */}
-            <div className="bg-white rounded-2xl border border-gray-200 shadow-sm overflow-hidden text-xs">
-              <div className="overflow-x-auto">
-                <table className="w-full text-left border-collapse">
-                  <thead>
-                    <tr className="bg-gray-50 border-b border-gray-200 text-gray-600 font-bold uppercase text-[10px]">
-                      <th className="py-3 px-4">City Name (English)</th>
-                      <th className="py-3 px-4 text-right">شہر (Urdu)</th>
-                      <th className="py-3 px-4">Shipping Fee</th>
-                      <th className="py-3 px-4 text-center">Status</th>
-                      <th className="py-3 px-4 text-center">Actions</th>
-                    </tr>
-                  </thead>
-                  <tbody className="divide-y divide-gray-100 font-medium">
-                    {deliveryLocations
-                      .filter((loc) => {
-                        if (!deliverySearchQuery) return true;
-                        const q = deliverySearchQuery.toLowerCase();
-                        return (
-                          loc.city_name_en?.toLowerCase().includes(q) ||
-                          loc.city_name_ur?.includes(q)
-                        );
-                      })
-                      .map((loc) => (
-                        <tr key={loc.id} className="hover:bg-gray-50/80 transition-colors">
-                          <td className="py-3 px-4 font-bold text-gray-900">{loc.city_name_en}</td>
-                          <td className="py-3 px-4 text-right font-bold text-[#244f17]">{loc.city_name_ur}</td>
-                          <td className="py-3 px-4 font-extrabold font-serif text-[#244f17]">
-                            Rs. {Number(loc.shipping_cost).toLocaleString()}
-                          </td>
-                          <td className="py-3 px-4 text-center">
-                            <span
-                              className={`px-2.5 py-0.5 rounded-full text-[10px] font-extrabold ${
-                                loc.is_active !== false
-                                  ? 'bg-emerald-100 text-emerald-800'
-                                  : 'bg-rose-100 text-rose-800'
-                              }`}
-                            >
-                              {loc.is_active !== false ? 'Active' : 'Inactive'}
-                            </span>
-                          </td>
-                          <td className="py-3 px-4">
-                            <div className="flex items-center justify-center gap-2">
-                              <button
-                                onClick={() => {
-                                  setEditingLocation(loc);
-                                  setLocationForm({
-                                    city_name_en: loc.city_name_en,
-                                    city_name_ur: loc.city_name_ur,
-                                    shipping_cost: Number(loc.shipping_cost),
-                                    is_active: loc.is_active !== false,
-                                    display_order: loc.display_order || 50
-                                  });
-                                  setShowDeliveryModal(true);
-                                }}
-                                className="p-1.5 rounded-lg bg-emerald-50 text-[#244f17] hover:bg-emerald-100 cursor-pointer"
-                                title="Edit Shipping Rate"
-                              >
-                                <Edit className="w-3.5 h-3.5" />
-                              </button>
-                              <button
-                                onClick={() => handleDeleteLocation(loc.id, loc.city_name_en)}
-                                className="p-1.5 rounded-lg bg-rose-50 text-rose-600 hover:bg-rose-100 cursor-pointer"
-                                title="Delete City Location"
-                              >
-                                <Trash2 className="w-3.5 h-3.5" />
-                              </button>
-                            </div>
-                          </td>
-                        </tr>
-                      ))}
-                  </tbody>
-                </table>
-              </div>
-            </div>
-          </div>
-        )}
-
-        {/* TAB 12: ANALYTICS */}
-        {activeTab === 'analytics' && (
-          <div className="bg-white p-6 rounded-2xl border border-gray-200 shadow-sm space-y-4 text-xs">
-            <h3 className="font-serif font-bold text-lg text-gray-900">Traffic & User Analytics</h3>
-            <p className="text-gray-600">Total Recorded Events: {analytics.length}</p>
-            <div className="space-y-2 max-h-80 overflow-y-auto">
-              {analytics.map((a, i) => (
-                <div key={i} className="p-2 border-b flex justify-between">
-                  <span className="font-semibold text-[#244f17]">{a.event_type}</span>
-                  <span className="text-gray-500">{new Date(a.created_at || Date.now()).toLocaleString()}</span>
-                </div>
-              ))}
-            </div>
-          </div>
-        )}
-
-      </div>
+      {/* Confirmation Modal */}
+      <ConfirmModal
+        isOpen={confirmState.isOpen}
+        title={confirmState.title}
+        message={confirmState.message}
+        onConfirm={confirmState.onConfirm}
+        onCancel={() => setConfirmState((prev) => ({ ...prev, isOpen: false }))}
+      />
 
       {/* Invoice Modal */}
       {selectedInvoiceOrder && (
@@ -1629,207 +492,994 @@ export default function AdminDashboardPage() {
         />
       )}
 
-      {/* Patient Slip Modal */}
-      {selectedAppointmentSlip && (
-        <AppointmentSlipModal
-          appointment={selectedAppointmentSlip}
-          companyDetails={generalSettings}
-          onClose={() => setSelectedAppointmentSlip(null)}
-        />
+      {/* Top Administrative Header */}
+      <header className="bg-[#1E3A2B] text-white py-3.5 px-6 border-b-4 border-[#C07A46] flex items-center justify-between shadow-lg">
+        <div className="flex items-center gap-3">
+          <img src="/afrin-logo-header.png" alt="AFRIN Logo" className="h-9 w-auto object-contain" />
+          <div>
+            <h1 className="font-serif text-lg font-bold text-[#FAF6EF] leading-none">
+              Afrin Organic Oils Admin Control Suite
+            </h1>
+            <span className="text-[10px] text-emerald-200 uppercase tracking-widest font-mono">
+              Okara Manufactory & Management Portal
+            </span>
+          </div>
+        </div>
+
+        <div className="flex items-center gap-3">
+          <button
+            onClick={fetchMasterData}
+            className="bg-[#2E4F3E] hover:bg-emerald-900 text-[#D4A373] p-2 rounded-xl border border-[#C07A46]/40 transition-colors flex items-center gap-1.5 text-xs font-bold cursor-pointer"
+          >
+            <RefreshCw className={`w-3.5 h-3.5 ${loading ? 'animate-spin' : ''}`} />
+            <span className="hidden sm:inline">Refresh Data</span>
+          </button>
+
+          <button
+            onClick={handleLogout}
+            className="bg-rose-700 hover:bg-rose-800 text-white px-3.5 py-2 rounded-xl text-xs font-bold flex items-center gap-1.5 shadow transition-colors cursor-pointer"
+          >
+            <LogOut className="w-3.5 h-3.5" />
+            <span>Logout</span>
+          </button>
+        </div>
+      </header>
+
+      {/* Dashboard Main Body */}
+      <div className="flex-1 flex flex-col md:flex-row">
+        
+        {/* Left Sidebar Navigation */}
+        <aside className="w-full md:w-64 bg-[#1E3A2B] text-emerald-100 p-4 border-r border-[#C07A46]/20 space-y-2">
+          
+          <nav className="space-y-1.5 text-xs font-bold">
+            <button
+              onClick={() => setActiveTab('overview')}
+              className={`w-full flex items-center gap-3 px-4 py-3 rounded-xl transition-all cursor-pointer ${
+                activeTab === 'overview' ? 'bg-[#C07A46] text-white shadow-md' : 'hover:bg-[#2E4F3E] text-emerald-100'
+              }`}
+            >
+              <ShoppingBag className="w-4 h-4" />
+              <span>Overview</span>
+            </button>
+
+            <button
+              onClick={() => setActiveTab('orders')}
+              className={`w-full flex items-center justify-between px-4 py-3 rounded-xl transition-all cursor-pointer ${
+                activeTab === 'orders' ? 'bg-[#C07A46] text-white shadow-md' : 'hover:bg-[#2E4F3E] text-emerald-100'
+              }`}
+            >
+              <div className="flex items-center gap-3">
+                <Package className="w-4 h-4" />
+                <span>Customer Orders</span>
+              </div>
+              <span className="bg-emerald-950/80 px-2 py-0.5 rounded-full text-[10px] text-amber-300 font-mono">
+                {orders.length}
+              </span>
+            </button>
+
+            {/* Renamed "Oil Catalogue" -> "Products" */}
+            <button
+              onClick={() => setActiveTab('products')}
+              className={`w-full flex items-center justify-between px-4 py-3 rounded-xl transition-all cursor-pointer ${
+                activeTab === 'products' ? 'bg-[#C07A46] text-white shadow-md' : 'hover:bg-[#2E4F3E] text-emerald-100'
+              }`}
+            >
+              <div className="flex items-center gap-3">
+                <ShoppingBag className="w-4 h-4" />
+                <span>Products</span>
+              </div>
+              <span className="bg-emerald-950/80 px-2 py-0.5 rounded-full text-[10px] text-amber-300 font-mono">
+                {products.length}
+              </span>
+            </button>
+
+            <button
+              onClick={() => setActiveTab('categories')}
+              className={`w-full flex items-center justify-between px-4 py-3 rounded-xl transition-all cursor-pointer ${
+                activeTab === 'categories' ? 'bg-[#C07A46] text-white shadow-md' : 'hover:bg-[#2E4F3E] text-emerald-100'
+              }`}
+            >
+              <div className="flex items-center gap-3">
+                <Layers className="w-4 h-4" />
+                <span>Categories</span>
+              </div>
+              <span className="bg-emerald-950/80 px-2 py-0.5 rounded-full text-[10px] text-amber-300 font-mono">
+                {categories.length}
+              </span>
+            </button>
+
+            <button
+              onClick={() => setActiveTab('distributors')}
+              className={`w-full flex items-center justify-between px-4 py-3 rounded-xl transition-all cursor-pointer ${
+                activeTab === 'distributors' ? 'bg-[#C07A46] text-white shadow-md' : 'hover:bg-[#2E4F3E] text-emerald-100'
+              }`}
+            >
+              <div className="flex items-center gap-3">
+                <Building2 className="w-4 h-4" />
+                <span>Distributors & Outlets</span>
+              </div>
+              <span className="bg-emerald-950/80 px-2 py-0.5 rounded-full text-[10px] text-amber-300 font-mono">
+                {distributors.length}
+              </span>
+            </button>
+
+            <button
+              onClick={() => setActiveTab('general')}
+              className={`w-full flex items-center gap-3 px-4 py-3 rounded-xl transition-all cursor-pointer ${
+                activeTab === 'general' ? 'bg-[#C07A46] text-white shadow-md' : 'hover:bg-[#2E4F3E] text-emerald-100'
+              }`}
+            >
+              <Settings className="w-4 h-4" />
+              <span>Site & Contact Settings</span>
+            </button>
+          </nav>
+        </aside>
+
+        {/* Right Tab Content View */}
+        <main className="flex-1 p-6 space-y-6 overflow-x-hidden">
+          
+          {/* TAB 1: OVERVIEW */}
+          {activeTab === 'overview' && (
+            <div className="space-y-6">
+              <h2 className="font-serif text-2xl font-bold text-[#1E3A2B]">
+                Dashboard Overview
+              </h2>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+                <div className="bg-white p-5 rounded-2xl border border-[#2E4F3E]/10 shadow-sm space-y-2">
+                  <div className="flex items-center justify-between text-xs font-bold text-gray-500">
+                    <span>TOTAL ORDERS</span>
+                    <Package className="w-4 h-4 text-[#C07A46]" />
+                  </div>
+                  <div className="text-3xl font-serif font-black text-[#1E3A2B]">
+                    {orders.length}
+                  </div>
+                </div>
+
+                <div className="bg-white p-5 rounded-2xl border border-[#2E4F3E]/10 shadow-sm space-y-2">
+                  <div className="flex items-center justify-between text-xs font-bold text-gray-500">
+                    <span>TOTAL PRODUCTS</span>
+                    <ShoppingBag className="w-4 h-4 text-[#C07A46]" />
+                  </div>
+                  <div className="text-3xl font-serif font-black text-[#1E3A2B]">
+                    {products.length}
+                  </div>
+                </div>
+
+                <div className="bg-[#FAF6EF] p-5 rounded-2xl border border-[#C07A46]/30 shadow-sm space-y-2">
+                  <div className="flex items-center justify-between text-xs font-bold text-gray-500">
+                    <span>CATEGORIES</span>
+                    <Layers className="w-4 h-4 text-[#C07A46]" />
+                  </div>
+                  <div className="text-3xl font-serif font-black text-[#1E3A2B]">
+                    {categories.length}
+                  </div>
+                </div>
+
+                <div className="bg-white p-5 rounded-2xl border border-[#2E4F3E]/10 shadow-sm space-y-2">
+                  <div className="flex items-center justify-between text-xs font-bold text-gray-500">
+                    <span>TOTAL REVENUE</span>
+                    <DollarSign className="w-4 h-4 text-[#C07A46]" />
+                  </div>
+                  <div className="text-3xl font-serif font-black text-[#C07A46]">
+                    PKR {totalRevenue.toLocaleString()}
+                  </div>
+                </div>
+              </div>
+
+              {/* Recent Orders List */}
+              <div className="bg-white rounded-2xl p-6 border border-[#2E4F3E]/10 shadow-sm space-y-4">
+                <h3 className="font-serif text-lg font-bold text-[#1E3A2B]">
+                  Recent Customer Orders
+                </h3>
+                {orders.length === 0 ? (
+                  <p className="text-xs text-gray-500">No orders recorded yet.</p>
+                ) : (
+                  <div className="overflow-x-auto">
+                    <table className="w-full text-left border-collapse text-xs">
+                      <thead>
+                        <tr className="bg-[#FAF6EF] text-[#1E3A2B] font-bold border-b">
+                          <th className="p-3">Order #</th>
+                          <th className="p-3">Customer</th>
+                          <th className="p-3">Phone</th>
+                          <th className="p-3">Total</th>
+                          <th className="p-3">Payment</th>
+                          <th className="p-3">Status</th>
+                          <th className="p-3">Actions</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {orders.slice(0, 5).map((o) => (
+                          <tr key={o.id} className="border-b hover:bg-gray-50">
+                            <td className="p-3 font-mono font-bold text-[#C07A46]">{o.order_number}</td>
+                            <td className="p-3 font-bold">{o.customer_name}</td>
+                            <td className="p-3 font-mono">{o.customer_phone}</td>
+                            <td className="p-3 font-bold text-[#1E3A2B]">PKR {o.grand_total}</td>
+                            <td className="p-3 uppercase font-mono text-[10px]">{o.payment_method}</td>
+                            <td className="p-3">
+                              <span className="bg-amber-100 text-amber-900 font-bold px-2 py-0.5 rounded text-[10px] uppercase">
+                                {o.status}
+                              </span>
+                            </td>
+                            <td className="p-3">
+                              <button
+                                onClick={() => setSelectedInvoiceOrder(o)}
+                                className="bg-[#1E3A2B] text-white px-2.5 py-1 rounded text-[10px] font-bold flex items-center gap-1 cursor-pointer"
+                              >
+                                <Printer className="w-3 h-3" /> Print Invoice
+                              </button>
+                            </td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                )}
+              </div>
+            </div>
+          )}
+
+          {/* TAB: CUSTOMER ORDERS */}
+          {activeTab === 'orders' && (
+            <div className="space-y-6">
+              <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+                <div>
+                  <h2 className="font-serif text-2xl font-bold text-[#1E3A2B]">
+                    Customer Orders Management ({orders.length})
+                  </h2>
+                  <p className="text-xs text-gray-500 font-medium">View, filter, update order statuses, and print receipts</p>
+                </div>
+
+                <div className="flex flex-wrap items-center gap-2">
+                  <select
+                    value={orderStatusFilter}
+                    onChange={(e) => setOrderStatusFilter(e.target.value)}
+                    className="p-2.5 rounded-xl border border-gray-300 text-xs font-bold bg-white focus:outline-none focus:border-[#C07A46]"
+                  >
+                    <option value="all">All Statuses ({orders.length})</option>
+                    <option value="pending">Pending</option>
+                    <option value="confirmed">Confirmed</option>
+                    <option value="processing">Processing</option>
+                    <option value="shipped">Shipped</option>
+                    <option value="delivered">Delivered</option>
+                    <option value="cancelled">Cancelled</option>
+                  </select>
+                </div>
+              </div>
+
+              {filteredOrders.length === 0 ? (
+                <div className="bg-white rounded-2xl p-12 text-center border border-[#2E4F3E]/10 shadow-sm space-y-3">
+                  <Package className="w-12 h-12 text-[#C07A46] mx-auto opacity-70" />
+                  <h3 className="font-serif font-bold text-base text-[#1E3A2B]">No Customer Orders Found</h3>
+                  <p className="text-xs text-gray-500 max-w-sm mx-auto">Orders placed by customers will appear here automatically in real time.</p>
+                </div>
+              ) : (
+                <div className="space-y-4">
+                  {filteredOrders.map((o) => {
+                    const address = (o.shipping_address || {}) as any;
+                    const addressText = typeof o.shipping_address === 'string'
+                      ? o.shipping_address
+                      : `${address.address_line_1 || address.address || 'Address'}, ${address.city || ''}`;
+
+                    return (
+                      <div key={o.id} className="bg-white rounded-2xl p-5 border border-[#2E4F3E]/10 shadow-sm space-y-4">
+                        <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 border-b pb-3">
+                          <div className="space-y-1">
+                            <div className="flex items-center gap-2">
+                              <span className="font-mono font-bold text-sm text-[#C07A46]">{o.order_number}</span>
+                              <span className="text-[11px] font-mono text-gray-400">({new Date(o.created_at || Date.now()).toLocaleString()})</span>
+                            </div>
+                            <div className="flex items-center gap-3 text-xs">
+                              <span className="font-bold text-gray-900">{o.customer_name}</span>
+                              <span className="text-gray-500 font-mono">📞 {o.customer_phone}</span>
+                              {o.customer_email && <span className="text-gray-500 font-mono">✉️ {o.customer_email}</span>}
+                            </div>
+                          </div>
+
+                          <div className="flex items-center gap-3">
+                            <select
+                              value={o.status}
+                              onChange={(e) => handleUpdateOrderStatus(o.id, e.target.value)}
+                              className="p-1.5 rounded-lg border border-gray-300 text-xs font-bold bg-amber-50 text-amber-950 focus:outline-none focus:border-[#C07A46]"
+                            >
+                              <option value="pending">Pending</option>
+                              <option value="confirmed">Confirmed</option>
+                              <option value="processing">Processing</option>
+                              <option value="shipped">Shipped</option>
+                              <option value="delivered">Delivered</option>
+                              <option value="cancelled">Cancelled</option>
+                            </select>
+
+                            <button
+                              onClick={() => setSelectedInvoiceOrder(o)}
+                              className="bg-[#1E3A2B] hover:bg-[#2E4F3E] text-white px-3 py-1.5 rounded-xl text-xs font-bold flex items-center gap-1.5 shadow transition-colors cursor-pointer"
+                            >
+                              <Printer className="w-3.5 h-3.5 text-[#D4A373]" /> Print Slip
+                            </button>
+
+                            <button
+                              onClick={() => handleDeleteOrder(o.id, o.order_number)}
+                              className="bg-rose-50 hover:bg-rose-100 text-rose-700 p-1.5 rounded-xl text-xs font-bold cursor-pointer"
+                              title="Delete Order"
+                            >
+                              <Trash2 className="w-4 h-4" />
+                            </button>
+                          </div>
+                        </div>
+
+                        {/* Order Items & Address Summary */}
+                        <div className="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
+                          <div className="md:col-span-2 space-y-2">
+                            <span className="font-bold text-gray-700 block uppercase tracking-wider text-[10px]">Order Items:</span>
+                            <div className="bg-[#FAF6EF] p-3 rounded-xl border border-[#C07A46]/20 space-y-1.5">
+                              {o.order_items && o.order_items.length > 0 ? (
+                                o.order_items.map((item: any, idx: number) => (
+                                  <div key={idx} className="flex justify-between items-center text-xs">
+                                    <span className="font-semibold text-gray-900">{item.name}</span>
+                                    <div className="space-x-3">
+                                      <span className="text-gray-500 font-mono">Qty: {item.quantity} × PKR {item.unit_price || item.selected_price}</span>
+                                      <span className="font-bold text-[#1E3A2B]">PKR {item.line_total || ((item.unit_price || item.selected_price || 0) * item.quantity)}</span>
+                                    </div>
+                                  </div>
+                                ))
+                              ) : (
+                                <span className="text-gray-500 italic">100% Pure Cold-Pressed Organic Oils Order</span>
+                              )}
+                            </div>
+                          </div>
+
+                          <div className="space-y-1 bg-gray-50 p-3 rounded-xl border border-gray-200">
+                            <span className="font-bold text-gray-700 block uppercase tracking-wider text-[10px]">Delivery & Payment:</span>
+                            <p className="text-gray-800 font-medium">📍 {addressText}</p>
+                            <p className="text-gray-600 font-semibold pt-1">Payment: <span className="uppercase text-[#C07A46] font-bold">{o.payment_method || 'COD'}</span></p>
+                            <div className="pt-2 border-t flex justify-between font-serif font-bold text-sm text-[#1E3A2B]">
+                              <span>Grand Total:</span>
+                              <span>PKR {o.grand_total.toLocaleString()}</span>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    );
+                  })}
+                </div>
+              )}
+            </div>
+          )}
+
+          {/* TAB 2: PRODUCTS (Renamed from Oil Catalogue) */}
+          {activeTab === 'products' && (
+            <div className="space-y-6">
+              <div className="flex items-center justify-between">
+                <div>
+                  <h2 className="font-serif text-2xl font-bold text-[#1E3A2B]">
+                    Products Management ({products.length})
+                  </h2>
+                  <p className="text-xs text-gray-500 font-medium">Manage size variants, pricing, stock, images, & botanical details</p>
+                </div>
+                <button
+                  onClick={() => {
+                    setEditingProduct(null);
+                    setProductForm({
+                      sku: `AFR-${Date.now().toString().slice(-4)}`,
+                      name_en: '',
+                      name_ur: '',
+                      category_slug: categories[0]?.slug_en || 'essential-oils',
+                      regular_price: 950,
+                      sale_price: 850,
+                      stock_quantity: 100,
+                      status: 'in_stock',
+                      image_url: 'https://images.unsplash.com/photo-1608571423902-eed4a5ad8108?auto=format&fit=crop&w=600&q=80',
+                      images: ['https://images.unsplash.com/photo-1608571423902-eed4a5ad8108?auto=format&fit=crop&w=600&q=80'],
+                      short_description_en: '',
+                      short_description_ur: '',
+                      full_description_en: '',
+                      full_description_ur: '',
+                      benefits_en: '',
+                      benefits_ur: '',
+                      usage_instructions_en: '',
+                      usage_instructions_ur: '',
+                      ingredients_en: '',
+                      ingredients_ur: '',
+                      is_featured: false,
+                      is_bestseller: false,
+                      is_new_arrival: false,
+                      variants: [
+                        { size: '100ml', price: 950, sale_price: 850, sku: `AFR-100`, stock_quantity: 50, status: 'in_stock' }
+                      ]
+                    });
+                    setShowProductModal(true);
+                  }}
+                  className="bg-[#C07A46] hover:bg-amber-600 text-white px-4 py-2.5 rounded-xl text-xs font-extrabold flex items-center gap-2 shadow cursor-pointer"
+                >
+                  <Plus className="w-4 h-4" /> Add New Product
+                </button>
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
+                {products.map((p) => (
+                  <div key={p.id} className="bg-white rounded-2xl p-4 border border-[#2E4F3E]/10 shadow-sm space-y-3 flex flex-col justify-between">
+                    <div className="space-y-3">
+                      <div className="relative h-44 rounded-xl overflow-hidden bg-gray-100">
+                        <img src={p.image_url} alt={p.name_en} className="w-full h-full object-cover" />
+                        
+                        {/* Badges Overlay */}
+                        <div className="absolute top-2 left-2 flex flex-col gap-1">
+                          {p.is_bestseller && (
+                            <span className="bg-amber-500 text-white text-[9px] font-black px-2 py-0.5 rounded-full uppercase shadow">
+                              Best Seller
+                            </span>
+                          )}
+                          {p.is_featured && (
+                            <span className="bg-emerald-700 text-white text-[9px] font-black px-2 py-0.5 rounded-full uppercase shadow">
+                              Featured
+                            </span>
+                          )}
+                          {p.is_new_arrival && (
+                            <span className="bg-blue-600 text-white text-[9px] font-black px-2 py-0.5 rounded-full uppercase shadow">
+                              New Arrival
+                            </span>
+                          )}
+                        </div>
+                      </div>
+
+                      <div>
+                        <span className="bg-[#FAF6EF] text-[#C07A46] font-extrabold text-[10px] px-2 py-0.5 rounded border border-[#C07A46]/30 uppercase">
+                          {p.category_slug || 'General'}
+                        </span>
+                        <h4 className="font-serif font-bold text-sm text-[#1E3A2B] mt-1.5">{p.name_en}</h4>
+                        <p className="text-xs text-gray-500 font-semibold">{p.name_ur}</p>
+
+                        {/* Variants Count & Prices */}
+                        <div className="flex items-center justify-between mt-2 pt-2 border-t text-xs font-bold">
+                          <span className="text-[#1E3A2B]">
+                            PKR {p.sale_price || p.regular_price}
+                          </span>
+                          <span className="bg-emerald-50 text-emerald-800 text-[10px] px-2 py-0.5 rounded font-mono">
+                            {p.variants && p.variants.length > 0 ? `${p.variants.length} Sizes` : '1 Size'}
+                          </span>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div className="flex gap-2 pt-2 border-t border-gray-100">
+                      <button
+                        onClick={() => {
+                          setEditingProduct(p);
+                          setProductForm({
+                            sku: p.sku || '',
+                            name_en: p.name_en || '',
+                            name_ur: p.name_ur || '',
+                            category_slug: p.category_slug || 'carrier-oils',
+                            regular_price: p.regular_price || 950,
+                            sale_price: p.sale_price || 850,
+                            stock_quantity: p.stock_quantity || 100,
+                            status: p.status === 'out_of_stock' ? 'out_of_stock' : 'in_stock',
+                            image_url: p.image_url || '',
+                            images: p.images || p.gallery_urls || (p.image_url ? [p.image_url] : []),
+                            short_description_en: p.short_description_en || '',
+                            short_description_ur: p.short_description_ur || '',
+                            full_description_en: p.full_description_en || p.description_en || '',
+                            full_description_ur: p.full_description_ur || p.description_ur || '',
+                            benefits_en: p.benefits_en || '',
+                            benefits_ur: p.benefits_ur || '',
+                            usage_instructions_en: p.usage_instructions_en || p.usage_en || '',
+                            usage_instructions_ur: p.usage_instructions_ur || p.usage_ur || '',
+                            ingredients_en: p.ingredients_en || p.ingredients_text_en || '',
+                            ingredients_ur: p.ingredients_ur || p.ingredients_text_ur || '',
+                            is_featured: Boolean(p.is_featured),
+                            is_bestseller: Boolean(p.is_bestseller || p.is_best_seller),
+                            is_new_arrival: Boolean(p.is_new_arrival),
+                            variants: p.variants || [
+                              { size: '100ml', price: p.regular_price || 950, sale_price: p.sale_price || 850, sku: p.sku || 'AFR', stock_quantity: p.stock_quantity || 100, status: 'in_stock' }
+                            ]
+                          });
+                          setShowProductModal(true);
+                        }}
+                        className="flex-1 bg-gray-100 hover:bg-gray-200 text-gray-800 text-[11px] font-bold py-1.5 rounded flex items-center justify-center gap-1 cursor-pointer"
+                      >
+                        <Edit className="w-3 h-3" /> Edit
+                      </button>
+                      <button
+                        onClick={() => handleDeleteProduct(p.id, p.name_en)}
+                        className="bg-rose-50 hover:bg-rose-100 text-rose-700 text-[11px] font-bold px-2.5 py-1.5 rounded flex items-center justify-center cursor-pointer"
+                      >
+                        <Trash2 className="w-3 h-3" />
+                      </button>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
+
+          {/* TAB 3: CATEGORIES */}
+          {activeTab === 'categories' && (
+            <div className="space-y-6">
+              <div className="flex items-center justify-between">
+                <h2 className="font-serif text-2xl font-bold text-[#1E3A2B]">
+                  Product Categories ({categories.length})
+                </h2>
+                <button
+                  onClick={() => {
+                    setEditingCategory(null);
+                    setCategoryForm({
+                      name_en: '',
+                      name_ur: '',
+                      image_url: 'https://images.unsplash.com/photo-1608571423902-eed4a5ad8108?auto=format&fit=crop&w=400&q=80',
+                      product_count_display: 10,
+                      display_order: categories.length + 1
+                    });
+                    setShowCategoryModal(true);
+                  }}
+                  className="bg-[#C07A46] hover:bg-amber-600 text-white px-4 py-2.5 rounded-xl text-xs font-extrabold flex items-center gap-2 shadow cursor-pointer"
+                >
+                  <Plus className="w-4 h-4" /> Add New Category
+                </button>
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-5">
+                {categories.map((c) => (
+                  <div key={c.id} className="bg-white rounded-2xl p-4 border border-[#2E4F3E]/10 shadow-sm space-y-3">
+                    <div className="h-32 rounded-xl overflow-hidden bg-gray-100">
+                      <img src={c.image_url || ''} alt={c.name_en} className="w-full h-full object-cover" />
+                    </div>
+                    <div>
+                      <h4 className="font-serif font-bold text-sm text-[#1E3A2B]">{c.name_en}</h4>
+                      <p className="text-xs text-gray-500 font-semibold">{c.name_ur}</p>
+                      <span className="text-[10px] font-mono text-gray-400 block mt-1">Slug: {c.slug_en}</span>
+                    </div>
+                    <div className="flex gap-2 pt-2 border-t border-gray-100">
+                      <button
+                        onClick={() => {
+                          setEditingCategory(c);
+                          setCategoryForm({
+                            name_en: c.name_en,
+                            name_ur: c.name_ur,
+                            image_url: c.image_url || '',
+                            product_count_display: c.product_count_display || 10,
+                            display_order: c.display_order || 1
+                          });
+                          setShowCategoryModal(true);
+                        }}
+                        className="flex-1 bg-gray-100 hover:bg-gray-200 text-gray-800 text-[11px] font-bold py-1.5 rounded flex items-center justify-center gap-1 cursor-pointer"
+                      >
+                        <Edit className="w-3 h-3" /> Edit
+                      </button>
+                      <button
+                        onClick={() => handleDeleteCategory(c.id, c.name_en)}
+                        className="bg-rose-50 hover:bg-rose-100 text-rose-700 text-[11px] font-bold px-2.5 py-1.5 rounded flex items-center justify-center cursor-pointer"
+                      >
+                        <Trash2 className="w-3 h-3" />
+                      </button>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
+
+          {/* TAB 4: DISTRIBUTORS */}
+          {activeTab === 'distributors' && (
+            <div className="space-y-6">
+              <div className="flex items-center justify-between">
+                <h2 className="font-serif text-2xl font-bold text-[#1E3A2B]">
+                  Trade Outlets & Regional Distributors ({distributors.length})
+                </h2>
+                <button
+                  onClick={() => {
+                    setEditingDistributor(null);
+                    setDistributorForm({
+                      city: 'Okara',
+                      name_en: '',
+                      name_ur: '',
+                      contact_person: '',
+                      phone: '0307-7771368',
+                      address_en: '',
+                      is_hub: false,
+                      display_order: distributors.length + 1
+                    });
+                    setShowDistributorModal(true);
+                  }}
+                  className="bg-[#C07A46] hover:bg-amber-600 text-white px-4 py-2.5 rounded-xl text-xs font-extrabold flex items-center gap-2 shadow cursor-pointer"
+                >
+                  <Plus className="w-4 h-4" /> Add Distributor Hub
+                </button>
+              </div>
+
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+                {distributors.map((d) => (
+                  <div key={d.id} className="bg-white rounded-2xl p-5 border border-[#2E4F3E]/10 shadow-sm space-y-3">
+                    <div className="flex items-center justify-between border-b pb-2">
+                      <span className="bg-[#FAF6EF] text-[#C07A46] font-bold text-xs px-2.5 py-1 rounded border border-[#C07A46]/30">
+                        {d.city}
+                      </span>
+                      {d.is_hub && <span className="bg-[#1E3A2B] text-white text-[10px] font-bold px-2 py-0.5 rounded">Main HQ</span>}
+                    </div>
+                    <h4 className="font-serif font-bold text-base text-[#1E3A2B]">{d.name_en}</h4>
+                    <p className="text-xs text-gray-600 flex items-center gap-1.5"><Phone className="w-3.5 h-3.5 text-[#C07A46]" /> {d.phone} ({d.contact_person})</p>
+                    <p className="text-xs text-gray-500 flex items-start gap-1.5"><MapPin className="w-3.5 h-3.5 text-[#C07A46] shrink-0" /> {d.address_en}</p>
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
+
+          {/* TAB 5: GENERAL SETTINGS */}
+          {activeTab === 'general' && (
+            <div className="bg-white rounded-2xl p-6 border border-[#2E4F3E]/10 shadow-sm space-y-6 max-w-2xl">
+              <h2 className="font-serif text-xl font-bold text-[#1E3A2B] border-b pb-3">
+                Storefront & Contact Settings
+              </h2>
+              <form onSubmit={handleSaveSettings} className="space-y-4 text-xs">
+                <div>
+                  <label className="font-bold text-gray-700 block mb-1">Company Name</label>
+                  <input
+                    type="text"
+                    value={generalSettings.company_name}
+                    onChange={(e) => setGeneralSettings({ ...generalSettings, company_name: e.target.value })}
+                    className="w-full p-3 border rounded-xl font-medium focus:outline-none focus:border-[#C07A46]"
+                  />
+                </div>
+
+                <div>
+                  <label className="font-bold text-gray-700 block mb-1">Okara Factory & Address</label>
+                  <input
+                    type="text"
+                    value={generalSettings.company_address}
+                    onChange={(e) => setGeneralSettings({ ...generalSettings, company_address: e.target.value })}
+                    className="w-full p-3 border rounded-xl font-medium focus:outline-none focus:border-[#C07A46]"
+                  />
+                </div>
+
+                <div className="grid grid-cols-2 gap-4">
+                  <div>
+                    <label className="font-bold text-gray-700 block mb-1">Helpline Phone</label>
+                    <input
+                      type="text"
+                      value={generalSettings.company_phone}
+                      onChange={(e) => setGeneralSettings({ ...generalSettings, company_phone: e.target.value })}
+                      className="w-full p-3 border rounded-xl font-medium focus:outline-none focus:border-[#C07A46]"
+                    />
+                  </div>
+
+                  <div>
+                    <label className="font-bold text-gray-700 block mb-1">WhatsApp Order Number</label>
+                    <input
+                      type="text"
+                      value={generalSettings.whatsapp_number}
+                      onChange={(e) => setGeneralSettings({ ...generalSettings, whatsapp_number: e.target.value })}
+                      className="w-full p-3 border rounded-xl font-medium focus:outline-none focus:border-[#C07A46]"
+                    />
+                  </div>
+                </div>
+
+                <div>
+                  <label className="font-bold text-gray-700 block mb-1">Invoice Footer Note</label>
+                  <textarea
+                    rows={3}
+                    value={generalSettings.invoice_footer_notes}
+                    onChange={(e) => setGeneralSettings({ ...generalSettings, invoice_footer_notes: e.target.value })}
+                    className="w-full p-3 border rounded-xl font-medium focus:outline-none focus:border-[#C07A46]"
+                  />
+                </div>
+
+                <button
+                  type="submit"
+                  className="bg-[#C07A46] hover:bg-amber-600 text-white font-serif font-bold text-xs py-3 px-6 rounded-xl shadow cursor-pointer transition-colors"
+                >
+                  Save All Settings
+                </button>
+              </form>
+            </div>
+          )}
+
+        </main>
+      </div>
+
+      {/* CATEGORY MODAL */}
+      {showCategoryModal && (
+        <div className="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+          <div className="bg-white rounded-3xl p-6 max-w-md w-full shadow-2xl space-y-4 border-2 border-[#C07A46]">
+            <h3 className="font-serif text-lg font-bold text-[#1E3A2B] border-b pb-2">
+              {editingCategory ? 'Edit Category' : 'Create New Category'}
+            </h3>
+            <form onSubmit={handleSaveCategory} className="space-y-3 text-xs">
+              <div>
+                <label className="font-bold text-gray-700 block mb-1">Category Name (English)</label>
+                <input
+                  type="text"
+                  required
+                  placeholder="e.g. Carrier Oils"
+                  value={categoryForm.name_en}
+                  onChange={(e) => setCategoryForm({ ...categoryForm, name_en: e.target.value })}
+                  className="w-full p-2.5 border rounded-xl font-medium focus:outline-none focus:border-[#C07A46]"
+                />
+              </div>
+
+              <div>
+                <label className="font-bold text-gray-700 block mb-1">Category Name (Urdu)</label>
+                <input
+                  type="text"
+                  required
+                  placeholder="e.g. کیریئر آئلز"
+                  value={categoryForm.name_ur}
+                  onChange={(e) => setCategoryForm({ ...categoryForm, name_ur: e.target.value })}
+                  className="w-full p-2.5 border rounded-xl font-medium focus:outline-none focus:border-[#C07A46]"
+                />
+              </div>
+
+              <ImageUploader
+                label="Category Cover Image"
+                value={categoryForm.image_url}
+                onChange={(url) => setCategoryForm({ ...categoryForm, image_url: url })}
+              />
+
+              <div className="flex justify-end gap-2 pt-3 border-t">
+                <button
+                  type="button"
+                  onClick={() => setShowCategoryModal(false)}
+                  className="px-4 py-2 bg-gray-100 text-gray-700 rounded-xl font-bold cursor-pointer"
+                >
+                  Cancel
+                </button>
+                <button
+                  type="submit"
+                  className="px-5 py-2 bg-[#C07A46] text-white rounded-xl font-extrabold shadow cursor-pointer"
+                >
+                  {editingCategory ? 'Update' : 'Create Category'}
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
       )}
 
-      {/* Product Upload / Edit Modal */}
+      {/* ADVANCED PRODUCT & MULTI-VARIANTS MODAL */}
       {showProductModal && (
         <div className="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 flex items-center justify-center p-4 overflow-y-auto">
-          <div className="bg-white rounded-3xl p-6 max-w-xl w-full space-y-4 font-sans text-xs max-h-[90vh] overflow-y-auto shadow-2xl">
-            <div className="flex justify-between items-center pb-2 border-b border-gray-100">
-              <h3 className="font-serif font-bold text-lg text-gray-900">{editingProduct ? 'Edit Herbal Product' : 'Add New Herbal Remedy Product'}</h3>
-              <button onClick={() => setShowProductModal(false)} className="text-gray-400 hover:text-gray-600 font-bold p-1">✕</button>
-            </div>
+          <div className="bg-white rounded-3xl p-6 sm:p-8 max-w-3xl w-full max-h-[92vh] overflow-y-auto shadow-2xl space-y-6 border-2 border-[#C07A46] my-auto">
             
-            <form onSubmit={handleSaveProduct} className="space-y-4">
+            <div className="flex items-center justify-between border-b pb-3">
               <div>
-                <label className="font-bold text-gray-700 block mb-1 text-xs">Select Product Category (شعبہ) *</label>
-                <select
-                  value={productForm.category_slug}
-                  onChange={(e) => setProductForm({ ...productForm, category_slug: e.target.value })}
-                  className="w-full p-3 border rounded-xl font-bold text-xs bg-gray-50 focus:outline-none focus:border-[#244f17]"
-                >
-                  {categories.map((cat) => (
-                    <option key={cat.id} value={cat.slug_en}>
-                      {cat.name_en} ({cat.name_ur})
-                    </option>
-                  ))}
-                </select>
+                <h3 className="font-serif text-xl font-bold text-[#1E3A2B]">
+                  {editingProduct ? 'Edit Product Management' : 'Add New Product'}
+                </h3>
+                <p className="text-xs text-gray-500">Configure size/volume variants, prices, images, and botanical details</p>
               </div>
+              <button 
+                onClick={() => setShowProductModal(false)}
+                className="text-gray-400 hover:text-gray-700 text-lg font-bold p-1 cursor-pointer"
+              >
+                ✕
+              </button>
+            </div>
 
-              <div className="grid grid-cols-2 gap-3">
-                <div>
-                  <label className="font-bold text-gray-700 block mb-1 text-xs">Product SKU Code *</label>
-                  <input
-                    type="text"
-                    required
-                    value={productForm.sku}
-                    onChange={(e) => setProductForm({ ...productForm, sku: e.target.value })}
-                    placeholder="e.g. IS-PRD-1024"
-                    className="w-full p-2.5 border border-gray-300 rounded-xl font-medium focus:border-[#244f17]"
-                  />
-                </div>
-                <div>
-                  <label className="font-bold text-gray-700 block mb-1 text-xs">Stock Quantity *</label>
-                  <input
-                    type="number"
-                    required
-                    value={productForm.stock_quantity}
-                    onChange={(e) => setProductForm({ ...productForm, stock_quantity: Number(e.target.value) })}
-                    className="w-full p-2.5 border border-gray-300 rounded-xl font-medium focus:border-[#244f17]"
-                  />
-                </div>
-              </div>
+            <form onSubmit={handleSaveProduct} className="space-y-6 text-xs">
+              
+              {/* SECTION 1: BASIC INFORMATION */}
+              <div className="space-y-3 bg-[#FAF6EF] p-4 rounded-2xl border border-[#C07A46]/20">
+                <h4 className="font-serif font-bold text-sm text-[#1E3A2B] flex items-center gap-1.5">
+                  <Tag className="w-4 h-4 text-[#C07A46]" /> Basic Product Details
+                </h4>
 
-              <div className="grid grid-cols-2 gap-3">
-                <div>
-                  <label className="font-bold text-gray-700 block mb-1 text-xs">Product Name (English) *</label>
-                  <input
-                    type="text"
-                    required
-                    value={productForm.name_en}
-                    onChange={(e) => setProductForm({ ...productForm, name_en: e.target.value })}
-                    placeholder="e.g. Sharbat Sadar 250ml"
-                    className="w-full p-2.5 border border-gray-300 rounded-xl font-medium focus:border-[#244f17]"
-                  />
-                </div>
-                <div>
-                  <label className="font-bold text-gray-700 block mb-1 text-xs">پروڈکٹ کا نام (Urdu) *</label>
-                  <input
-                    type="text"
-                    required
-                    value={productForm.name_ur}
-                    onChange={(e) => setProductForm({ ...productForm, name_ur: e.target.value })}
-                    placeholder="مثال: شربت صدر"
-                    className="w-full p-2.5 border border-gray-300 rounded-xl font-bold focus:border-[#244f17] text-right"
-                  />
-                </div>
-              </div>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <div>
+                    <label className="font-bold text-gray-700 block mb-1">Product SKU</label>
+                    <input
+                      type="text"
+                      required
+                      value={productForm.sku}
+                      onChange={(e) => setProductForm({ ...productForm, sku: e.target.value })}
+                      className="w-full p-2.5 bg-white border rounded-xl font-medium focus:outline-none focus:border-[#C07A46]"
+                    />
+                  </div>
 
-              <div className="grid grid-cols-2 gap-3">
-                <div>
-                  <label className="font-bold text-gray-700 block mb-1 text-xs">Regular Price (Rs.) *</label>
-                  <input
-                    type="number"
-                    required
-                    value={productForm.regular_price}
-                    onChange={(e) => setProductForm({ ...productForm, regular_price: Number(e.target.value) })}
-                    className="w-full p-2.5 border border-gray-300 rounded-xl font-bold focus:border-[#244f17]"
-                  />
+                  <div>
+                    <label className="font-bold text-gray-700 block mb-1">Product Category</label>
+                    <select
+                      value={productForm.category_slug}
+                      onChange={(e) => setProductForm({ ...productForm, category_slug: e.target.value })}
+                      className="w-full p-2.5 bg-white border rounded-xl font-medium focus:outline-none focus:border-[#C07A46]"
+                    >
+                      {categories.map((c) => (
+                        <option key={c.id} value={c.slug_en}>{c.name_en}</option>
+                      ))}
+                    </select>
+                  </div>
                 </div>
-                <div>
-                  <label className="font-bold text-gray-700 block mb-1 text-xs">Sale Discount Price (Rs.)</label>
-                  <input
-                    type="number"
-                    value={productForm.sale_price}
-                    onChange={(e) => setProductForm({ ...productForm, sale_price: Number(e.target.value) })}
-                    className="w-full p-2.5 border border-gray-300 rounded-xl font-bold text-emerald-800 focus:border-[#244f17]"
-                  />
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <div>
+                    <label className="font-bold text-gray-700 block mb-1">Product Title (English)</label>
+                    <input
+                      type="text"
+                      required
+                      placeholder="e.g. Afrin Pure Sweet Almond Oil"
+                      value={productForm.name_en}
+                      onChange={(e) => setProductForm({ ...productForm, name_en: e.target.value })}
+                      className="w-full p-2.5 bg-white border rounded-xl font-medium focus:outline-none focus:border-[#C07A46]"
+                    />
+                  </div>
+
+                  <div>
+                    <label className="font-bold text-gray-700 block mb-1">Product Title (Urdu)</label>
+                    <input
+                      type="text"
+                      placeholder="e.g. آفرین خالص سویٹ بادام روغن"
+                      value={productForm.name_ur}
+                      onChange={(e) => setProductForm({ ...productForm, name_ur: e.target.value })}
+                      className="w-full p-2.5 bg-white border rounded-xl font-medium focus:outline-none focus:border-[#C07A46]"
+                    />
+                  </div>
                 </div>
               </div>
 
-              {/* PRODUCT VARIANTS BUILDER (S / M / L Packs & Weight Options) */}
-              <div className="p-4 bg-emerald-50/70 border border-emerald-200 rounded-2xl space-y-3">
-                <div className="flex items-center justify-between">
-                  <label className="font-bold text-emerald-950 flex items-center gap-2 cursor-pointer">
+              {/* SECTION 2: BADGES & WEBSITE DISPLAY TOGGLES */}
+              <div className="space-y-3 bg-[#FAF6EF] p-4 rounded-2xl border border-[#C07A46]/20">
+                <h4 className="font-serif font-bold text-sm text-[#1E3A2B] flex items-center gap-1.5">
+                  <Sparkles className="w-4 h-4 text-[#C07A46]" /> Website Display Badges & Highlights
+                </h4>
+
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                  <label className="flex items-center gap-2 bg-white p-3 rounded-xl border border-gray-200 cursor-pointer hover:border-[#C07A46]">
                     <input
                       type="checkbox"
-                      checked={productForm.enable_variants}
-                      onChange={(e) => setProductForm({ ...productForm, enable_variants: e.target.checked })}
-                      className="w-4 h-4 rounded text-[#244f17]"
+                      checked={productForm.is_featured}
+                      onChange={(e) => setProductForm({ ...productForm, is_featured: e.target.checked })}
+                      className="w-4 h-4 accent-[#C07A46]"
                     />
-                    <span>Enable Size & Weight Variants (Small / Medium / Large Sizes)</span>
+                    <span className="font-bold text-gray-800 flex items-center gap-1">
+                      <Star className="w-3.5 h-3.5 text-amber-500" /> Featured Product
+                    </span>
                   </label>
-                  {productForm.enable_variants && (
-                    <button
-                      type="button"
-                      onClick={() => setProductForm(prev => ({
-                        ...prev,
-                        variants: [
-                          ...prev.variants,
-                          { id: `v_${Date.now()}`, title_en: 'Extra Pack (500g)', title_ur: 'بڑا پیک (500 گرام)', regular_price: 1500, sale_price: 1300 }
-                        ]
-                      }))}
-                      className="bg-[#244f17] text-white px-2.5 py-1 rounded-lg text-[10px] font-bold cursor-pointer"
-                    >
-                      + Add Size Variant
-                    </button>
-                  )}
+
+                  <label className="flex items-center gap-2 bg-white p-3 rounded-xl border border-gray-200 cursor-pointer hover:border-[#C07A46]">
+                    <input
+                      type="checkbox"
+                      checked={productForm.is_bestseller}
+                      onChange={(e) => setProductForm({ ...productForm, is_bestseller: e.target.checked })}
+                      className="w-4 h-4 accent-[#C07A46]"
+                    />
+                    <span className="font-bold text-gray-800 flex items-center gap-1">
+                      <Flame className="w-3.5 h-3.5 text-rose-500" /> Best Seller
+                    </span>
+                  </label>
+
+                  <label className="flex items-center gap-2 bg-white p-3 rounded-xl border border-gray-200 cursor-pointer hover:border-[#C07A46]">
+                    <input
+                      type="checkbox"
+                      checked={productForm.is_new_arrival}
+                      onChange={(e) => setProductForm({ ...productForm, is_new_arrival: e.target.checked })}
+                      className="w-4 h-4 accent-[#C07A46]"
+                    />
+                    <span className="font-bold text-gray-800 flex items-center gap-1">
+                      <Sparkles className="w-3.5 h-3.5 text-blue-500" /> New Arrival
+                    </span>
+                  </label>
+                </div>
+              </div>
+
+              {/* SECTION 3: MULTI-VARIANTS (SIZE / VOLUME) */}
+              <div className="space-y-3 bg-[#FAF6EF] p-4 rounded-2xl border border-[#C07A46]/20">
+                <div className="flex flex-wrap items-center justify-between gap-2 border-b pb-2">
+                  <div>
+                    <h4 className="font-serif font-bold text-sm text-[#1E3A2B] flex items-center gap-1.5">
+                      <Layers className="w-4 h-4 text-[#C07A46]" /> Size / Volume Variants ({productForm.variants?.length || 0})
+                    </h4>
+                    <p className="text-[11px] text-gray-500">Configure prices, sale prices, SKUs, and stock for each size</p>
+                  </div>
+
+                  {/* Add Variant Quick Preset Buttons */}
+                  <div className="flex items-center gap-1 flex-wrap">
+                    {SIZE_PRESETS.map((sz) => (
+                      <button
+                        key={sz}
+                        type="button"
+                        onClick={() => handleAddVariant(sz)}
+                        className="bg-white hover:bg-[#1E3A2B] hover:text-white text-[#1E3A2B] border border-[#C07A46]/40 px-2.5 py-1 rounded-lg font-bold text-[10px] transition-colors cursor-pointer"
+                      >
+                        + {sz}
+                      </button>
+                    ))}
+                  </div>
                 </div>
 
-                {productForm.enable_variants && (
-                  <div className="space-y-2 pt-2 divide-y divide-emerald-200/60">
+                {/* Variants List Table / Cards */}
+                {(!productForm.variants || productForm.variants.length === 0) ? (
+                  <div className="bg-white p-4 rounded-xl text-center border text-gray-500 space-y-2">
+                    <p>No size variants added yet.</p>
+                    <button
+                      type="button"
+                      onClick={() => handleAddVariant('100ml')}
+                      className="bg-[#C07A46] text-white px-3 py-1.5 rounded-lg text-xs font-bold"
+                    >
+                      + Add Default 100ml Variant
+                    </button>
+                  </div>
+                ) : (
+                  <div className="space-y-2.5">
                     {productForm.variants.map((v, idx) => (
-                      <div key={v.id || idx} className="pt-2 grid grid-cols-12 gap-2 items-center">
-                        <div className="col-span-4">
-                          <span className="text-[10px] text-gray-500 font-bold block">Size Name (EN)</span>
-                          <input
-                            type="text"
-                            value={v.title_en}
-                            onChange={(e) => {
-                              const updated = [...productForm.variants];
-                              updated[idx].title_en = e.target.value;
-                              setProductForm({ ...productForm, variants: updated });
-                            }}
-                            className="w-full p-1.5 border rounded text-xs"
-                          />
-                        </div>
-                        <div className="col-span-3">
-                          <span className="text-[10px] text-gray-500 font-bold block">نام (UR)</span>
-                          <input
-                            type="text"
-                            value={v.title_ur}
-                            onChange={(e) => {
-                              const updated = [...productForm.variants];
-                              updated[idx].title_ur = e.target.value;
-                              setProductForm({ ...productForm, variants: updated });
-                            }}
-                            className="w-full p-1.5 border rounded text-xs text-right"
-                          />
-                        </div>
-                        <div className="col-span-2">
-                          <span className="text-[10px] text-gray-500 font-bold block">Regular Price</span>
-                          <input
-                            type="number"
-                            value={v.regular_price}
-                            onChange={(e) => {
-                              const updated = [...productForm.variants];
-                              updated[idx].regular_price = Number(e.target.value);
-                              setProductForm({ ...productForm, variants: updated });
-                            }}
-                            className="w-full p-1.5 border rounded text-xs font-bold"
-                          />
-                        </div>
-                        <div className="col-span-2">
-                          <span className="text-[10px] text-gray-500 font-bold block">Sale Price</span>
-                          <input
-                            type="number"
-                            value={v.sale_price}
-                            onChange={(e) => {
-                              const updated = [...productForm.variants];
-                              updated[idx].sale_price = Number(e.target.value);
-                              setProductForm({ ...productForm, variants: updated });
-                            }}
-                            className="w-full p-1.5 border rounded text-xs font-bold text-emerald-800"
-                          />
-                        </div>
-                        <div className="col-span-1 text-center pt-3">
-                          <button
-                            type="button"
-                            onClick={() => {
-                              const updated = productForm.variants.filter((_, i) => i !== idx);
-                              setProductForm({ ...productForm, variants: updated });
-                            }}
-                            className="text-rose-600 font-bold text-xs hover:text-rose-800"
-                          >
-                            ✕
-                          </button>
+                      <div key={idx} className="bg-white p-3 rounded-xl border border-gray-200 shadow-sm space-y-2">
+                        <div className="grid grid-cols-2 sm:grid-cols-6 gap-2 items-center">
+                          
+                          {/* Size */}
+                          <div>
+                            <label className="text-[10px] font-bold text-gray-500 block">Size / Vol</label>
+                            <input
+                              type="text"
+                              required
+                              value={v.size}
+                              onChange={(e) => handleUpdateVariant(idx, { size: e.target.value })}
+                              className="w-full p-1.5 border rounded-lg font-bold text-xs focus:outline-none focus:border-[#C07A46]"
+                            />
+                          </div>
+
+                          {/* Regular Price */}
+                          <div>
+                            <label className="text-[10px] font-bold text-gray-500 block">Regular Price (PKR)</label>
+                            <input
+                              type="number"
+                              required
+                              value={v.price}
+                              onChange={(e) => handleUpdateVariant(idx, { price: Number(e.target.value) })}
+                              className="w-full p-1.5 border rounded-lg font-medium text-xs focus:outline-none focus:border-[#C07A46]"
+                            />
+                          </div>
+
+                          {/* Sale Price */}
+                          <div>
+                            <label className="text-[10px] font-bold text-gray-500 block">Sale Price (PKR)</label>
+                            <input
+                              type="number"
+                              value={v.sale_price || ''}
+                              onChange={(e) => handleUpdateVariant(idx, { sale_price: e.target.value ? Number(e.target.value) : null })}
+                              className="w-full p-1.5 border rounded-lg font-medium text-xs focus:outline-none focus:border-[#C07A46]"
+                            />
+                          </div>
+
+                          {/* Variant SKU */}
+                          <div>
+                            <label className="text-[10px] font-bold text-gray-500 block">Variant SKU</label>
+                            <input
+                              type="text"
+                              value={v.sku || ''}
+                              onChange={(e) => handleUpdateVariant(idx, { sku: e.target.value })}
+                              className="w-full p-1.5 border rounded-lg font-mono text-xs focus:outline-none focus:border-[#C07A46]"
+                            />
+                          </div>
+
+                          {/* Stock Qty */}
+                          <div>
+                            <label className="text-[10px] font-bold text-gray-500 block">Stock Qty</label>
+                            <input
+                              type="number"
+                              value={v.stock_quantity}
+                              onChange={(e) => handleUpdateVariant(idx, { stock_quantity: Number(e.target.value) })}
+                              className="w-full p-1.5 border rounded-lg font-medium text-xs focus:outline-none focus:border-[#C07A46]"
+                            />
+                          </div>
+
+                          {/* Status & Delete */}
+                          <div className="flex items-center gap-1 pt-3 sm:pt-0">
+                            <select
+                              value={v.status}
+                              onChange={(e) => handleUpdateVariant(idx, { status: e.target.value as any })}
+                              className="flex-1 p-1.5 border rounded-lg font-bold text-[10px] focus:outline-none focus:border-[#C07A46]"
+                            >
+                              <option value="in_stock">In Stock</option>
+                              <option value="out_of_stock">Out of Stock</option>
+                            </select>
+
+                            <button
+                              type="button"
+                              onClick={() => handleRemoveVariant(idx)}
+                              className="text-rose-600 hover:text-rose-800 p-1.5 rounded-lg bg-rose-50 cursor-pointer"
+                              title="Delete Variant"
+                            >
+                              <Trash2 className="w-3.5 h-3.5" />
+                            </button>
+                          </div>
+
                         </div>
                       </div>
                     ))}
@@ -1837,570 +1487,120 @@ export default function AdminDashboardPage() {
                 )}
               </div>
 
-              <div>
-                <label className="font-bold text-gray-700 block mb-1 text-xs">Short Description (English)</label>
-                <textarea
-                  rows={2}
-                  value={productForm.short_description_en}
-                  onChange={(e) => setProductForm({ ...productForm, short_description_en: e.target.value })}
-                  placeholder="Pure Unani herbal medicine crafted with authentic traditional procedures."
-                  className="w-full p-2.5 border border-gray-300 rounded-xl font-medium focus:border-[#244f17]"
+              {/* SECTION 4: MULTIPLE PRODUCT IMAGES GALLERY */}
+              <div className="space-y-3 bg-[#FAF6EF] p-4 rounded-2xl border border-[#C07A46]/20">
+                <h4 className="font-serif font-bold text-sm text-[#1E3A2B] flex items-center gap-1.5">
+                  <ImageIcon className="w-4 h-4 text-[#C07A46]" /> Product Image Gallery
+                </h4>
+
+                <ImageUploader
+                  label="Upload / Add Product Photo"
+                  value=""
+                  onChange={(url) => handleAddImage(url)}
                 />
-              </div>
 
-              <div>
-                <label className="font-bold text-gray-700 block mb-1 text-xs">مختصر تفصیل (Urdu)</label>
-                <textarea
-                  rows={2}
-                  value={productForm.short_description_ur}
-                  onChange={(e) => setProductForm({ ...productForm, short_description_ur: e.target.value })}
-                  placeholder="خالص یونانی جڑی بوٹیوں سے تیار کردہ نایاب دوا..."
-                  className="w-full p-2.5 border border-gray-300 rounded-xl font-bold focus:border-[#244f17] text-right"
-                />
-              </div>
-
-              {/* TAB 2: HEALTH BENEFITS */}
-              <div className="grid grid-cols-2 gap-3">
-                <div>
-                  <label className="font-bold text-gray-700 block mb-1 text-xs">Health Benefits (English)</label>
-                  <textarea
-                    rows={2}
-                    value={productForm.benefits_en}
-                    onChange={(e) => setProductForm({ ...productForm, benefits_en: e.target.value })}
-                    placeholder="e.g. Strengthens heart and respiratory system."
-                    className="w-full p-2.5 border border-gray-300 rounded-xl font-medium focus:border-[#244f17]"
-                  />
-                </div>
-                <div>
-                  <label className="font-bold text-gray-700 block mb-1 text-xs">فوائد (Urdu)</label>
-                  <textarea
-                    rows={2}
-                    value={productForm.benefits_ur}
-                    onChange={(e) => setProductForm({ ...productForm, benefits_ur: e.target.value })}
-                    placeholder="مثال: دل و دماغ اور عضلات کو مقوی بناتا ہے..."
-                    className="w-full p-2.5 border border-gray-300 rounded-xl font-bold focus:border-[#244f17] text-right"
-                  />
+                {/* Display Current Images */}
+                <div className="flex flex-wrap gap-3 pt-2">
+                  {(productForm.images || []).map((imgUrl, i) => (
+                    <div key={i} className="relative w-20 h-20 rounded-xl overflow-hidden border-2 border-[#C07A46]/40 shadow-sm group">
+                      <img src={imgUrl} alt={`Product ${i}`} className="w-full h-full object-cover" />
+                      <button
+                        type="button"
+                        onClick={() => handleRemoveImage(i)}
+                        className="absolute top-1 right-1 bg-rose-600 text-white rounded-full p-0.5 shadow cursor-pointer opacity-90 hover:opacity-100"
+                        title="Remove Image"
+                      >
+                        <Trash2 className="w-3 h-3" />
+                      </button>
+                    </div>
+                  ))}
                 </div>
               </div>
 
-              {/* TAB 3: USAGE INSTRUCTIONS */}
-              <div className="grid grid-cols-2 gap-3">
+              {/* SECTION 5: BOTANICAL DETAILS (BENEFITS, USAGE, INGREDIENTS) */}
+              <div className="space-y-3 bg-[#FAF6EF] p-4 rounded-2xl border border-[#C07A46]/20">
+                <h4 className="font-serif font-bold text-sm text-[#1E3A2B] flex items-center gap-1.5">
+                  <ShieldCheck className="w-4 h-4 text-[#C07A46]" /> Botanical Details, Benefits & Instructions
+                </h4>
+
                 <div>
-                  <label className="font-bold text-gray-700 block mb-1 text-xs">Usage Instructions (English)</label>
-                  <textarea
-                    rows={2}
-                    value={productForm.usage_en}
-                    onChange={(e) => setProductForm({ ...productForm, usage_en: e.target.value })}
-                    placeholder="e.g. 1 teaspoon twice daily after meals with milk."
-                    className="w-full p-2.5 border border-gray-300 rounded-xl font-medium focus:border-[#244f17]"
-                  />
-                </div>
-                <div>
-                  <label className="font-bold text-gray-700 block mb-1 text-xs">طریقہ استعمال (Urdu)</label>
-                  <textarea
-                    rows={2}
-                    value={productForm.usage_ur}
-                    onChange={(e) => setProductForm({ ...productForm, usage_ur: e.target.value })}
-                    placeholder="مثال: ایک چمچ صبح و شام ہمراہ نیم گرم دودھ..."
-                    className="w-full p-2.5 border border-gray-300 rounded-xl font-bold focus:border-[#244f17] text-right"
-                  />
-                </div>
-              </div>
-
-              <ImageUploader
-                label="Main Product Cover Image"
-                value={productForm.image_url}
-                onChange={(url) => setProductForm({ ...productForm, image_url: url })}
-              />
-
-              <MultiImageUploader
-                label="Gallery Additional Images"
-                values={productForm.gallery_urls}
-                onChange={(urls) => setProductForm({ ...productForm, gallery_urls: urls })}
-              />
-
-              <div className="flex gap-3 pt-2">
-                <button type="button" onClick={() => setShowProductModal(false)} className="flex-1 bg-gray-200 hover:bg-gray-300 py-3 rounded-xl font-bold cursor-pointer">Cancel</button>
-                <button type="submit" className="flex-1 bg-[#244f17] hover:bg-[#456f1c] text-white py-3 rounded-xl font-bold cursor-pointer">Save Product</button>
-              </div>
-            </form>
-          </div>
-        </div>
-      )}
-
-      {/* Category Modal */}
-      {showCategoryModal && (
-        <div className="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 flex items-center justify-center p-4">
-          <div className="bg-white rounded-3xl p-6 max-w-sm w-full space-y-3 font-sans text-xs">
-            <h3 className="font-serif font-bold text-base text-gray-900">Add Product Category</h3>
-            <form onSubmit={handleSaveCategory} className="space-y-3">
-              <input
-                type="text"
-                placeholder="Category Name (English)"
-                required
-                value={categoryForm.name_en}
-                onChange={(e) => setCategoryForm({ ...categoryForm, name_en: e.target.value })}
-                className="w-full p-2.5 border rounded-xl"
-              />
-              <input
-                type="text"
-                placeholder="نام (Urdu)"
-                required
-                value={categoryForm.name_ur}
-                onChange={(e) => setCategoryForm({ ...categoryForm, name_ur: e.target.value })}
-                className="w-full p-2.5 border rounded-xl"
-              />
-              <ImageUploader
-                label="Category Cover Image"
-                value={categoryForm.image_url}
-                onChange={(url) => setCategoryForm({ ...categoryForm, image_url: url })}
-              />
-              <div className="flex gap-2 pt-2">
-                <button type="button" onClick={() => setShowCategoryModal(false)} className="flex-1 bg-gray-200 py-2 rounded-xl font-bold cursor-pointer">Cancel</button>
-                <button type="submit" className="flex-1 bg-[#244f17] text-white py-2 rounded-xl font-bold cursor-pointer">Save Category</button>
-              </div>
-            </form>
-          </div>
-        </div>
-      )}
-
-      {/* Book Upload / Edit Modal */}
-      {showBookModal && (
-        <div className="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 flex items-center justify-center p-4 overflow-y-auto">
-          <div className="bg-white rounded-3xl p-6 max-w-lg w-full space-y-4 font-sans text-xs max-h-[90vh] overflow-y-auto shadow-2xl">
-            <div className="flex justify-between items-center pb-2 border-b border-gray-100">
-              <h3 className="font-serif font-bold text-lg text-gray-900">{editingBook ? 'Edit Unani Literature Book' : 'Add Unani Literature Book'}</h3>
-              <button onClick={() => setShowBookModal(false)} className="text-gray-400 hover:text-gray-600 font-bold p-1">✕</button>
-            </div>
-
-            <form onSubmit={handleSaveBook} className="space-y-3">
-              <div className="grid grid-cols-2 gap-3">
-                <div>
-                  <label className="font-bold text-gray-700 block mb-1 text-xs">Book Title (English) *</label>
+                  <label className="font-bold text-gray-700 block mb-1">Short Description (English)</label>
                   <input
                     type="text"
-                    required
-                    value={bookForm.title_en}
-                    onChange={(e) => setBookForm({ ...bookForm, title_en: e.target.value })}
-                    placeholder="e.g. Rehbar Nojawan"
-                    className="w-full p-2.5 border border-gray-300 rounded-xl font-medium focus:border-[#244f17]"
+                    placeholder="Brief 1-line product highlight"
+                    value={productForm.short_description_en}
+                    onChange={(e) => setProductForm({ ...productForm, short_description_en: e.target.value })}
+                    className="w-full p-2.5 bg-white border rounded-xl font-medium focus:outline-none focus:border-[#C07A46]"
                   />
                 </div>
+
                 <div>
-                  <label className="font-bold text-gray-700 block mb-1 text-xs">کتاب کا نام (Urdu) *</label>
-                  <input
-                    type="text"
-                    required
-                    value={bookForm.title_ur}
-                    onChange={(e) => setBookForm({ ...bookForm, title_ur: e.target.value })}
-                    placeholder="مثال: رہبر نوجوان"
-                    className="w-full p-2.5 border border-gray-300 rounded-xl font-bold focus:border-[#244f17] text-right"
+                  <label className="font-bold text-gray-700 block mb-1">Full Description</label>
+                  <textarea
+                    rows={3}
+                    placeholder="Full product story and manufactory details"
+                    value={productForm.full_description_en}
+                    onChange={(e) => setProductForm({ ...productForm, full_description_en: e.target.value })}
+                    className="w-full p-2.5 bg-white border rounded-xl font-medium focus:outline-none focus:border-[#C07A46]"
                   />
                 </div>
-              </div>
 
-              <div className="grid grid-cols-2 gap-3">
-                <div>
-                  <label className="font-bold text-gray-700 block mb-1 text-xs">Author Name (English) *</label>
-                  <input
-                    type="text"
-                    required
-                    value={bookForm.author_en}
-                    onChange={(e) => setBookForm({ ...bookForm, author_en: e.target.value })}
-                    className="w-full p-2.5 border border-gray-300 rounded-xl font-medium focus:border-[#244f17]"
-                  />
-                </div>
-                <div>
-                  <label className="font-bold text-gray-700 block mb-1 text-xs">مصنف کا نام (Urdu) *</label>
-                  <input
-                    type="text"
-                    required
-                    value={bookForm.author_ur}
-                    onChange={(e) => setBookForm({ ...bookForm, author_ur: e.target.value })}
-                    className="w-full p-2.5 border border-gray-300 rounded-xl font-bold focus:border-[#244f17] text-right"
-                  />
-                </div>
-              </div>
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                  <div>
+                    <label className="font-bold text-gray-700 block mb-1">Product Benefits</label>
+                    <textarea
+                      rows={2}
+                      placeholder="e.g. Deep hair nourishment..."
+                      value={productForm.benefits_en}
+                      onChange={(e) => setProductForm({ ...productForm, benefits_en: e.target.value })}
+                      className="w-full p-2 bg-white border rounded-xl font-medium focus:outline-none focus:border-[#C07A46]"
+                    />
+                  </div>
 
-              <div className="grid grid-cols-3 gap-3">
-                <div>
-                  <label className="font-bold text-gray-700 block mb-1 text-xs">Regular Price (Rs.) *</label>
-                  <input
-                    type="number"
-                    required
-                    value={bookForm.price}
-                    onChange={(e) => setBookForm({ ...bookForm, price: Number(e.target.value) })}
-                    className="w-full p-2.5 border border-gray-300 rounded-xl font-bold focus:border-[#244f17]"
-                  />
-                </div>
-                <div>
-                  <label className="font-bold text-gray-700 block mb-1 text-xs">Sale Price (Rs.)</label>
-                  <input
-                    type="number"
-                    value={bookForm.sale_price}
-                    onChange={(e) => setBookForm({ ...bookForm, sale_price: Number(e.target.value) })}
-                    className="w-full p-2.5 border border-gray-300 rounded-xl font-bold text-emerald-800 focus:border-[#244f17]"
-                  />
-                </div>
-                <div>
-                  <label className="font-bold text-gray-700 block mb-1 text-xs">Format Type *</label>
-                  <select
-                    value={bookForm.format}
-                    onChange={(e) => setBookForm({ ...bookForm, format: e.target.value })}
-                    className="w-full p-2.5 border border-gray-300 rounded-xl font-bold text-xs bg-gray-50 focus:border-[#244f17]"
-                  >
-                    <option value="Physical Hardcover">Physical Hardcover</option>
-                    <option value="Paperback Softcover">Paperback Softcover</option>
-                    <option value="E-Book / PDF">E-Book / PDF</option>
-                  </select>
+                  <div>
+                    <label className="font-bold text-gray-700 block mb-1">Usage Instructions</label>
+                    <textarea
+                      rows={2}
+                      placeholder="e.g. Apply 4-5 drops on scalp..."
+                      value={productForm.usage_instructions_en}
+                      onChange={(e) => setProductForm({ ...productForm, usage_instructions_en: e.target.value })}
+                      className="w-full p-2 bg-white border rounded-xl font-medium focus:outline-none focus:border-[#C07A46]"
+                    />
+                  </div>
+
+                  <div>
+                    <label className="font-bold text-gray-700 block mb-1">Ingredients</label>
+                    <textarea
+                      rows={2}
+                      placeholder="e.g. 100% Pure Sweet Almond Oil"
+                      value={productForm.ingredients_en}
+                      onChange={(e) => setProductForm({ ...productForm, ingredients_en: e.target.value })}
+                      className="w-full p-2 bg-white border rounded-xl font-medium focus:outline-none focus:border-[#C07A46]"
+                    />
+                  </div>
                 </div>
               </div>
 
-              {/* BOOK TAB 1: DESCRIPTION & SUMMARY */}
-              <div>
-                <label className="font-bold text-gray-700 block mb-1 text-xs">Description & Summary (Urdu) *</label>
-                <textarea
-                  rows={2}
-                  required
-                  value={bookForm.description_ur}
-                  onChange={(e) => setBookForm({ ...bookForm, description_ur: e.target.value })}
-                  placeholder="طب یونانی اور مجربات سلیمانی کا جامع 2-جلدی انسائیکلوپیڈیا..."
-                  className="w-full p-2.5 border border-gray-300 rounded-xl font-bold focus:border-[#244f17] text-right"
-                />
-              </div>
-
-              {/* BOOK TAB 2: KEY LITERATURE HIGHLIGHTS */}
-              <div>
-                <label className="font-bold text-gray-700 block mb-1 text-xs">Key Literature Highlights (Urdu / English)</label>
-                <textarea
-                  rows={2}
-                  value={bookForm.highlights_ur}
-                  onChange={(e) => setBookForm({ ...bookForm, highlights_ur: e.target.value })}
-                  placeholder="مثال: 40 سالہ طبی تجربات پر مبنی نایاب سلیمانی نسخہ جات اور تشخیص..."
-                  className="w-full p-2.5 border border-gray-300 rounded-xl font-bold focus:border-[#244f17] text-right"
-                />
-              </div>
-
-              {/* BOOK TAB 3: DELIVERY & HARDCOPY NOTES */}
-              <div>
-                <label className="font-bold text-gray-700 block mb-1 text-xs">Delivery & Hardcopy Notes (Urdu / English)</label>
-                <textarea
-                  rows={2}
-                  value={bookForm.delivery_notes_ur}
-                  onChange={(e) => setBookForm({ ...bookForm, delivery_notes_ur: e.target.value })}
-                  placeholder="مثال: پاکستان بھر میں 100% اصل مجلد پرنٹ ہارڈ کاپی کی محفوظ ڈلیوری..."
-                  className="w-full p-2.5 border border-gray-300 rounded-xl font-bold focus:border-[#244f17] text-right"
-                />
-              </div>
-
-              <ImageUploader
-                label="Book Cover Front Image"
-                value={bookForm.image_url}
-                onChange={(url) => setBookForm({ ...bookForm, image_url: url })}
-              />
-
-              <MultiImageUploader
-                label="Book Gallery Additional Images"
-                values={bookForm.gallery_urls}
-                onChange={(urls) => setBookForm({ ...bookForm, gallery_urls: urls })}
-              />
-
-              <div className="flex gap-3 pt-2">
-                <button type="button" onClick={() => setShowBookModal(false)} className="flex-1 bg-gray-200 hover:bg-gray-300 py-3 rounded-xl font-bold cursor-pointer">Cancel</button>
-                <button type="submit" className="flex-1 bg-[#244f17] hover:bg-[#456f1c] text-white py-3 rounded-xl font-bold cursor-pointer">Save Book</button>
-              </div>
-            </form>
-          </div>
-        </div>
-      )}
-
-      {/* Blog Article Modal */}
-      {showBlogModal && (
-        <div className="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 flex items-center justify-center p-4 overflow-y-auto">
-          <div className="bg-white rounded-3xl p-6 max-w-lg w-full space-y-3 font-sans text-xs max-h-[90vh] overflow-y-auto">
-            <h3 className="font-serif font-bold text-base text-gray-900">{editingBlog ? 'Edit Blog Article' : 'Add Blog Article'}</h3>
-            <form onSubmit={handleSaveBlog} className="space-y-3">
-              <input
-                type="text"
-                placeholder="Blog Title (English)"
-                required
-                value={blogForm.title_en}
-                onChange={(e) => setBlogForm({ ...blogForm, title_en: e.target.value })}
-                className="w-full p-2.5 border rounded-xl"
-              />
-              <input
-                type="text"
-                placeholder="عنوان (Urdu)"
-                required
-                value={blogForm.title_ur}
-                onChange={(e) => setBlogForm({ ...blogForm, title_ur: e.target.value })}
-                className="w-full p-2.5 border rounded-xl"
-              />
-              <textarea
-                rows={2}
-                placeholder="Short Excerpt (Urdu / English)"
-                value={blogForm.excerpt_ur}
-                onChange={(e) => setBlogForm({ ...blogForm, excerpt_ur: e.target.value })}
-                className="w-full p-2.5 border rounded-xl"
-              />
-              <textarea
-                rows={4}
-                placeholder="Full Article Content (Urdu / English)"
-                value={blogForm.content_ur}
-                onChange={(e) => setBlogForm({ ...blogForm, content_ur: e.target.value })}
-                className="w-full p-2.5 border rounded-xl"
-              />
-              <ImageUploader
-                label="Main Article Image"
-                value={blogForm.image_url}
-                onChange={(url) => setBlogForm({ ...blogForm, image_url: url })}
-              />
-              <MultiImageUploader
-                label="Gallery Article Images"
-                values={blogForm.gallery_urls}
-                onChange={(urls) => setBlogForm({ ...blogForm, gallery_urls: urls })}
-              />
-              <div className="flex gap-2 pt-2">
-                <button type="button" onClick={() => setShowBlogModal(false)} className="flex-1 bg-gray-200 py-2 rounded-xl font-bold cursor-pointer">Cancel</button>
-                <button type="submit" className="flex-1 bg-[#244f17] text-white py-2 rounded-xl font-bold cursor-pointer">Save Blog Article</button>
-              </div>
-            </form>
-          </div>
-        </div>
-      )}
-
-      {/* Video Lecture Modal */}
-      {showVideoModal && (
-        <div className="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 flex items-center justify-center p-4">
-          <div className="bg-white rounded-3xl p-6 max-w-md w-full space-y-3 font-sans text-xs">
-            <h3 className="font-serif font-bold text-base text-gray-900">{editingVideo ? 'Edit Video Lecture' : 'Add Video Lecture'}</h3>
-            <form onSubmit={handleSaveVideo} className="space-y-3">
-              <div>
-                <label className="font-bold text-gray-800 block mb-1">YouTube Video Link (یوٹیوب ویڈیو کا لنک / URL) *</label>
-                <input
-                  type="text"
-                  placeholder="e.g. https://www.youtube.com/watch?v=dQw4w9WgXcQ"
-                  required
-                  value={videoForm.video_url}
-                  onChange={(e) => setVideoForm({ ...videoForm, video_url: e.target.value })}
-                  className="w-full p-2.5 border rounded-xl font-mono text-xs"
-                />
-              </div>
-
-              <div>
-                <label className="font-bold text-gray-800 block mb-1">Video Title (Urdu) *</label>
-                <input
-                  type="text"
-                  placeholder="مثال: بیری کے شہد کے طبی فوائد"
-                  required
-                  value={videoForm.title_ur}
-                  onChange={(e) => setVideoForm({ ...videoForm, title_ur: e.target.value })}
-                  className="w-full p-2.5 border rounded-xl"
-                />
-              </div>
-
-              <div>
-                <label className="font-bold text-gray-800 block mb-1">Video Title (English)</label>
-                <input
-                  type="text"
-                  placeholder="e.g. Benefits of Pure Sidr Honey"
-                  value={videoForm.title_en}
-                  onChange={(e) => setVideoForm({ ...videoForm, title_en: e.target.value })}
-                  className="w-full p-2.5 border rounded-xl"
-                />
-              </div>
-
-              <div>
-                <label className="font-bold text-gray-800 block mb-1">Description (تفصیلات)</label>
-                <textarea
-                  rows={2}
-                  placeholder="ویڈیو کی مختصر تفصیل..."
-                  value={videoForm.description_ur}
-                  onChange={(e) => setVideoForm({ ...videoForm, description_ur: e.target.value })}
-                  className="w-full p-2.5 border rounded-xl"
-                />
-              </div>
-
-              <div className="flex gap-2 pt-2">
-                <button type="button" onClick={() => setShowVideoModal(false)} className="flex-1 bg-gray-200 py-2 rounded-xl font-bold cursor-pointer">Cancel</button>
-                <button type="submit" className="flex-1 bg-[#244f17] text-white py-2 rounded-xl font-bold cursor-pointer">Save Video Lecture</button>
-              </div>
-            </form>
-          </div>
-        </div>
-      )}
-
-      {/* Edit Order Modal */}
-      {editingOrder && (
-        <div className="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 flex items-center justify-center p-4">
-          <div className="bg-white rounded-3xl p-6 max-w-sm w-full space-y-3 font-sans text-xs">
-            <h3 className="font-serif font-bold text-base text-gray-900">Edit Customer Order</h3>
-            <form onSubmit={handleSaveOrderEdit} className="space-y-3">
-              <input
-                type="text"
-                value={editingOrder.customer_name}
-                onChange={(e) => setEditingOrder({ ...editingOrder, customer_name: e.target.value })}
-                className="w-full p-2.5 border rounded-xl"
-              />
-              <input
-                type="tel"
-                value={editingOrder.customer_phone}
-                onChange={(e) => setEditingOrder({ ...editingOrder, customer_phone: e.target.value })}
-                className="w-full p-2.5 border rounded-xl"
-              />
-              <input
-                type="email"
-                value={editingOrder.customer_email}
-                onChange={(e) => setEditingOrder({ ...editingOrder, customer_email: e.target.value })}
-                className="w-full p-2.5 border rounded-xl"
-              />
-              <div className="flex gap-2 pt-2">
-                <button type="button" onClick={() => setEditingOrder(null)} className="flex-1 bg-gray-200 py-2 rounded-xl font-bold cursor-pointer">Cancel</button>
-                <button type="submit" className="flex-1 bg-[#244f17] text-white py-2 rounded-xl font-bold cursor-pointer">Save Changes</button>
-              </div>
-            </form>
-          </div>
-        </div>
-      )}
-
-      {/* Edit Book Order Modal */}
-      {editingBookOrder && (
-        <div className="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 flex items-center justify-center p-4">
-          <div className="bg-white rounded-3xl p-6 max-w-sm w-full space-y-3 font-sans text-xs">
-            <h3 className="font-serif font-bold text-base text-gray-900">Edit Book Order</h3>
-            <form onSubmit={handleSaveBookOrderEdit} className="space-y-3">
-              <input
-                type="text"
-                value={editingBookOrder.customer_name}
-                onChange={(e) => setEditingBookOrder({ ...editingBookOrder, customer_name: e.target.value })}
-                className="w-full p-2.5 border rounded-xl"
-              />
-              <input
-                type="tel"
-                value={editingBookOrder.customer_phone}
-                onChange={(e) => setEditingBookOrder({ ...editingBookOrder, customer_phone: e.target.value })}
-                className="w-full p-2.5 border rounded-xl"
-              />
-              <textarea
-                rows={2}
-                value={editingBookOrder.shipping_address}
-                onChange={(e) => setEditingBookOrder({ ...editingBookOrder, shipping_address: e.target.value })}
-                className="w-full p-2.5 border rounded-xl"
-              />
-              <div className="flex gap-2 pt-2">
-                <button type="button" onClick={() => setEditingBookOrder(null)} className="flex-1 bg-gray-200 py-2 rounded-xl font-bold cursor-pointer">Cancel</button>
-                <button type="submit" className="flex-1 bg-[#244f17] text-white py-2 rounded-xl font-bold cursor-pointer">Save Changes</button>
-              </div>
-            </form>
-          </div>
-        </div>
-      )}
-
-      {/* Delivery Location Add / Edit Modal */}
-      {showDeliveryModal && (
-        <div className="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 flex items-center justify-center p-4">
-          <div className="bg-white rounded-3xl p-6 max-w-md w-full space-y-4 font-sans text-xs shadow-2xl">
-            <div className="flex justify-between items-center pb-2 border-b border-gray-100">
-              <h3 className="font-serif font-bold text-base text-gray-900 flex items-center gap-2">
-                <Truck className="w-5 h-5 text-[#244f17]" />
-                <span>{editingLocation ? 'Edit Delivery Location & Rate' : 'Add New Pakistan City Location'}</span>
-              </h3>
-              <button onClick={() => setShowDeliveryModal(false)} className="text-gray-400 hover:text-gray-600 font-bold">✕</button>
-            </div>
-
-            <form
-              onSubmit={(e) => {
-                e.preventDefault();
-                handleSaveLocation();
-              }}
-              className="space-y-3"
-            >
-              <div>
-                <label className="font-bold text-gray-700 block mb-1">City Name in English *</label>
-                <input
-                  type="text"
-                  placeholder="e.g. Lahore, Gujrat, Sahiwal..."
-                  required
-                  value={locationForm.city_name_en}
-                  onChange={(e) => setLocationForm({ ...locationForm, city_name_en: e.target.value })}
-                  className="w-full p-2.5 border rounded-xl font-medium outline-none focus:border-[#244f17]"
-                />
-              </div>
-
-              <div>
-                <label className="font-bold text-gray-700 block mb-1">شہر کا نام (Urdu) *</label>
-                <input
-                  type="text"
-                  placeholder="مثال: لاہور، گجرات، ساہیوال..."
-                  required
-                  value={locationForm.city_name_ur}
-                  onChange={(e) => setLocationForm({ ...locationForm, city_name_ur: e.target.value })}
-                  className="w-full p-2.5 border rounded-xl font-medium text-right outline-none focus:border-[#244f17]"
-                />
-              </div>
-
-              <div>
-                <label className="font-bold text-gray-700 block mb-1">Shipping Fee (PKR) *</label>
-                <input
-                  type="number"
-                  placeholder="250"
-                  required
-                  min={0}
-                  value={locationForm.shipping_cost}
-                  onChange={(e) => setLocationForm({ ...locationForm, shipping_cost: Number(e.target.value) })}
-                  className="w-full p-2.5 border rounded-xl font-serif font-bold text-[#244f17] outline-none focus:border-[#244f17]"
-                />
-              </div>
-
-              <div className="flex items-center gap-2 pt-1">
-                <input
-                  type="checkbox"
-                  id="loc_is_active"
-                  checked={locationForm.is_active}
-                  onChange={(e) => setLocationForm({ ...locationForm, is_active: e.target.checked })}
-                  className="w-4 h-4 accent-[#244f17] rounded cursor-pointer"
-                />
-                <label htmlFor="loc_is_active" className="font-bold text-gray-800 cursor-pointer">
-                  Active (Show in Checkout Dropdown)
-                </label>
-              </div>
-
-              <div className="flex gap-2 pt-3 border-t">
+              {/* MODAL ACTIONS */}
+              <div className="flex justify-end gap-3 pt-4 border-t">
                 <button
                   type="button"
-                  onClick={() => setShowDeliveryModal(false)}
-                  className="flex-1 bg-gray-100 hover:bg-gray-200 text-gray-700 py-2.5 rounded-xl font-bold transition-colors cursor-pointer"
+                  onClick={() => setShowProductModal(false)}
+                  className="px-5 py-2.5 bg-gray-100 hover:bg-gray-200 text-gray-700 rounded-xl font-bold cursor-pointer"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
-                  className="flex-1 bg-[#244f17] hover:bg-[#346d22] text-amber-300 py-2.5 rounded-xl font-bold transition-colors shadow cursor-pointer"
+                  className="px-6 py-2.5 bg-[#C07A46] hover:bg-amber-600 text-white rounded-xl font-extrabold shadow cursor-pointer transition-colors"
                 >
-                  {editingLocation ? 'Update Rate' : 'Add City Location'}
+                  {editingProduct ? 'Save Changes' : 'Create Product'}
                 </button>
               </div>
+
             </form>
           </div>
         </div>
-      )}
-
-      {/* Custom Confirmation Modal */}
-      <ConfirmModal
-        isOpen={confirmState.isOpen}
-        title={confirmState.title}
-        message={confirmState.message}
-        onConfirm={confirmState.onConfirm}
-        onCancel={() => setConfirmState(prev => ({ ...prev, isOpen: false }))}
-      />
-
-      {/* Custom Toast Notification */}
-      {toast && (
-        <Toast
-          message={toast.message}
-          type={toast.type}
-          onClose={() => setToast(null)}
-        />
       )}
 
     </div>

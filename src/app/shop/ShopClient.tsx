@@ -85,7 +85,7 @@ function ShopContent({ initialProducts, categories }: ShopClientProps) {
       // Search filter
       if (searchQuery) {
         const q = searchQuery.toLowerCase();
-        const nameMatch = product.name_en.toLowerCase().includes(q) || product.name_ur.includes(q);
+        const nameMatch = product.name_en.toLowerCase().includes(q) || (product.name_ur && product.name_ur.includes(q));
         if (!nameMatch) return false;
       }
 
@@ -95,7 +95,7 @@ function ShopContent({ initialProducts, categories }: ShopClientProps) {
       const pB = b.sale_price || b.regular_price;
       if (sortBy === 'price-low') return pA - pB;
       if (sortBy === 'price-high') return pB - pA;
-      if (sortBy === 'rating') return b.rating_avg - a.rating_avg;
+      if (sortBy === 'rating') return (b.rating_avg || 0) - (a.rating_avg || 0);
       return 0;
     });
   }, [initialProducts, selectedCategory, maxPrice, sortBy, searchQuery]);

@@ -6,7 +6,6 @@ export async function getCategories(): Promise<Category[]> {
     const { data, error } = await supabaseAdmin
       .from('categories')
       .select('*')
-      .eq('active', true)
       .order('display_order', { ascending: true });
 
     if (error || !data || data.length === 0) {
@@ -32,7 +31,7 @@ export async function getProducts(options?: {
     let query = supabaseAdmin
       .from('products')
       .select('*')
-      .eq('status', 'published')
+      .neq('status', 'archived')
       .order('created_at', { ascending: false });
 
     if (options?.categorySlug && options.categorySlug !== 'all') {
@@ -73,7 +72,7 @@ export async function getProducts(options?: {
 export async function getProductBySlug(slug: string): Promise<Product | null> {
   try {
     const decoded = decodeURIComponent(slug).toLowerCase();
-    const { data, error } = await supabaseAdmin
+    const { data } = await supabaseAdmin
       .from('products')
       .select('*')
       .or(`slug_en.eq.${decoded},slug_ur.eq.${decoded},id.eq.${slug}`)
@@ -117,7 +116,6 @@ export async function getPractitioners(): Promise<Practitioner[]> {
     const { data, error } = await supabaseAdmin
       .from('practitioners')
       .select('*')
-      .eq('active', true)
       .order('display_order', { ascending: true });
 
     if (error || !data || data.length === 0) {
@@ -137,7 +135,6 @@ export async function getFAQs(): Promise<FAQ[]> {
     const { data, error } = await supabaseAdmin
       .from('faqs')
       .select('*')
-      .eq('active', true)
       .order('display_order', { ascending: true });
 
     if (error || !data || data.length === 0) {

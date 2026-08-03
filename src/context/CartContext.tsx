@@ -1,13 +1,13 @@
 'use client';
 
 import React, { createContext, useContext, useState, useEffect } from 'react';
-import { Product, CartItem } from '@/types/database';
+import { Product, CartItem, ProductVariant } from '@/types/database';
 
 interface CartContextType {
   cart: CartItem[];
-  addToCart: (product: Product, quantity?: number, selectedVariant?: any) => void;
-  removeFromCart: (productId: string) => void;
-  updateQuantity: (productId: string, quantity: number) => void;
+  addToCart: (product: Product, quantity?: number, selectedVariant?: ProductVariant | any) => void;
+  removeFromCart: (cartItemId: string) => void;
+  updateQuantity: (cartItemId: string, quantity: number) => void;
   clearCart: () => void;
   totalItems: number;
   subtotal: number;
@@ -37,52 +37,60 @@ export const CartProvider: React.FC<{ children: React.ReactNode }> = ({ children
     localStorage.setItem('sulemani_cart', JSON.stringify(newCart));
   };
 
-  const addToCart = (product: Product, quantity = 1, selectedVariant?: any) => {
-    const variantId = selectedVariant?.id || selectedVariant?.title_en || null;
+  const addToCart = (product: Product, quantity = 1, selectedVariant?: ProductVariant | any) => {
+    const sizeTag = selectedVariant ? (selectedVariant.size || selectedVariant.title_en || '') : '';
+    const variantPrice = selectedVariant
+      ? Number(selectedVariant.sale_price || selectedVariant.price || selectedVariant.regular_price)
+      : Number(product.sale_price || product.regular_price);
+
+    // Find matching item by BOTH product_id and selected size
     const existingIndex = cart.findIndex(item => 
-      item.product_id === product.id && (variantId ? (item as any).selected_variant?.title_en === selectedVariant?.title_en : true)
+      item.product_id === product.id && (item.selected_size || '') === sizeTag
     );
-    
-    let price = product.sale_price ? Number(product.sale_price) : Number(product.regular_price);
-    if (selectedVariant) {
-      price = selectedVariant.sale_price ? Number(selectedVariant.sale_price) : Number(selectedVariant.regular_price);
-    }
 
     let updatedCart: CartItem[];
     if (existingIndex > -1) {
       updatedCart = [...cart];
       updatedCart[existingIndex].quantity += quantity;
+      updatedCart[existingIndex].selected_price = variantPrice;
     } else {
+      const displayNameEn = sizeTag ? `${product.name_en} (${sizeTag})` : product.name_en;
+      const displayNameUr = sizeTag ? `${product.name_ur || product.name_en} (${sizeTag})` : (product.name_ur || product.name_en);
+
       const newItem: CartItem = {
-        id: `cart-${Date.now()}-${Math.random().toString(36).substr(2, 4)}`,
+        id: `cart-${product.id}-${sizeTag ? sizeTag.replace(/[^a-z0-9]/gi, '') : 'std'}-${Date.now()}`,
         product_id: product.id,
-        product: selectedVariant ? {
+        selected_size: sizeTag,
+        product: {
           ...product,
-          name_en: `${product.name_en} (${selectedVariant.title_en})`,
-          name_ur: `${product.name_ur} (${selectedVariant.title_ur})`
-        } : product,
+          name_en: displayNameEn,
+          name_ur: displayNameUr,
+          regular_price: selectedVariant ? Number(selectedVariant.price || selectedVariant.regular_price || variantPrice) : Number(product.regular_price),
+          sale_price: variantPrice
+        },
+        variant: selectedVariant,
         quantity,
-        selected_price: price,
-        ...(selectedVariant ? { selected_variant: selectedVariant } : {})
-      } as any;
+        selected_price: variantPrice
+      };
       updatedCart = [...cart, newItem];
     }
+
     saveCart(updatedCart);
     setIsOpen(true); // Auto-open cart drawer on item add
   };
 
-  const removeFromCart = (productId: string) => {
-    const updated = cart.filter(item => item.product_id !== productId);
+  const removeFromCart = (cartItemId: string) => {
+    const updated = cart.filter(item => item.id !== cartItemId && item.product_id !== cartItemId);
     saveCart(updated);
   };
 
-  const updateQuantity = (productId: string, quantity: number) => {
+  const updateQuantity = (cartItemId: string, quantity: number) => {
     if (quantity <= 0) {
-      removeFromCart(productId);
+      removeFromCart(cartItemId);
       return;
     }
     const updated = cart.map(item =>
-      item.product_id === productId ? { ...item, quantity } : item
+      (item.id === cartItemId || item.product_id === cartItemId) ? { ...item, quantity } : item
     );
     saveCart(updated);
   };

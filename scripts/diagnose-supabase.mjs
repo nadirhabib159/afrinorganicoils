@@ -9,10 +9,10 @@ const __dirname = path.dirname(__filename);
 
 dotenv.config({ path: path.join(__dirname, '../.env') });
 
-const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL || 'https://zwcvbbetkufhxllfggzj.supabase.co';
+const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL || 'https://vlabmmywkwfuwakplctj.supabase.co';
 const supabaseAnonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY || '';
 const supabaseServiceKey = process.env.SUPABASE_SERVICE_ROLE_KEY || '';
-const connectionString = process.env.DATABASE_URL || 'postgresql://postgres.zwcvbbetkufhxllfggzj:c3Qii%24AgQ8SU6xB@aws-0-ap-southeast-1.pooler.supabase.com:5432/postgres';
+const connectionString = process.env.DATABASE_URL || 'postgresql://postgres:c3Qii%24AgQ8SU6xB@db.vlabmmywkwfuwakplctj.supabase.co:5432/postgres';
 
 console.log('--- SUPABASE DIAGNOSTIC TEST ---');
 console.log('Supabase URL:', supabaseUrl);

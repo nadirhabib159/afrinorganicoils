@@ -8,7 +8,7 @@ const __dirname = path.dirname(__filename);
 
 dotenv.config({ path: path.join(__dirname, '../.env') });
 
-const connectionString = process.env.DATABASE_URL || 'postgresql://postgres:c3Qii$AgQ8SU6xB@db.zwcvbbetkufhxllfggzj.supabase.co:5432/postgres';
+const connectionString = process.env.DATABASE_URL || 'postgresql://postgres:c3Qii%24AgQ8SU6xB@db.vlabmmywkwfuwakplctj.supabase.co:5432/postgres';
 
 const { Client } = pg;
 

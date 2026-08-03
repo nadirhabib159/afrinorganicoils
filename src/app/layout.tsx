@@ -6,16 +6,19 @@ import { WishlistProvider } from '@/context/WishlistContext';
 import { LayoutWrapper } from '@/components/layout/LayoutWrapper';
 
 export const metadata: Metadata = {
-  title: 'Yaseen Dawa Khana Dunyapur | Pure Unani Herbal Medicine & Dawakhana',
-  description: '100% Pure Unani Herbal Medicine, Sidr Honey, Majun Shabab Awar, Khamira Marwareed & Classical Hikmat Books. Established since 1929 in Dunyapur, Pakistan.',
-  keywords: ['Yaseen Dawa Khana Dunyapur', 'Unani Medicine', 'Dawakhana Dunyapur', 'Sidr Honey', 'Majun Shabab Awar', 'Hikmat Books', 'Hakeem Nadir Habib'],
+  title: 'Afrin Organic Oils | 100% Pure Cold-Pressed Oils (SMC-Pvt Ltd)',
+  description: '100% Pure Cold-Pressed Sweet Almond Oil, Extra Virgin Coconut Oil, Miracle Black Seed Oil, Rose Water Spray & Pure Aloe Vera Gel. Small-batch organic manufacturing in Okara, Pakistan.',
+  keywords: ['Afrin Organic Oils', 'Afrin Pakistan', 'Cold Pressed Oils Pakistan', 'Organic Hair Oils', 'Sweet Almond Oil', 'Extra Virgin Coconut Oil', 'Black Seed Oil', 'Okara Cantt'],
   icons: {
-    icon: 'data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🌿</text></svg>'
+    icon: '/afrin-logo.svg',
+    shortcut: '/afrin-logo.svg',
+    apple: '/afrin-logo.svg'
   },
   openGraph: {
-    title: 'Yaseen Dawa Khana Dunyapur | Pure Unani Herbal Medicine Since 1929',
-    description: 'Pakistan’s premier bilingual Unani Dawakhana offering authentic herbal remedies, books, and clinical consultation.',
+    title: 'Afrin Organic Oils | 100% Pure Cold-Pressed Botanical Oils',
+    description: 'Pakistan’s trusted organic oil manufactory. Pure plant-based skincare, hair growth oils, and natural wellness.',
     type: 'website',
+    images: ['/afrin-logo.svg']
   }
 };
 
@@ -25,17 +28,18 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="ur" dir="rtl" className="scroll-smooth notranslate" translate="no">
+    <html lang="en" dir="ltr" className="scroll-smooth notranslate" translate="no">
       <head>
         <meta name="google" content="notranslate" />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link 
-          href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Inter:wght@400;500;600;700;800&family=Noto+Nastaliq+Urdu:wght@400;600;700&family=Noto+Sans+Arabic:wght@400;600;700&display=swap" 
+          href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&display=swap" 
           rel="stylesheet" 
         />
+        <link rel="icon" href="/afrin-logo.svg" type="image/svg+xml" />
       </head>
-      <body className="bg-[#f8f2e5] text-gray-900 min-h-screen flex flex-col antialiased selection:bg-[#e1ad24] selection:text-emerald-950 notranslate" translate="no">
+      <body className="bg-[#FAF6EF] text-[#1A201C] min-h-screen flex flex-col antialiased selection:bg-[#C07A46] selection:text-white notranslate" translate="no">
         <LocaleProvider>
           <CartProvider>
             <WishlistProvider>

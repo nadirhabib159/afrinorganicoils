@@ -1,51 +1,65 @@
 import { NextResponse } from 'next/server';
 import { supabaseAdmin, supabase } from '@/lib/supabase';
 
+export const dynamic = 'force-dynamic';
+export const revalidate = 0;
+
 export async function GET() {
   try {
     const db = supabaseAdmin || supabase;
-    const [
-      ordersRes,
-      productsRes,
-      categoriesRes,
-      booksRes,
-      bookOrdersRes,
-      appointmentsRes,
-      contactsRes,
-      blogsRes,
-      videosRes,
-      settingsRes,
-      analyticsRes
-    ] = await Promise.all([
-      db.from('orders').select('*').order('created_at', { ascending: false }),
-      db.from('products').select('*').order('created_at', { ascending: false }),
-      db.from('categories').select('*').order('display_order', { ascending: true }),
-      db.from('books').select('*').order('created_at', { ascending: false }),
-      db.from('book_orders').select('*').order('created_at', { ascending: false }),
-      db.from('appointments').select('*').order('created_at', { ascending: false }),
-      db.from('contact_submissions').select('*').order('created_at', { ascending: false }),
-      db.from('blogs').select('*').order('created_at', { ascending: false }),
-      db.from('videos').select('*').order('created_at', { ascending: false }),
-      db.from('admin_settings').select('*'),
-      db.from('analytics_events').select('*').order('created_at', { ascending: false }).limit(100)
-    ]);
+
+    let ordersData: any[] = [];
+    let productsData: any[] = [];
+    let categoriesData: any[] = [];
+    let distributorsData: any[] = [];
+    let contactsData: any[] = [];
+    let settingsData: any[] = [];
+
+    try {
+      const res = await db.from('orders').select('*').order('created_at', { ascending: false });
+      if (res.data) ordersData = res.data;
+    } catch (e) {}
+
+    try {
+      const res = await db.from('products').select('*').order('created_at', { ascending: false });
+      if (res.data) productsData = res.data;
+    } catch (e) {}
+
+    try {
+      const res = await db.from('categories').select('*').order('display_order', { ascending: true });
+      if (res.data) categoriesData = res.data;
+    } catch (e) {}
+
+    try {
+      const res = await db.from('distributors').select('*').order('display_order', { ascending: true });
+      if (res.data) distributorsData = res.data;
+    } catch (e) {}
+
+    try {
+      const res = await db.from('contact_submissions').select('*').order('created_at', { ascending: false });
+      if (res.data) contactsData = res.data;
+    } catch (e) {}
+
+    try {
+      const res = await db.from('admin_settings').select('*');
+      if (res.data) settingsData = res.data;
+    } catch (e) {}
 
     return NextResponse.json({
       success: true,
-      orders: ordersRes.data || [],
-      products: productsRes.data || [],
-      categories: categoriesRes.data || [],
-      books: booksRes.data || [],
-      bookOrders: bookOrdersRes.data || [],
-      appointments: appointmentsRes.data || [],
-      contacts: contactsRes.data || [],
-      blogs: blogsRes.data || [],
-      videos: videosRes.data || [],
-      settings: settingsRes.data || [],
-      analytics: analyticsRes.data || []
+      orders: ordersData,
+      products: productsData,
+      categories: categoriesData,
+      distributors: distributorsData,
+      contacts: contactsData,
+      settings: settingsData
+    }, {
+      headers: {
+        'Cache-Control': 'no-store, no-cache, must-revalidate, proxy-revalidate, max-age=0'
+      }
     });
   } catch (err: any) {
-    console.error('Admin API Fetch Error:', err);
+    console.error('Admin Master Data API Error:', err);
     return NextResponse.json({ success: false, error: err.message }, { status: 500 });
   }
 }

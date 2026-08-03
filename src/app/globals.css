@@ -1,28 +1,107 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap');
 @import "tailwindcss";
 
-@layer utilities {
-  .font-sans {
-    font-family: 'Inter', 'Noto Sans Arabic', system-ui, -apple-system, sans-serif;
+:root {
+  --bg-primary: #FBF9F5;
+  --bg-secondary: #F4EFE6;
+  --brand-green-dark: #1E3A2B;
+  --brand-green: #2E4F3E;
+  --brand-green-light: #3D6650;
+  --brand-amber: #C07A46;
+  --brand-gold: #D4A373;
+  --brand-cream: #FAF6EF;
+  --text-dark: #1A201C;
+  --text-muted: #5A665E;
+}
+
+body {
+  background-color: var(--bg-primary);
+  color: var(--text-dark);
+  font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  overflow-x: hidden;
+}
+
+.font-serif {
+  font-family: 'Playfair Display', 'Cormorant Garamond', Georgia, serif;
+}
+
+.font-sans {
+  font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+}
+
+/* Custom Luxury Glass & Shadow Utilities */
+.botanical-card {
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(46, 79, 62, 0.08);
+  box-shadow: 0 10px 30px -10px rgba(30, 58, 43, 0.05);
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.botanical-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 20px 40px -15px rgba(30, 58, 43, 0.12);
+  border-color: rgba(192, 122, 70, 0.25);
+}
+
+.badge-organic {
+  background: linear-gradient(135deg, #1E3A2B 0%, #2E4F3E 100%);
+  color: #F4EFE6;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  font-size: 0.7rem;
+  font-weight: 700;
+}
+
+.badge-amber {
+  background: linear-gradient(135deg, #C07A46 0%, #D4A373 100%);
+  color: #FFFFFF;
+  letter-spacing: 0.05em;
+  font-size: 0.7rem;
+  font-weight: 700;
+}
+
+/* Hide Scrollbar Utility */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Smooth Infinite Continuous Marquee Animation */
+@keyframes marqueeGlider {
+  0% {
+    transform: translateX(0%);
   }
-  .font-serif {
-    font-family: 'Cormorant Garamond', 'Noto Nastaliq Urdu', Georgia, serif;
-  }
-  .font-urdu {
-    font-family: 'Noto Nastaliq Urdu', 'Noto Sans Arabic', Arial, sans-serif;
+  100% {
+    transform: translateX(-50%);
   }
 }
 
-/* Custom Scrollbar */
+.animate-marquee-continuous {
+  display: flex;
+  width: max-content;
+  animation: marqueeGlider 25s linear infinite;
+}
+
+.animate-marquee-continuous:hover,
+.animate-marquee-continuous:focus-within {
+  animation-play-state: paused;
+}
+
+/* Smooth Custom Scrollbar */
 ::-webkit-scrollbar {
-  width: 8px;
+  width: 9px;
 }
 ::-webkit-scrollbar-track {
-  background: #f4edde;
+  background: #F4EFE6;
 }
 ::-webkit-scrollbar-thumb {
-  background: #244f17;
+  background: #2E4F3E;
   border-radius: 4px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #456f1c;
+  background: #1E3A2B;
 }
