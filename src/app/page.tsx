@@ -11,8 +11,9 @@ import { NewsletterStrip } from '@/components/home/NewsletterStrip';
 export const revalidate = 60;
 
 export default async function HomePage() {
+  // Fetch top 8 products for Home Page Best Sellers & initial categories to keep payload lightweight (< 50KB)
   const [products, categories] = await Promise.all([
-    getProducts(),
+    getProducts({ limit: 8 }),
     getCategories()
   ]);
 

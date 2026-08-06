@@ -12,7 +12,7 @@ export default async function ShopPage({
   const { category, search } = await searchParams;
 
   const [products, categories] = await Promise.all([
-    getProducts({ categorySlug: category, search: search }),
+    getProducts({ categorySlug: category, search: search, limit: 24 }),
     getCategories()
   ]);
 
