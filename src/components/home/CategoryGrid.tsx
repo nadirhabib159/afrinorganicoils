@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { useLocale } from '@/context/LocaleContext';
 import { ChevronLeft, ChevronRight, Sparkles } from 'lucide-react';
 import { Category } from '@/types/database';
+import { fetchCategoriesClient } from '@/lib/categoriesClient';
 
 const FALLBACK_CATEGORIES = [
   { id: '1', name_en: 'Hair Care Oils', name_ur: 'والوں کے تیل', slug_en: 'hair-care-oils', image_url: 'https://images.unsplash.com/photo-1608571423902-eed4a5ad8108?auto=format&fit=crop&w=400&q=80' },
@@ -26,20 +27,13 @@ export function CategoryGrid({ initialCategories }: CategoryGridProps) {
     initialCategories && initialCategories.length > 0 ? initialCategories : FALLBACK_CATEGORIES
   );
 
-  // Background Sync
+  // Fast deduplicated category sync
   useEffect(() => {
-    async function syncFromDb() {
-      try {
-        const res = await fetch('/api/admin/data');
-        const data = await res.json();
-        if (data.success && data.categories && data.categories.length > 0) {
-          setCategories(data.categories);
-        }
-      } catch (e) {
-        // Keep initial categories
+    fetchCategoriesClient().then(data => {
+      if (data && data.length > 0) {
+        setCategories(data);
       }
-    }
-    syncFromDb();
+    });
   }, []);
 
   const scroll = (direction: 'left' | 'right') => {

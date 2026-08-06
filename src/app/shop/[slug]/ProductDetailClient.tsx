@@ -7,7 +7,7 @@ import { useLocale } from '@/context/LocaleContext';
 import { useCart } from '@/context/CartContext';
 import { useWishlist } from '@/context/WishlistContext';
 import { Product, ProductVariant } from '@/types/database';
-import { Star, Heart, ShoppingBag, Truck, ShieldCheck, ChevronRight, AlertCircle, Plus, Minus, CheckCircle, Sparkles } from 'lucide-react';
+import { Star, Heart, ShoppingBag, Truck, ShieldCheck, ChevronRight, AlertCircle, Plus, Minus, CheckCircle, Sparkles, Check } from 'lucide-react';
 
 interface ProductDetailClientProps {
   product: Product;
@@ -16,7 +16,7 @@ interface ProductDetailClientProps {
 
 export const ProductDetailClient: React.FC<ProductDetailClientProps> = ({ product, relatedProducts }) => {
   const { locale, t } = useLocale();
-  const { addToCart } = useCart();
+  const { addToCart, setIsOpen } = useCart();
   const { toggleWishlist, isInWishlist } = useWishlist();
   const router = useRouter();
 
@@ -76,6 +76,7 @@ export const ProductDetailClient: React.FC<ProductDetailClientProps> = ({ produc
   const handleBuyNow = () => {
     if (isOutOfStock) return;
     addToCart(product, quantity, selectedVariant || undefined);
+    setIsOpen(false); // Close mini cart drawer so Buy Now proceeds directly to Checkout
     router.push('/checkout');
   };
 
@@ -192,29 +193,32 @@ export const ProductDetailClient: React.FC<ProductDetailClientProps> = ({ produc
                   <label className="font-bold text-xs text-[#0F172A] block uppercase tracking-wider">
                     Select Packaging Size:
                   </label>
-                  <div className="flex flex-wrap gap-2">
+                  <div className="flex flex-wrap gap-2.5">
                     {variants.map((v, idx) => {
-                      const isSelected = selectedVariant?.id === v.id;
+                      const isSelected = selectedVariant
+                        ? (selectedVariant.id && v.id ? selectedVariant.id === v.id : selectedVariant.size === v.size)
+                        : idx === 0;
                       const vOutStock = v.status === 'out_of_stock';
                       const vPrice = Number(v.sale_price || v.price);
 
                       return (
                         <button
-                          key={v.id || idx}
+                          key={v.id || v.size || idx}
                           type="button"
                           disabled={vOutStock}
                           onClick={() => setSelectedVariant(v)}
                           className={`px-4 py-2.5 rounded-xl text-xs font-extrabold transition-all border cursor-pointer flex items-center gap-2 ${
                             isSelected
-                              ? 'bg-gradient-to-r from-[#4F86F7] to-[#3B82F6] text-white border-[#3B82F6] shadow-xs scale-[1.02]'
+                              ? 'bg-[#2563EB] text-white border-2 border-[#1D4ED8] shadow-md shadow-blue-500/20 scale-[1.04] ring-2 ring-blue-300'
                               : vOutStock
                                 ? 'bg-slate-100 text-slate-400 border-slate-200 line-through opacity-60 cursor-not-allowed'
-                                : 'bg-white hover:bg-[#F2F8FF] text-[#0F172A] border-[#E5EAF2]'
+                                : 'bg-white hover:bg-[#F0F6FF] text-slate-800 border border-[#CBD5E1] shadow-2xs'
                           }`}
                         >
+                          {isSelected && <Check className="w-3.5 h-3.5 text-white shrink-0" />}
                           <span>{v.size}</span>
                           <span className={`text-[10px] font-bold px-2 py-0.5 rounded-md ${
-                            isSelected ? 'bg-blue-700 text-white' : 'bg-[#EEF6FF] text-[#2563EB] border border-[#E6F1FF]'
+                            isSelected ? 'bg-white text-[#2563EB] font-black shadow-2xs' : 'bg-[#F1F5F9] text-slate-600'
                           }`}>
                             PKR {vPrice.toLocaleString()}
                           </span>

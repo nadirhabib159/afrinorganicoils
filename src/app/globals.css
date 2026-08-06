@@ -119,6 +119,34 @@ body {
   animation-play-state: paused;
 }
 
+/* Transparent Logo Float & Glow Animation */
+@keyframes logoFloatPulse {
+  0%, 100% {
+    transform: translateY(0) scale(1);
+    filter: drop-shadow(0 6px 16px rgba(37, 99, 235, 0.25));
+  }
+  50% {
+    transform: translateY(-8px) scale(1.06);
+    filter: drop-shadow(0 16px 28px rgba(37, 99, 235, 0.45));
+  }
+}
+
+.animate-logo-float {
+  animation: logoFloatPulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+/* Top Progress Bar Animation */
+.top-progress-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 3px;
+  background: linear-gradient(90deg, #4F86F7 0%, #3B82F6 50%, #2563EB 100%);
+  z-index: 9999;
+  box-shadow: 0 0 10px rgba(59, 130, 246, 0.7);
+  transition: width 0.2s ease-out;
+}
+
 /* Smooth Custom Scrollbar */
 ::-webkit-scrollbar {
   width: 9px;

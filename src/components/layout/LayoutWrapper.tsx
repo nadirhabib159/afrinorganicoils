@@ -8,6 +8,8 @@ import { Header } from '@/components/layout/Header';
 import { Footer } from '@/components/layout/Footer';
 import { CartDrawer } from '@/components/layout/CartDrawer';
 import { FloatingWhatsApp } from '@/components/common/FloatingWhatsApp';
+import { InitialSplashLoader } from '@/components/common/InitialSplashLoader';
+import { PageNavigationLoader } from '@/components/common/PageNavigationLoader';
 import { usePathname } from 'next/navigation';
 
 export function LayoutWrapper({ children }: { children: React.ReactNode }) {
@@ -18,6 +20,8 @@ export function LayoutWrapper({ children }: { children: React.ReactNode }) {
     <LocaleProvider>
       <SettingsProvider>
         <CartProvider>
+          <InitialSplashLoader />
+          <PageNavigationLoader />
           <div className="flex flex-col min-h-screen">
             {!isAdmin && <Header />}
             <main className="flex-1">{children}</main>

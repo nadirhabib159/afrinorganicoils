@@ -1,8 +1,8 @@
 import { getProducts, getCategories } from '@/lib/db';
 import { ShopClient } from './ShopClient';
 
-export const dynamic = 'force-dynamic';
-export const revalidate = 0;
+// Enable Incremental Static Regeneration (ISR) for instant 0ms Shop page opens
+export const revalidate = 60;
 
 export default async function ShopPage({
   searchParams

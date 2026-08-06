@@ -23,27 +23,49 @@ const defaultSettings: GeneralSettings = {
   invoice_footer_notes: 'Thank you for choosing Afrin Organic Oils. Certified 100% Pure Cold-Pressed Botanical Oils.'
 };
 
+let cachedSettingsValue: GeneralSettings | null = null;
+let settingsFetchPromise: Promise<void> | null = null;
+
 const SettingsContext = createContext<SettingsContextType | undefined>(undefined);
 
 export const SettingsProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
-  const [settings, setSettings] = useState<GeneralSettings>(defaultSettings);
+  const [settings, setSettings] = useState<GeneralSettings>(cachedSettingsValue || defaultSettings);
 
   const fetchSettings = async () => {
-    try {
-      const res = await fetch('/api/admin/data');
-      const data = await res.json();
-      if (data.success && data.settings) {
-        const savedSettings = data.settings.find((s: any) => s.key === 'company_invoice_details');
-        if (savedSettings?.value) {
-          setSettings(prev => ({
-            ...prev,
-            ...savedSettings.value
-          }));
-        }
-      }
-    } catch (e) {
-      console.error('Failed to fetch dynamic settings from API', e);
+    if (cachedSettingsValue) {
+      setSettings(cachedSettingsValue);
+      return;
     }
+
+    if (settingsFetchPromise) {
+      await settingsFetchPromise;
+      if (cachedSettingsValue) setSettings(cachedSettingsValue);
+      return;
+    }
+
+    settingsFetchPromise = (async () => {
+      try {
+        const res = await fetch('/api/admin/settings');
+        const data = await res.json();
+        if (data.success && data.settings) {
+          const savedSettings = data.settings.find((s: any) => s.key === 'company_invoice_details');
+          if (savedSettings?.value) {
+            const merged = {
+              ...defaultSettings,
+              ...savedSettings.value
+            };
+            cachedSettingsValue = merged;
+            setSettings(merged);
+          }
+        }
+      } catch (e) {
+        // Keep default settings
+      } finally {
+        settingsFetchPromise = null;
+      }
+    })();
+
+    await settingsFetchPromise;
   };
 
   useEffect(() => {

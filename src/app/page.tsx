@@ -7,8 +7,8 @@ import { PurityComparison } from '@/components/home/PurityComparison';
 import { ReviewsTestimonials } from '@/components/home/ReviewsTestimonials';
 import { NewsletterStrip } from '@/components/home/NewsletterStrip';
 
-export const dynamic = 'force-dynamic';
-export const revalidate = 0;
+// Enable Incremental Static Regeneration (ISR) for instant 0ms page opens
+export const revalidate = 60;
 
 export default async function HomePage() {
   const [products, categories] = await Promise.all([
