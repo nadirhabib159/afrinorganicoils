@@ -27,8 +27,8 @@ export default function AdminLoginPage() {
   };
 
   return (
-    <div dir="ltr" lang="en" className="bg-[#1E3A2B] min-h-screen flex items-center justify-center p-4 font-sans notranslate" translate="no">
-      <div className="bg-white rounded-3xl p-8 max-w-md w-full shadow-2xl space-y-6 border-4 border-[#C07A46]">
+    <div dir="ltr" lang="en" className="bg-[#F8FAFC] min-h-screen flex items-center justify-center p-4 font-sans notranslate" translate="no">
+      <div className="bg-white rounded-3xl p-8 max-w-md w-full shadow-xl space-y-6 border border-slate-200">
         
         <div className="text-center space-y-3">
           <div className="flex items-center justify-center pt-2">
@@ -38,10 +38,10 @@ export default function AdminLoginPage() {
               className="h-14 w-auto object-contain" 
             />
           </div>
-          <h1 className="text-xl font-serif font-extrabold text-[#1E3A2B] mt-1">
+          <h1 className="text-xl font-serif font-extrabold text-[#0F172A] mt-1">
             Admin Control Suite
           </h1>
-          <p className="text-xs text-gray-500 font-medium">
+          <p className="text-xs text-slate-500 font-medium">
             Afrin Organic Oils Storefront & Inventory Management
           </p>
         </div>
@@ -54,43 +54,43 @@ export default function AdminLoginPage() {
 
         <form onSubmit={handleLogin} className="space-y-4 text-xs">
           <div>
-            <label className="font-bold text-gray-700 block mb-1">Username or Email</label>
+            <label className="font-bold text-slate-700 block mb-1">Username or Email</label>
             <div className="relative">
-              <User className="w-4 h-4 text-gray-400 absolute left-3 top-3.5" />
+              <User className="w-4 h-4 text-slate-400 absolute left-3 top-3.5" />
               <input
                 type="text"
                 required
                 value={username}
                 onChange={(e) => setUsername(e.target.value)}
-                className="w-full pl-9 pr-3 py-3 border rounded-xl font-medium focus:outline-none focus:border-[#C07A46]"
+                className="w-full pl-9 pr-3 py-3 border border-slate-300 rounded-xl font-medium focus:outline-none focus:border-blue-600 text-slate-900"
               />
             </div>
           </div>
 
           <div>
-            <label className="font-bold text-gray-700 block mb-1">Password</label>
+            <label className="font-bold text-slate-700 block mb-1">Password</label>
             <div className="relative">
-              <Lock className="w-4 h-4 text-gray-400 absolute left-3 top-3.5" />
+              <Lock className="w-4 h-4 text-slate-400 absolute left-3 top-3.5" />
               <input
                 type="password"
                 required
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
-                className="w-full pl-9 pr-3 py-3 border rounded-xl font-medium focus:outline-none focus:border-[#C07A46]"
+                className="w-full pl-9 pr-3 py-3 border border-slate-300 rounded-xl font-medium focus:outline-none focus:border-blue-600 text-slate-900"
               />
             </div>
           </div>
 
           <button
             type="submit"
-            className="w-full bg-[#C07A46] hover:bg-amber-600 text-white py-3.5 rounded-xl font-serif font-bold text-sm shadow-lg transition-all cursor-pointer"
+            className="w-full bg-gradient-to-r from-[#4F86F7] to-[#3B82F6] hover:from-[#3B82F6] hover:to-[#2563EB] text-white py-3.5 rounded-xl font-serif font-bold text-sm shadow-md shadow-blue-500/15 transition-all cursor-pointer"
           >
             Login to Admin Dashboard
           </button>
         </form>
 
-        <div className="pt-2 text-center text-[11px] text-gray-400 font-medium flex items-center justify-center gap-1">
-          <ShieldCheck className="w-3.5 h-3.5 text-[#C07A46]" />
+        <div className="pt-2 text-center text-[11px] text-slate-400 font-medium flex items-center justify-center gap-1">
+          <ShieldCheck className="w-3.5 h-3.5 text-blue-600" />
           <span>Afrin Organic Oils (SMC-Pvt Ltd) • Okara</span>
         </div>
 

@@ -24,8 +24,8 @@ export const TrustBenefitsStrip: React.FC = () => {
     },
     {
       icon: Factory,
-      title_en: 'Direct Okara Manufactory',
-      title_ur: 'اوکاڑہ مرکزی فیکٹری سے ڈائریکٹ',
+      title_en: 'Direct Factory Fresh',
+      title_ur: 'مرکزی فیکٹری سے ڈائریکٹ',
       desc_en: 'Small batch production ensuring max freshness',
       desc_ur: 'تازه ہربل آئلز کی مینوفیکچرنگ'
     },
@@ -39,7 +39,7 @@ export const TrustBenefitsStrip: React.FC = () => {
   ];
 
   return (
-    <section className="bg-[#FAF6EF] py-8 px-4 sm:px-8 border-b border-[#C07A46]/20">
+    <section className="bg-[#F8FAFC] py-8 px-4 sm:px-8 border-b border-[#E5EAF2]">
       <div className="max-w-7xl mx-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
         {benefits.map((item, idx) => {
           const Icon = item.icon;
@@ -49,16 +49,16 @@ export const TrustBenefitsStrip: React.FC = () => {
           return (
             <div 
               key={idx}
-              className="flex items-center gap-4 bg-white p-4 rounded-xl shadow-sm border border-[#2E4F3E]/10 hover:shadow-md hover:border-[#C07A46]/30 transition-all"
+              className="flex items-center gap-4 bg-white p-4 rounded-2xl shadow-xs border border-[#E5EAF2] hover:shadow-md hover:border-[#DCEBFF] transition-all"
             >
-              <div className="w-12 h-12 rounded-full bg-[#F4EFE6] text-[#2E4F3E] flex items-center justify-center shrink-0 border border-[#C07A46]/30">
-                <Icon className="w-6 h-6 text-[#C07A46]" />
+              <div className="w-12 h-12 rounded-full bg-[#E8F2FF] text-[#3B82F6] flex items-center justify-center shrink-0 border border-[#DCEBFF]">
+                <Icon className="w-6 h-6 text-[#3B82F6]" />
               </div>
               <div>
-                <h4 className="font-serif font-bold text-gray-900 text-sm">
+                <h4 className="font-serif font-bold text-[#0F172A] text-sm">
                   {title}
                 </h4>
-                <p className="text-xs text-gray-600 mt-0.5">
+                <p className="text-xs text-slate-600 mt-0.5">
                   {desc}
                 </p>
               </div>

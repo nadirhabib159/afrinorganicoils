@@ -2,21 +2,24 @@
 @import "tailwindcss";
 
 :root {
-  --bg-primary: #FBF9F5;
-  --bg-secondary: #F4EFE6;
-  --brand-green-dark: #1E3A2B;
-  --brand-green: #2E4F3E;
-  --brand-green-light: #3D6650;
-  --brand-amber: #C07A46;
-  --brand-gold: #D4A373;
-  --brand-cream: #FAF6EF;
-  --text-dark: #1A201C;
-  --text-muted: #5A665E;
+  --bg-primary: #FFFFFF;
+  --bg-warm: #FCFCFA;
+  --bg-pearl: #F8F9FB;
+  --bg-light-grey: #F2F4F7;
+  --soft-blue: #EEF6FF;
+  --powder-blue: #E6F1FF;
+  --ice-blue: #DCEBFF;
+  --border-subtle: #E5EAF2;
+  --accent-muted: #4F86F7;
+  --accent-blue: #3B82F6;
+  --text-heading: #0F172A;
+  --text-body: #334155;
+  --text-muted: #64748B;
 }
 
 body {
   background-color: var(--bg-primary);
-  color: var(--text-dark);
+  color: var(--text-body);
   font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
   overflow-x: hidden;
 }
@@ -31,22 +34,22 @@ body {
 
 /* Custom Luxury Glass & Shadow Utilities */
 .botanical-card {
-  background: rgba(255, 255, 255, 0.85);
+  background: rgba(255, 255, 255, 0.95);
   backdrop-filter: blur(12px);
-  border: 1px solid rgba(46, 79, 62, 0.08);
-  box-shadow: 0 10px 30px -10px rgba(30, 58, 43, 0.05);
+  border: 1px solid rgba(37, 99, 235, 0.12);
+  box-shadow: 0 10px 30px -10px rgba(15, 23, 42, 0.05);
   transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .botanical-card:hover {
   transform: translateY(-4px);
-  box-shadow: 0 20px 40px -15px rgba(30, 58, 43, 0.12);
-  border-color: rgba(192, 122, 70, 0.25);
+  box-shadow: 0 20px 40px -15px rgba(37, 99, 235, 0.15);
+  border-color: rgba(37, 99, 235, 0.35);
 }
 
 .badge-organic {
-  background: linear-gradient(135deg, #1E3A2B 0%, #2E4F3E 100%);
-  color: #F4EFE6;
+  background: linear-gradient(135deg, #0F172A 0%, #1E293B 100%);
+  color: #F8FAFC;
   letter-spacing: 0.05em;
   text-transform: uppercase;
   font-size: 0.7rem;
@@ -54,7 +57,7 @@ body {
 }
 
 .badge-amber {
-  background: linear-gradient(135deg, #C07A46 0%, #D4A373 100%);
+  background: linear-gradient(135deg, #2563EB 0%, #3B82F6 100%);
   color: #FFFFFF;
   letter-spacing: 0.05em;
   font-size: 0.7rem;
@@ -70,7 +73,7 @@ body {
   scrollbar-width: none;
 }
 
-/* Smooth Infinite Continuous Marquee Animation */
+/* Smooth Fast Infinite Continuous Marquee Animation */
 @keyframes marqueeGlider {
   0% {
     transform: translateX(0%);
@@ -83,11 +86,19 @@ body {
 .animate-marquee-continuous {
   display: flex;
   width: max-content;
-  animation: marqueeGlider 25s linear infinite;
+  animation: marqueeGlider 16s linear infinite;
+}
+
+.animate-marquee-fast {
+  display: flex;
+  width: max-content;
+  animation: marqueeGlider 12s linear infinite;
 }
 
 .animate-marquee-continuous:hover,
-.animate-marquee-continuous:focus-within {
+.animate-marquee-continuous:focus-within,
+.animate-marquee-fast:hover,
+.animate-marquee-fast:focus-within {
   animation-play-state: paused;
 }
 
@@ -96,12 +107,12 @@ body {
   width: 9px;
 }
 ::-webkit-scrollbar-track {
-  background: #F4EFE6;
+  background: #F1F5F9;
 }
 ::-webkit-scrollbar-thumb {
-  background: #2E4F3E;
+  background: #3B82F6;
   border-radius: 4px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #1E3A2B;
+  background: #2563EB;
 }

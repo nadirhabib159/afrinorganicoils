@@ -110,9 +110,9 @@ function ShopContent({ initialProducts, categories }: ShopClientProps) {
   const renderFilterInner = (isMobile: boolean = false) => (
     <div className="space-y-6">
       {/* Header */}
-      <div className="flex justify-between items-center pb-3 border-b border-gray-100">
-        <h3 className="font-serif font-bold text-base text-[#163c22] flex items-center gap-2">
-          <Filter className="w-4 h-4 text-[#456f1c]" />
+      <div className="flex justify-between items-center pb-3 border-b border-slate-100">
+        <h3 className="font-serif font-bold text-base text-[#0F172A] flex items-center gap-2">
+          <Filter className="w-4 h-4 text-blue-600" />
           <span>{locale === 'ur' ? 'فلٹرز (تلاش کریں)' : 'Filter Products'}</span>
         </h3>
         <div className="flex items-center gap-2">
@@ -142,7 +142,7 @@ function ShopContent({ initialProducts, categories }: ShopClientProps) {
 
       {/* Search Input */}
       <div className="space-y-1.5">
-        <label className="text-xs font-bold text-gray-700 block">
+        <label className="text-xs font-bold text-slate-700 block">
           {locale === 'ur' ? 'تلاش کریں:' : 'Search:'}
         </label>
         <input
@@ -150,13 +150,13 @@ function ShopContent({ initialProducts, categories }: ShopClientProps) {
           value={searchQuery}
           onChange={(e) => setSearchQuery(e.target.value)}
           placeholder={t('search_placeholder')}
-          className="w-full text-xs p-2.5 rounded-lg border border-gray-300 focus:outline-none focus:border-[#456f1c]"
+          className="w-full text-xs p-2.5 rounded-xl border border-[#E5EAF2] focus:outline-none focus:border-[#4F86F7] shadow-xs"
         />
       </div>
 
       {/* Category Filter With Dynamic Live Product Counts */}
       <div className="space-y-2">
-        <h4 className="text-xs font-bold text-gray-800 uppercase tracking-wider">
+        <h4 className="text-xs font-bold text-[#0F172A] uppercase tracking-wider">
           {t('browse_categories')}
         </h4>
         <div className="space-y-1 text-xs max-h-60 overflow-y-auto pr-1">
@@ -165,7 +165,7 @@ function ShopContent({ initialProducts, categories }: ShopClientProps) {
               setSelectedCategory('all');
               if (isMobile) setMobileFilterOpen(false);
             }}
-            className={`w-full text-left p-2 rounded-lg flex justify-between font-semibold transition-colors cursor-pointer ${selectedCategory === 'all' ? 'bg-[#e7eddc] text-[#244f17]' : 'hover:bg-gray-50 text-gray-700'}`}
+            className={`w-full text-left p-2 rounded-xl flex justify-between font-semibold transition-colors cursor-pointer ${selectedCategory === 'all' ? 'bg-[#EEF6FF] text-[#2563EB] border-l-4 border-[#3B82F6]' : 'hover:bg-[#F2F4F7] text-slate-700'}`}
           >
             <span>{locale === 'ur' ? 'تمام شعبہ جات' : 'All Categories'}</span>
             <span className="font-bold">({initialProducts.length})</span>
@@ -184,10 +184,10 @@ function ShopContent({ initialProducts, categories }: ShopClientProps) {
                   setSelectedCategory(slug);
                   if (isMobile) setMobileFilterOpen(false);
                 }}
-                className={`w-full text-left p-2 rounded-lg flex justify-between font-semibold transition-colors cursor-pointer ${isSelected ? 'bg-[#e7eddc] text-[#244f17]' : 'hover:bg-gray-50 text-gray-700'}`}
+                className={`w-full text-left p-2 rounded-xl flex justify-between font-semibold transition-colors cursor-pointer ${isSelected ? 'bg-[#EEF6FF] text-[#2563EB] border-l-4 border-[#3B82F6]' : 'hover:bg-[#F2F4F7] text-slate-700'}`}
               >
                 <span className="line-clamp-1">{name}</span>
-                <span className="text-gray-500 font-bold">({liveCount})</span>
+                <span className="text-slate-500 font-bold">({liveCount})</span>
               </button>
             );
           })}
@@ -195,10 +195,10 @@ function ShopContent({ initialProducts, categories }: ShopClientProps) {
       </div>
 
       {/* Price Range Filter */}
-      <div className="space-y-2 pt-3 border-t border-gray-100">
-        <div className="flex justify-between items-center text-xs font-bold text-gray-800">
+      <div className="space-y-2 pt-3 border-t border-[#E5EAF2]">
+        <div className="flex justify-between items-center text-xs font-bold text-slate-800">
           <span>{locale === 'ur' ? 'زیادہ سے زیادہ قیمت:' : 'Max Price:'}</span>
-          <span className="text-[#244f17]">Rs. {maxPrice.toLocaleString()}</span>
+          <span className="text-[#3B82F6]">Rs. {maxPrice.toLocaleString()}</span>
         </div>
         <input
           type="range"
@@ -207,30 +207,30 @@ function ShopContent({ initialProducts, categories }: ShopClientProps) {
           step="250"
           value={maxPrice}
           onChange={(e) => setMaxPrice(Number(e.target.value))}
-          className="w-full accent-[#244f17]"
+          className="w-full accent-[#3B82F6]"
         />
       </div>
 
       {/* Help Contact Card (BOUND TO GENERAL SETTINGS!) */}
-      <div className="bg-[#f4edde] p-3.5 rounded-xl space-y-2 text-xs border border-amber-300 shadow-sm">
-        <h5 className="font-bold text-gray-900 flex items-center gap-1.5 text-xs">
-          <PhoneCall className="w-4 h-4 text-emerald-700 shrink-0" />
+      <div className="bg-[#F2F8FF] p-3.5 rounded-2xl space-y-2 text-xs border border-[#E5EAF2] shadow-xs">
+        <h5 className="font-bold text-[#0F172A] flex items-center gap-1.5 text-xs">
+          <PhoneCall className="w-4 h-4 text-[#3B82F6] shrink-0" />
           <span>{locale === 'ur' ? 'طبی مشورہ و ہیلپ لائن' : 'Need Expert Help?'}</span>
         </h5>
-        <p className="text-gray-600 text-[11px] leading-tight">
+        <p className="text-slate-600 text-[11px] leading-tight font-medium">
           {locale === 'ur'
             ? 'حکیم محمد طاہر یاسین سے براہِ راست دوا کے انتخاب کے لیے رابطہ کریں۔'
             : 'Speak directly with Hakeem Muhammad Tahir Yaseen for medical guidance.'
           }
         </p>
-        <div className="pt-1 space-y-1 font-mono font-bold text-[#244f17] text-xs">
+        <div className="pt-1 space-y-1 font-mono font-bold text-[#3B82F6] text-xs">
           <a href="tel:03014185965" className="block hover:underline flex items-center gap-1">
             <span>0301-4185965</span>
-            <span className="text-[10px] text-gray-500 font-sans font-normal">(Hakeem Tahir Yaseen)</span>
+            <span className="text-[10px] text-slate-500 font-sans font-normal">(Hakeem Tahir Yaseen)</span>
           </a>
           <a href={`tel:${settings.company_phone || '03447014392'}`} className="block hover:underline flex items-center gap-1">
             <span>{settings.company_phone || '0344-7014392'}</span>
-            <span className="text-[10px] text-gray-500 font-sans font-normal">(Order Helpline)</span>
+            <span className="text-[10px] text-slate-500 font-sans font-normal">(Order Helpline)</span>
           </a>
         </div>
       </div>
@@ -238,23 +238,23 @@ function ShopContent({ initialProducts, categories }: ShopClientProps) {
   );
 
   return (
-    <div className="bg-[#f8f2e5] min-h-screen font-sans pb-16 notranslate" translate="no">
+    <div className="bg-[#F8FAFC] min-h-screen font-sans pb-16 notranslate" translate="no">
       
       {/* 1. Shop Banner */}
-      <div className="bg-gradient-to-r from-[#244f17] via-[#2f6f05] to-[#456f1c] text-white py-10 px-4 sm:px-8 border-b-4 border-[#e1ad24] relative overflow-hidden">
+      <div className="bg-white text-slate-900 py-10 px-4 sm:px-8 border-b border-[#E5EAF2] relative overflow-hidden">
         <div className="max-w-7xl mx-auto space-y-2 relative z-10">
-          <div className="flex items-center gap-2 text-xs text-amber-300">
+          <div className="flex items-center gap-2 text-xs text-[#3B82F6]">
             <Link href="/" className="hover:underline">{t('nav_home')}</Link>
             <ChevronRight className="w-3.5 h-3.5" />
             <span>{t('nav_shop')}</span>
           </div>
-          <h1 className="text-3xl sm:text-4xl font-serif font-bold text-white">
-            {locale === 'ur' ? 'یٰسین دواخانہ دنیا پور - دکان' : 'Yaseen Dawa Khana Store'}
+          <h1 className="text-3xl sm:text-4xl font-serif font-bold text-[#0F172A]">
+            {locale === 'ur' ? 'آفرین آرگینک آئلز سٹوئیر' : 'Afrin Organic Oils Store'}
           </h1>
-          <p className="text-xs sm:text-sm text-emerald-100 max-w-xl">
+          <p className="text-xs sm:text-sm text-slate-600 max-w-xl font-medium">
             {locale === 'ur' 
-              ? '100% خالص قدرتی اجزاء سے تیار کردہ قانون مفرد اعضاء معجونات، خمیرہ جات، اور بیری کا شہد پورے پاکستان میں۔'
-              : 'Browse our complete catalog of classical Qanoon Mufrad Azaa herbal medicines, Sidr honey, and natural health tonics.'
+              ? '100% خالص قدرتی اجزاء سے تیار کردہ کولڈ پریسڈ آئلز اور آرگینک پروڈکٹس۔'
+              : 'Browse our complete catalog of 100% pure cold-pressed botanical oils, hair growth serums, and natural skincare.'
             }
           </p>
         </div>
@@ -264,14 +264,14 @@ function ShopContent({ initialProducts, categories }: ShopClientProps) {
       <div className="max-w-7xl mx-auto px-4 sm:px-8 py-8 grid grid-cols-1 lg:grid-cols-4 gap-8">
         
         {/* Desktop Sidebar (Only visible on large screens lg:block) */}
-        <aside className="hidden lg:block bg-white p-5 rounded-2xl border border-emerald-900/10 shadow-sm h-fit sticky top-24">
+        <aside className="hidden lg:block bg-white p-5 rounded-2xl border border-[#E5EAF2] shadow-xs h-fit sticky top-24">
           {renderFilterInner(false)}
         </aside>
 
         {/* Mobile Filter Modal Drawer (Only visible when mobileFilterOpen is true) */}
         {mobileFilterOpen && (
           <div className="lg:hidden fixed inset-0 bg-black/60 backdrop-blur-sm z-50 flex items-center justify-center p-4 overflow-y-auto">
-            <div className="bg-white rounded-3xl p-6 max-w-sm w-full space-y-5 shadow-2xl border border-emerald-900/20 max-h-[90vh] overflow-y-auto">
+            <div className="bg-white rounded-3xl p-6 max-w-sm w-full space-y-5 shadow-2xl border border-[#E5EAF2] max-h-[90vh] overflow-y-auto">
               {renderFilterInner(true)}
             </div>
           </div>
@@ -280,13 +280,13 @@ function ShopContent({ initialProducts, categories }: ShopClientProps) {
         {/* Right Products Area */}
         <main className="lg:col-span-3 space-y-6">
           
-          <div className="bg-white p-4 rounded-2xl border border-emerald-900/10 shadow-sm flex flex-col sm:flex-row justify-between items-center gap-4 text-xs font-semibold text-gray-700">
+          <div className="bg-white p-4 rounded-2xl border border-[#E5EAF2] shadow-xs flex flex-col sm:flex-row justify-between items-center gap-4 text-xs font-semibold text-slate-700">
             <div className="flex items-center gap-2">
               <button
                 onClick={() => setMobileFilterOpen(true)}
-                className="lg:hidden bg-[#244f17] text-amber-300 px-3 py-2 rounded-xl flex items-center gap-1.5 font-bold shadow cursor-pointer"
+                className="lg:hidden bg-gradient-to-r from-[#4F86F7] to-[#3B82F6] hover:from-[#3B82F6] hover:to-[#2563EB] text-white px-3.5 py-2 rounded-xl flex items-center gap-1.5 font-bold shadow-xs shadow-blue-500/15 cursor-pointer"
               >
-                <Filter className="w-4 h-4 text-amber-300" />
+                <Filter className="w-4 h-4 text-white" />
                 <span>{locale === 'ur' ? 'فلٹرز' : 'Filter Products'}</span>
               </button>
               <span>{locale === 'ur' ? `کل ${filteredProducts.length} ادویات دستیاب ہیں` : `Showing ${filteredProducts.length} items`}</span>
@@ -297,7 +297,7 @@ function ShopContent({ initialProducts, categories }: ShopClientProps) {
               <select
                 value={sortBy}
                 onChange={(e) => setSortBy(e.target.value)}
-                className="bg-gray-50 border border-gray-300 rounded-lg p-2 focus:outline-none text-xs font-bold"
+                className="bg-white border border-[#E5EAF2] rounded-xl p-2 focus:outline-none text-xs font-bold text-[#0F172A] shadow-xs"
               >
                 <option value="default">{locale === 'ur' ? 'ڈیفالٹ (مقبولیت)' : 'Default Sorting'}</option>
                 <option value="price-low">{locale === 'ur' ? 'قیمت: کم سے زیادہ' : 'Price: Low to High'}</option>
@@ -308,12 +308,12 @@ function ShopContent({ initialProducts, categories }: ShopClientProps) {
           </div>
 
           {filteredProducts.length === 0 ? (
-            <div className="bg-white p-12 rounded-2xl text-center space-y-3 border border-gray-200">
-              <ShieldCheck className="w-12 h-12 text-gray-300 mx-auto" />
-              <h3 className="text-base font-bold text-gray-800">
+            <div className="bg-white p-12 rounded-2xl text-center space-y-3 border border-[#E5EAF2]">
+              <ShieldCheck className="w-12 h-12 text-slate-300 mx-auto" />
+              <h3 className="text-base font-bold text-[#0F172A]">
                 {locale === 'ur' ? 'کوئی دوا نہیں ملی' : 'No products found'}
               </h3>
-              <p className="text-xs text-gray-500">
+              <p className="text-xs text-slate-500">
                 {locale === 'ur' ? 'براہِ کرم دوسرے فلٹرز یا نام سے تلاش کرنے کی کوشش کریں۔' : 'Try adjusting your search criteria or price range filters.'}
               </p>
             </div>
@@ -329,9 +329,9 @@ function ShopContent({ initialProducts, categories }: ShopClientProps) {
                   return (
                     <div
                       key={product.id}
-                      className="bg-white rounded-xl overflow-hidden shadow-sm hover:shadow-xl border border-gray-200 transition-all flex flex-col justify-between group"
+                      className="bg-white rounded-2xl overflow-hidden shadow-xs hover:shadow-md border border-[#E5EAF2] hover:border-[#DCEBFF] transition-all flex flex-col justify-between group"
                     >
-                      <div className="relative aspect-square bg-[#f8f2e5] overflow-hidden">
+                      <div className="relative aspect-square bg-[#F8FAFC] overflow-hidden">
                         <img
                           src={product.image_url}
                           alt={name}
@@ -339,7 +339,7 @@ function ShopContent({ initialProducts, categories }: ShopClientProps) {
                         />
                         <button
                           onClick={() => toggleWishlist(product)}
-                          className="absolute top-2 right-2 p-1.5 rounded-full bg-white/80 hover:bg-white text-rose-500 shadow transition-colors cursor-pointer"
+                          className="absolute top-2 right-2 p-1.5 rounded-full bg-white/80 hover:bg-white text-rose-500 shadow-xs transition-colors cursor-pointer"
                         >
                           <Heart className={`w-4 h-4 ${inWishlist ? 'fill-rose-500' : ''}`} />
                         </button>
@@ -349,23 +349,23 @@ function ShopContent({ initialProducts, categories }: ShopClientProps) {
                         <div>
                           <div className="flex items-center gap-1 text-amber-400 text-xs mb-1">
                             <Star className="w-3.5 h-3.5 fill-amber-400" />
-                            <span className="font-bold text-gray-800">{product.rating_avg}</span>
+                            <span className="font-bold text-slate-800">{product.rating_avg}</span>
                           </div>
 
                           <Link href={`/shop/${slug}`} className="block">
-                            <h3 className="font-bold text-xs sm:text-sm text-gray-900 group-hover:text-[#244f17] line-clamp-2 leading-snug">
+                            <h3 className="font-bold text-xs sm:text-sm text-[#0F172A] group-hover:text-[#3B82F6] line-clamp-2 leading-snug transition-colors">
                               {name}
                             </h3>
                           </Link>
                         </div>
 
-                        <div className="space-y-2 pt-2 border-t border-gray-100">
+                        <div className="space-y-2 pt-2 border-t border-[#E5EAF2]">
                           <div className="flex items-baseline gap-1.5">
-                            <span className="text-sm font-extrabold font-serif text-[#244f17]">
+                            <span className="text-sm font-extrabold font-serif text-[#3B82F6]">
                               Rs. {(product.sale_price || product.regular_price).toLocaleString()}
                             </span>
                             {hasSale && (
-                              <span className="text-[10px] text-gray-400 line-through">
+                              <span className="text-[10px] text-slate-400 line-through">
                                 Rs. {product.regular_price.toLocaleString()}
                               </span>
                             )}
@@ -373,9 +373,9 @@ function ShopContent({ initialProducts, categories }: ShopClientProps) {
 
                           <button
                             onClick={() => addToCart(product)}
-                            className="w-full bg-[#244f17] hover:bg-[#456f1c] text-white py-2 rounded-lg font-bold text-xs flex items-center justify-center gap-1 transition-colors shadow cursor-pointer"
+                            className="w-full bg-gradient-to-r from-[#4F86F7] to-[#3B82F6] hover:from-[#3B82F6] hover:to-[#2563EB] text-white py-2.5 rounded-xl font-bold text-xs flex items-center justify-center gap-1.5 transition-all shadow-xs shadow-blue-500/15 cursor-pointer"
                           >
-                            <ShoppingBag className="w-3.5 h-3.5 text-amber-300" />
+                            <ShoppingBag className="w-3.5 h-3.5 text-blue-100" />
                             <span>{t('add_to_cart')}</span>
                           </button>
                         </div>
@@ -395,7 +395,7 @@ function ShopContent({ initialProducts, categories }: ShopClientProps) {
                       setCurrentPage(p => p - 1);
                       window.scrollTo({ top: 300, behavior: 'smooth' });
                     }}
-                    className="px-3 py-1.5 rounded-lg border border-gray-300 bg-white hover:bg-gray-50 text-gray-700 disabled:opacity-40 cursor-pointer disabled:cursor-not-allowed shadow-sm"
+                    className="px-3.5 py-2 rounded-xl border border-[#E5EAF2] bg-white hover:bg-[#F2F8FF] text-slate-700 disabled:opacity-40 cursor-pointer disabled:cursor-not-allowed shadow-xs"
                   >
                     {locale === 'ur' ? 'سابقہ' : 'Previous'}
                   </button>
@@ -410,10 +410,10 @@ function ShopContent({ initialProducts, categories }: ShopClientProps) {
                           setCurrentPage(pageNum);
                           window.scrollTo({ top: 300, behavior: 'smooth' });
                         }}
-                        className={`px-3 py-1.5 rounded-lg font-bold shadow-sm transition-all cursor-pointer ${
+                        className={`px-3.5 py-2 rounded-xl font-bold shadow-xs transition-all cursor-pointer ${
                           isActive
-                            ? 'bg-[#244f17] text-amber-300 border border-emerald-800 scale-105'
-                            : 'bg-white text-gray-700 border border-gray-300 hover:bg-gray-50'
+                            ? 'bg-gradient-to-r from-[#4F86F7] to-[#3B82F6] text-white border border-[#3B82F6] scale-105 shadow-xs shadow-blue-500/15'
+                            : 'bg-white text-slate-700 border border-[#E5EAF2] hover:bg-[#F2F8FF]'
                         }`}
                       >
                         {pageNum}
@@ -427,7 +427,7 @@ function ShopContent({ initialProducts, categories }: ShopClientProps) {
                       setCurrentPage(p => p + 1);
                       window.scrollTo({ top: 300, behavior: 'smooth' });
                     }}
-                    className="px-3 py-1.5 rounded-lg border border-gray-300 bg-white hover:bg-gray-50 text-gray-700 disabled:opacity-40 cursor-pointer disabled:cursor-not-allowed shadow-sm"
+                    className="px-3.5 py-2 rounded-xl border border-[#E5EAF2] bg-white hover:bg-[#F2F8FF] text-slate-700 disabled:opacity-40 cursor-pointer disabled:cursor-not-allowed shadow-xs"
                   >
                     {locale === 'ur' ? 'اگلا' : 'Next'}
                   </button>

@@ -3,7 +3,6 @@ import { Hero } from '@/components/home/Hero';
 import { TrustBenefitsStrip } from '@/components/home/TrustBenefitsStrip';
 import { CategoryGrid } from '@/components/home/CategoryGrid';
 import { BestSellers } from '@/components/home/BestSellers';
-import { DistributorGallery } from '@/components/home/DistributorGallery';
 import { PurityComparison } from '@/components/home/PurityComparison';
 import { ReviewsTestimonials } from '@/components/home/ReviewsTestimonials';
 import { NewsletterStrip } from '@/components/home/NewsletterStrip';
@@ -23,7 +22,6 @@ export default async function HomePage() {
       <TrustBenefitsStrip />
       <CategoryGrid initialCategories={categories} />
       <BestSellers products={products} />
-      <DistributorGallery />
       <PurityComparison />
       <ReviewsTestimonials />
       <NewsletterStrip />

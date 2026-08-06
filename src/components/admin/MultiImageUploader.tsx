@@ -45,13 +45,13 @@ export const MultiImageUploader: React.FC<MultiImageUploaderProps> = ({
 
   return (
     <div className="space-y-2 font-sans text-xs">
-      <label className="font-bold text-gray-700 block">{label}</label>
+      <label className="font-bold text-slate-700 block">{label}</label>
 
       {/* Grid of uploaded thumbnail previews */}
       {values.length > 0 && (
         <div className="grid grid-cols-3 sm:grid-cols-4 gap-2 pb-2">
           {values.map((url, idx) => (
-            <div key={idx} className="relative aspect-square rounded-xl overflow-hidden border-2 border-emerald-800 shadow-sm bg-gray-50 group">
+            <div key={idx} className="relative aspect-square rounded-xl overflow-hidden border border-blue-200 shadow-sm bg-slate-50 group">
               <img src={url} alt={`Gallery ${idx + 1}`} className="w-full h-full object-cover" />
               <button
                 type="button"
@@ -69,13 +69,13 @@ export const MultiImageUploader: React.FC<MultiImageUploaderProps> = ({
       {/* Multi-File Upload Dropzone */}
       <div
         onClick={() => fileInputRef.current?.click()}
-        className="border-2 border-dashed border-emerald-700/60 hover:border-emerald-800 bg-[#f8f2e5] hover:bg-[#f4edde] p-4 rounded-xl text-center cursor-pointer transition-colors space-y-1"
+        className="border-2 border-dashed border-blue-300 hover:border-blue-600 bg-slate-50 hover:bg-blue-50/50 p-4 rounded-xl text-center cursor-pointer transition-colors space-y-1"
       >
-        <Upload className="w-5 h-5 text-[#244f17] mx-auto" />
-        <div className="text-gray-700 font-bold text-xs">
-          <span className="text-[#244f17]">Click to select multiple gallery images</span> or drag & drop
+        <Upload className="w-5 h-5 text-blue-600 mx-auto" />
+        <div className="text-slate-700 font-bold text-xs">
+          <span className="text-blue-600">Click to select multiple gallery images</span> or drag & drop
         </div>
-        <span className="text-[10px] text-gray-400 block">Select 1 or more images (PNG, JPG, WEBP)</span>
+        <span className="text-[10px] text-slate-400 block">Select 1 or more images (PNG, JPG, WEBP)</span>
         <input
           ref={fileInputRef}
           type="file"

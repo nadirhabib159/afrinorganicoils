@@ -33,11 +33,11 @@ export const ImageUploader: React.FC<ImageUploaderProps> = ({
   return (
     <div className="space-y-2 font-sans text-xs">
       <div className="flex items-center justify-between">
-        <label className="font-bold text-gray-700 block">{label}</label>
+        <label className="font-bold text-slate-700 block">{label}</label>
         <button
           type="button"
           onClick={() => setShowUrlInput(!showUrlInput)}
-          className="text-[#C07A46] font-bold text-[10px] hover:underline flex items-center gap-1"
+          className="text-blue-600 font-bold text-[10px] hover:underline flex items-center gap-1"
         >
           {showUrlInput ? (
             <>
@@ -53,7 +53,7 @@ export const ImageUploader: React.FC<ImageUploaderProps> = ({
 
       {/* Image Preview Card */}
       {value ? (
-        <div className="relative aspect-video w-full rounded-2xl overflow-hidden border-2 border-[#C07A46] shadow-sm bg-gray-50 group">
+        <div className="relative aspect-video w-full rounded-2xl overflow-hidden border border-slate-200 shadow-sm bg-slate-50 group">
           <img src={value} alt="Preview" className="w-full h-full object-cover" />
           <button
             type="button"
@@ -74,21 +74,21 @@ export const ImageUploader: React.FC<ImageUploaderProps> = ({
             placeholder="Paste https:// image URL here..."
             value={value}
             onChange={(e) => onChange(e.target.value)}
-            className="w-full p-3 border rounded-xl font-medium focus:outline-none focus:border-[#C07A46] text-xs"
+            className="w-full p-3 border border-slate-300 rounded-xl font-medium focus:outline-none focus:border-blue-600 text-slate-900 text-xs"
           />
         </div>
       ) : (
         <div
           onClick={() => fileInputRef.current?.click()}
-          className="border-2 border-dashed border-[#C07A46]/60 hover:border-[#C07A46] bg-[#FAF6EF] hover:bg-amber-50/50 p-5 rounded-2xl text-center cursor-pointer transition-colors space-y-1.5 shadow-sm"
+          className="border-2 border-dashed border-blue-300 hover:border-blue-600 bg-slate-50 hover:bg-blue-50/50 p-5 rounded-2xl text-center cursor-pointer transition-colors space-y-1.5 shadow-sm"
         >
-          <div className="w-10 h-10 rounded-full bg-amber-100 text-[#C07A46] flex items-center justify-center mx-auto">
+          <div className="w-10 h-10 rounded-full bg-blue-50 text-blue-600 flex items-center justify-center mx-auto">
             <Upload className="w-5 h-5" />
           </div>
-          <div className="text-gray-700">
-            <span className="font-bold text-[#1E3A2B]">Click to upload category image</span> or drag & drop file
+          <div className="text-slate-700">
+            <span className="font-bold text-[#0F172A]">Click to upload category image</span> or drag & drop file
           </div>
-          <span className="text-[10px] text-gray-400 block">PNG, JPG, WEBP, AVIF up to 5MB</span>
+          <span className="text-[10px] text-slate-400 block">PNG, JPG, WEBP, AVIF up to 5MB</span>
           <input
             ref={fileInputRef}
             type="file"

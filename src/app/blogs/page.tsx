@@ -55,18 +55,18 @@ export default function BlogsPage() {
   ];
 
   return (
-    <div className="bg-[#f8f2e5] min-h-screen font-sans pb-16 notranslate" translate="no">
+    <div className="bg-[#F8FAFC] min-h-screen font-sans pb-16 notranslate" translate="no">
       
       {/* Hero Banner */}
-      <div className="bg-[#244f17] text-white py-12 px-4 sm:px-8 border-b-4 border-[#e1ad24] text-center shadow-lg">
+      <div className="bg-white text-slate-900 py-12 px-4 sm:px-8 border-b border-slate-200 text-center">
         <div className="max-w-4xl mx-auto space-y-3">
-          <div className="w-14 h-14 rounded-full bg-[#e1ad24] text-emerald-950 flex items-center justify-center mx-auto shadow-md">
+          <div className="w-14 h-14 rounded-full bg-[#EAF3FF] text-blue-600 border border-blue-200 flex items-center justify-center mx-auto shadow-sm">
             <FileText className="w-8 h-8" />
           </div>
-          <h1 className="text-3xl sm:text-4xl font-serif font-extrabold text-amber-300">
+          <h1 className="text-3xl sm:text-4xl font-serif font-extrabold text-[#0F172A]">
             {isUrdu ? 'طبی مضامین و طبی رہنمائی' : 'Qanoon Mufrad Azaa Health Blogs & Medical Articles'}
           </h1>
-          <p className="text-emerald-100 text-xs sm:text-sm max-w-2xl mx-auto">
+          <p className="text-slate-600 text-xs sm:text-sm max-w-2xl mx-auto">
             {isUrdu
               ? 'صحت بخش روایتی قانون مفرد اعضاء نسخے، جڑی بوٹیوں کی معلومات اور پرہیز۔'
               : 'Authentic herbal treatment guides, medicinal plant research, and natural wellness tips by senior physicians.'}
@@ -79,16 +79,16 @@ export default function BlogsPage() {
         <div className="space-y-8">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8 items-stretch">
             {paginatedBlogs.map((post) => (
-              <article key={post.id} className="bg-white rounded-3xl overflow-hidden border border-emerald-900/10 shadow-lg hover:shadow-xl transition-all flex flex-col justify-between h-full">
+              <article key={post.id} className="bg-white rounded-3xl overflow-hidden border border-slate-200 shadow-lg hover:shadow-xl transition-all flex flex-col justify-between h-full">
                 
                 {/* Fixed Aspect Image Container */}
-                <div className="relative w-full h-48 sm:h-52 overflow-hidden bg-gray-100 shrink-0">
+                <div className="relative w-full h-48 sm:h-52 overflow-hidden bg-slate-100 shrink-0">
                   <img
                     src={post.image_url || 'https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?auto=format&fit=crop&w=600&q=80'}
                     alt={isUrdu ? post.title_ur : post.title_en}
                     className="w-full h-full object-cover"
                   />
-                  <div className="absolute top-3 left-3 bg-[#244f17] text-amber-300 px-3 py-1 rounded-full text-[10px] font-extrabold shadow">
+                  <div className="absolute top-3 left-3 bg-blue-600 text-white px-3 py-1 rounded-full text-[10px] font-extrabold shadow">
                     {post.category || 'Qanoon Mufrad Azaa'}
                   </div>
                 </div>
@@ -96,29 +96,29 @@ export default function BlogsPage() {
                 {/* Content Body */}
                 <div className="p-6 space-y-3 flex-1 flex flex-col justify-between">
                   <div className="space-y-2">
-                    <div className="flex items-center gap-3 text-[11px] text-gray-500 font-semibold">
+                    <div className="flex items-center gap-3 text-[11px] text-slate-500 font-semibold">
                       <span className="flex items-center gap-1">
-                        <Calendar className="w-3.5 h-3.5 text-[#244f17]" />
+                        <Calendar className="w-3.5 h-3.5 text-blue-600" />
                         {new Date(post.created_at || Date.now()).toLocaleDateString()}
                       </span>
                       <span>•</span>
                       <span className="flex items-center gap-1">
-                        <User className="w-3.5 h-3.5 text-[#244f17]" />
+                        <User className="w-3.5 h-3.5 text-blue-600" />
                         {post.author || 'Hakeem Muhammad Tahir Yaseen'}
                       </span>
                     </div>
 
-                    <h2 className="font-serif font-extrabold text-lg text-gray-900 leading-snug">
+                    <h2 className="font-serif font-extrabold text-lg text-slate-900 leading-snug">
                       {isUrdu ? post.title_ur : post.title_en}
                     </h2>
 
-                    <p className="text-xs text-gray-600 leading-relaxed line-clamp-3">
+                    <p className="text-xs text-slate-600 leading-relaxed line-clamp-3">
                       {isUrdu ? post.excerpt_ur || post.content_ur : post.excerpt_en || post.content_en}
                     </p>
                   </div>
 
-                  <div className="pt-3 border-t">
-                    <button className="text-xs font-bold text-[#244f17] hover:underline flex items-center gap-1 cursor-pointer">
+                  <div className="pt-3 border-t border-slate-100">
+                    <button className="text-xs font-bold text-blue-600 hover:underline flex items-center gap-1 cursor-pointer">
                       <span>{isUrdu ? 'مضمون پڑھیں ←' : 'Read Article →'}</span>
                     </button>
                   </div>
@@ -137,7 +137,7 @@ export default function BlogsPage() {
                   setCurrentPage(p => p - 1);
                   window.scrollTo({ top: 300, behavior: 'smooth' });
                 }}
-                className="px-3 py-1.5 rounded-lg border border-gray-300 bg-white hover:bg-gray-50 text-gray-700 disabled:opacity-40 cursor-pointer disabled:cursor-not-allowed shadow-sm"
+                className="px-3 py-1.5 rounded-lg border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 disabled:opacity-40 cursor-pointer disabled:cursor-not-allowed shadow-sm"
               >
                 {isUrdu ? 'سابقہ' : 'Previous'}
               </button>
@@ -154,8 +154,8 @@ export default function BlogsPage() {
                     }}
                     className={`px-3 py-1.5 rounded-lg font-bold shadow-sm transition-all cursor-pointer ${
                       isActive
-                        ? 'bg-[#244f17] text-amber-300 border border-emerald-800 scale-105'
-                        : 'bg-white text-gray-700 border border-gray-300 hover:bg-gray-50'
+                        ? 'bg-blue-600 text-white border border-blue-600 scale-105'
+                        : 'bg-white text-slate-700 border border-slate-300 hover:bg-slate-50'
                     }`}
                   >
                     {pageNum}
@@ -169,7 +169,7 @@ export default function BlogsPage() {
                   setCurrentPage(p => p + 1);
                   window.scrollTo({ top: 300, behavior: 'smooth' });
                 }}
-                className="px-3 py-1.5 rounded-lg border border-gray-300 bg-white hover:bg-gray-50 text-gray-700 disabled:opacity-40 cursor-pointer disabled:cursor-not-allowed shadow-sm"
+                className="px-3 py-1.5 rounded-lg border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 disabled:opacity-40 cursor-pointer disabled:cursor-not-allowed shadow-sm"
               >
                 {isUrdu ? 'اگلا' : 'Next'}
               </button>

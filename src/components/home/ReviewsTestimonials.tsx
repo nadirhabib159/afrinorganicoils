@@ -32,20 +32,20 @@ export const ReviewsTestimonials: React.FC = () => {
       location_en: 'Rawalpindi',
       location_ur: 'راولپنڈی',
       rating: 5,
-      comment_en: 'Pure Extra Virgin Coconut Oil & Rose Water Spray are daily essentials for my skin. Verified pure botanical manufacturing from Okara Cantt!',
-      comment_ur: 'ایکسٹرا ورجن کوکونٹ آئل اور عرق گلاب میری سکن کیئر کا مستقل حصہ بن چکے ہیں۔ اوکاڑہ کینٹ کی 100% آرگینک مینوفیکچرنگ پر اعتماد ہے۔'
+      comment_en: 'Pure Extra Virgin Coconut Oil & Rose Water Spray are daily essentials for my skin. Verified pure botanical manufacturing in Pakistan!',
+      comment_ur: 'ایکسٹرا ورجن کوکونٹ آئل اور عرق گلاب میری سکن کیئر کا مستقل حصہ بن چکے ہیں۔ 100% آرگینک مینوفیکچرنگ پر مکمل اعتماد ہے۔'
     }
   ];
 
   return (
-    <section className="py-14 px-4 sm:px-8 bg-[#FAF6EF] border-b border-[#C07A46]/20 notranslate" translate="no">
+    <section className="py-14 px-4 sm:px-8 bg-[#F8FAFC] border-b border-slate-200 notranslate" translate="no">
       <div className="max-w-7xl mx-auto space-y-10">
         
         <div className="text-center max-w-xl mx-auto space-y-2">
-          <span className="text-xs font-extrabold text-[#C07A46] uppercase tracking-widest">
+          <span className="text-xs font-extrabold text-blue-600 uppercase tracking-widest">
             {locale === 'ur' ? 'کسٹمرز کے تاثرات' : 'VERIFIED CUSTOMER REVIEWS'}
           </span>
-          <h2 className="text-2xl sm:text-3xl font-serif font-bold text-[#1E3A2B]">
+          <h2 className="text-2xl sm:text-3xl font-serif font-bold text-[#0F172A]">
             {locale === 'ur' ? 'ہمارے گاہک کیا کہتے ہیں' : 'What Our Customers Say'}
           </h2>
         </div>
@@ -59,9 +59,9 @@ export const ReviewsTestimonials: React.FC = () => {
             return (
               <div 
                 key={idx}
-                className="bg-white rounded-2xl p-6 shadow-sm border border-[#C07A46]/20 flex flex-col justify-between space-y-4 relative hover:shadow-md transition-shadow"
+                className="bg-white rounded-2xl p-6 shadow-sm border border-slate-200 flex flex-col justify-between space-y-4 relative hover:shadow-md transition-shadow"
               >
-                <Quote className="w-8 h-8 text-amber-200 absolute top-4 right-4" />
+                <Quote className="w-8 h-8 text-blue-100 absolute top-4 right-4" />
 
                 <div className="space-y-3 relative z-10">
                   <div className="flex items-center gap-1 text-amber-400">
@@ -70,21 +70,21 @@ export const ReviewsTestimonials: React.FC = () => {
                     ))}
                   </div>
 
-                  <p className="text-xs sm:text-sm text-gray-700 leading-relaxed italic font-serif">
+                  <p className="text-xs sm:text-sm text-slate-700 leading-relaxed italic font-serif">
                     "{comment}"
                   </p>
                 </div>
 
-                <div className="flex items-center gap-3 pt-3 border-t border-gray-100">
-                  <div className="w-10 h-10 rounded-full bg-[#1E3A2B] text-[#D4A373] flex items-center justify-center font-bold text-sm">
+                <div className="flex items-center gap-3 pt-3 border-t border-slate-100">
+                  <div className="w-10 h-10 rounded-full bg-[#EAF3FF] text-blue-700 border border-blue-200 flex items-center justify-center font-bold text-sm">
                     {name.charAt(0)}
                   </div>
                   <div>
-                    <h4 className="text-xs font-bold text-[#1E3A2B] flex items-center gap-1">
+                    <h4 className="text-xs font-bold text-[#0F172A] flex items-center gap-1">
                       <span>{name}</span>
-                      <CheckCircle className="w-3.5 h-3.5 text-[#C07A46]" />
+                      <CheckCircle className="w-3.5 h-3.5 text-blue-600" />
                     </h4>
-                    <span className="text-[10px] text-gray-500 font-semibold">{location}, Pakistan</span>
+                    <span className="text-[10px] text-slate-500 font-semibold">{location}, Pakistan</span>
                   </div>
                 </div>
 

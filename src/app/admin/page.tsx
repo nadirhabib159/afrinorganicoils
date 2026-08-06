@@ -469,7 +469,7 @@ export default function AdminDashboardPage() {
   const totalRevenue = orders.reduce((sum, o) => sum + (o.grand_total || 0), 0);
 
   return (
-    <div dir="ltr" lang="en" className="min-h-screen bg-[#FAF6EF] font-sans text-[#1A201C] flex flex-col notranslate" translate="no">
+    <div dir="ltr" lang="en" className="min-h-screen bg-[#F8FAFC] font-sans text-[#1A201C] flex flex-col notranslate" translate="no">
       
       {/* Toast Feedback */}
       {toast && <Toast message={toast.message} type={toast.type} onClose={() => setToast(null)} />}
@@ -493,14 +493,14 @@ export default function AdminDashboardPage() {
       )}
 
       {/* Top Administrative Header */}
-      <header className="bg-[#1E3A2B] text-white py-3.5 px-6 border-b-4 border-[#C07A46] flex items-center justify-between shadow-lg">
+      <header className="bg-white text-slate-900 py-3.5 px-6 border-b border-[#E5EAF2] flex items-center justify-between shadow-xs">
         <div className="flex items-center gap-3">
           <img src="/afrin-logo-header.png" alt="AFRIN Logo" className="h-9 w-auto object-contain" />
           <div>
-            <h1 className="font-serif text-lg font-bold text-[#FAF6EF] leading-none">
+            <h1 className="font-serif text-lg font-bold text-[#0F172A] leading-none">
               Afrin Organic Oils Admin Control Suite
             </h1>
-            <span className="text-[10px] text-emerald-200 uppercase tracking-widest font-mono">
+            <span className="text-[10px] text-slate-500 uppercase tracking-widest font-mono">
               Okara Manufactory & Management Portal
             </span>
           </div>
@@ -509,7 +509,7 @@ export default function AdminDashboardPage() {
         <div className="flex items-center gap-3">
           <button
             onClick={fetchMasterData}
-            className="bg-[#2E4F3E] hover:bg-emerald-900 text-[#D4A373] p-2 rounded-xl border border-[#C07A46]/40 transition-colors flex items-center gap-1.5 text-xs font-bold cursor-pointer"
+            className="bg-gradient-to-r from-[#4F86F7] to-[#3B82F6] hover:from-[#3B82F6] hover:to-[#2563EB] text-white px-3.5 py-2 rounded-xl transition-all flex items-center gap-1.5 text-xs font-bold cursor-pointer shadow-xs shadow-blue-500/15"
           >
             <RefreshCw className={`w-3.5 h-3.5 ${loading ? 'animate-spin' : ''}`} />
             <span className="hidden sm:inline">Refresh Data</span>
@@ -517,10 +517,10 @@ export default function AdminDashboardPage() {
 
           <button
             onClick={handleLogout}
-            className="bg-rose-700 hover:bg-rose-800 text-white px-3.5 py-2 rounded-xl text-xs font-bold flex items-center gap-1.5 shadow transition-colors cursor-pointer"
+            className="bg-rose-600 hover:bg-rose-700 text-white px-3.5 py-2 rounded-xl text-xs font-bold flex items-center gap-1.5 shadow-xs transition-colors cursor-pointer"
           >
             <LogOut className="w-3.5 h-3.5" />
-            <span>Logout</span>
+            <span className="hidden sm:inline">Logout</span>
           </button>
         </div>
       </header>
@@ -529,13 +529,13 @@ export default function AdminDashboardPage() {
       <div className="flex-1 flex flex-col md:flex-row">
         
         {/* Left Sidebar Navigation */}
-        <aside className="w-full md:w-64 bg-[#1E3A2B] text-emerald-100 p-4 border-r border-[#C07A46]/20 space-y-2">
+        <aside className="w-full md:w-64 bg-white text-slate-800 p-4 border-r border-[#E5EAF2] space-y-2">
           
           <nav className="space-y-1.5 text-xs font-bold">
             <button
               onClick={() => setActiveTab('overview')}
               className={`w-full flex items-center gap-3 px-4 py-3 rounded-xl transition-all cursor-pointer ${
-                activeTab === 'overview' ? 'bg-[#C07A46] text-white shadow-md' : 'hover:bg-[#2E4F3E] text-emerald-100'
+                activeTab === 'overview' ? 'bg-gradient-to-r from-[#4F86F7] to-[#3B82F6] text-white shadow-xs' : 'hover:bg-[#F2F8FF] hover:text-[#3B82F6] text-slate-700'
               }`}
             >
               <ShoppingBag className="w-4 h-4" />
@@ -545,30 +545,34 @@ export default function AdminDashboardPage() {
             <button
               onClick={() => setActiveTab('orders')}
               className={`w-full flex items-center justify-between px-4 py-3 rounded-xl transition-all cursor-pointer ${
-                activeTab === 'orders' ? 'bg-[#C07A46] text-white shadow-md' : 'hover:bg-[#2E4F3E] text-emerald-100'
+                activeTab === 'orders' ? 'bg-gradient-to-r from-[#4F86F7] to-[#3B82F6] text-white shadow-xs' : 'hover:bg-[#F2F8FF] hover:text-[#3B82F6] text-slate-700'
               }`}
             >
               <div className="flex items-center gap-3">
                 <Package className="w-4 h-4" />
                 <span>Customer Orders</span>
               </div>
-              <span className="bg-emerald-950/80 px-2 py-0.5 rounded-full text-[10px] text-amber-300 font-mono">
+              <span className={`px-2 py-0.5 rounded-full text-[10px] font-mono ${
+                activeTab === 'orders' ? 'bg-blue-700 text-white' : 'bg-[#E8F2FF] text-[#2563EB] border border-[#DCEBFF]'
+              }`}>
                 {orders.length}
               </span>
             </button>
 
-            {/* Renamed "Oil Catalogue" -> "Products" */}
+            {/* Products Tab */}
             <button
               onClick={() => setActiveTab('products')}
               className={`w-full flex items-center justify-between px-4 py-3 rounded-xl transition-all cursor-pointer ${
-                activeTab === 'products' ? 'bg-[#C07A46] text-white shadow-md' : 'hover:bg-[#2E4F3E] text-emerald-100'
+                activeTab === 'products' ? 'bg-gradient-to-r from-[#4F86F7] to-[#3B82F6] text-white shadow-xs' : 'hover:bg-[#F2F8FF] hover:text-[#3B82F6] text-slate-700'
               }`}
             >
               <div className="flex items-center gap-3">
                 <ShoppingBag className="w-4 h-4" />
                 <span>Products</span>
               </div>
-              <span className="bg-emerald-950/80 px-2 py-0.5 rounded-full text-[10px] text-amber-300 font-mono">
+              <span className={`px-2 py-0.5 rounded-full text-[10px] font-mono ${
+                activeTab === 'products' ? 'bg-blue-700 text-white' : 'bg-[#E8F2FF] text-[#2563EB] border border-[#DCEBFF]'
+              }`}>
                 {products.length}
               </span>
             </button>
@@ -576,14 +580,16 @@ export default function AdminDashboardPage() {
             <button
               onClick={() => setActiveTab('categories')}
               className={`w-full flex items-center justify-between px-4 py-3 rounded-xl transition-all cursor-pointer ${
-                activeTab === 'categories' ? 'bg-[#C07A46] text-white shadow-md' : 'hover:bg-[#2E4F3E] text-emerald-100'
+                activeTab === 'categories' ? 'bg-gradient-to-r from-[#4F86F7] to-[#3B82F6] text-white shadow-xs' : 'hover:bg-[#F2F8FF] hover:text-[#3B82F6] text-slate-700'
               }`}
             >
               <div className="flex items-center gap-3">
                 <Layers className="w-4 h-4" />
                 <span>Categories</span>
               </div>
-              <span className="bg-emerald-950/80 px-2 py-0.5 rounded-full text-[10px] text-amber-300 font-mono">
+              <span className={`px-2 py-0.5 rounded-full text-[10px] font-mono ${
+                activeTab === 'categories' ? 'bg-blue-700 text-white' : 'bg-[#E8F2FF] text-[#2563EB] border border-[#DCEBFF]'
+              }`}>
                 {categories.length}
               </span>
             </button>
@@ -591,14 +597,16 @@ export default function AdminDashboardPage() {
             <button
               onClick={() => setActiveTab('distributors')}
               className={`w-full flex items-center justify-between px-4 py-3 rounded-xl transition-all cursor-pointer ${
-                activeTab === 'distributors' ? 'bg-[#C07A46] text-white shadow-md' : 'hover:bg-[#2E4F3E] text-emerald-100'
+                activeTab === 'distributors' ? 'bg-gradient-to-r from-[#4F86F7] to-[#3B82F6] text-white shadow-xs' : 'hover:bg-[#F2F8FF] hover:text-[#3B82F6] text-slate-700'
               }`}
             >
               <div className="flex items-center gap-3">
                 <Building2 className="w-4 h-4" />
                 <span>Distributors & Outlets</span>
               </div>
-              <span className="bg-emerald-950/80 px-2 py-0.5 rounded-full text-[10px] text-amber-300 font-mono">
+              <span className={`px-2 py-0.5 rounded-full text-[10px] font-mono ${
+                activeTab === 'distributors' ? 'bg-blue-700 text-white' : 'bg-[#E8F2FF] text-[#2563EB] border border-[#DCEBFF]'
+              }`}>
                 {distributors.length}
               </span>
             </button>
@@ -606,7 +614,7 @@ export default function AdminDashboardPage() {
             <button
               onClick={() => setActiveTab('general')}
               className={`w-full flex items-center gap-3 px-4 py-3 rounded-xl transition-all cursor-pointer ${
-                activeTab === 'general' ? 'bg-[#C07A46] text-white shadow-md' : 'hover:bg-[#2E4F3E] text-emerald-100'
+                activeTab === 'general' ? 'bg-gradient-to-r from-[#4F86F7] to-[#3B82F6] text-white shadow-xs' : 'hover:bg-[#F2F8FF] hover:text-[#3B82F6] text-slate-700'
               }`}
             >
               <Settings className="w-4 h-4" />
@@ -621,64 +629,64 @@ export default function AdminDashboardPage() {
           {/* TAB 1: OVERVIEW */}
           {activeTab === 'overview' && (
             <div className="space-y-6">
-              <h2 className="font-serif text-2xl font-bold text-[#1E3A2B]">
+              <h2 className="font-serif text-2xl font-bold text-[#0F172A]">
                 Dashboard Overview
               </h2>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-                <div className="bg-white p-5 rounded-2xl border border-[#2E4F3E]/10 shadow-sm space-y-2">
-                  <div className="flex items-center justify-between text-xs font-bold text-gray-500">
+                <div className="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm space-y-2">
+                  <div className="flex items-center justify-between text-xs font-bold text-slate-500">
                     <span>TOTAL ORDERS</span>
-                    <Package className="w-4 h-4 text-[#C07A46]" />
+                    <Package className="w-4 h-4 text-blue-600" />
                   </div>
-                  <div className="text-3xl font-serif font-black text-[#1E3A2B]">
+                  <div className="text-3xl font-serif font-black text-[#0F172A]">
                     {orders.length}
                   </div>
                 </div>
 
-                <div className="bg-white p-5 rounded-2xl border border-[#2E4F3E]/10 shadow-sm space-y-2">
-                  <div className="flex items-center justify-between text-xs font-bold text-gray-500">
+                <div className="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm space-y-2">
+                  <div className="flex items-center justify-between text-xs font-bold text-slate-500">
                     <span>TOTAL PRODUCTS</span>
-                    <ShoppingBag className="w-4 h-4 text-[#C07A46]" />
+                    <ShoppingBag className="w-4 h-4 text-blue-600" />
                   </div>
-                  <div className="text-3xl font-serif font-black text-[#1E3A2B]">
+                  <div className="text-3xl font-serif font-black text-[#0F172A]">
                     {products.length}
                   </div>
                 </div>
 
-                <div className="bg-[#FAF6EF] p-5 rounded-2xl border border-[#C07A46]/30 shadow-sm space-y-2">
-                  <div className="flex items-center justify-between text-xs font-bold text-gray-500">
+                <div className="bg-slate-50 p-5 rounded-2xl border border-slate-200 shadow-sm space-y-2">
+                  <div className="flex items-center justify-between text-xs font-bold text-slate-500">
                     <span>CATEGORIES</span>
-                    <Layers className="w-4 h-4 text-[#C07A46]" />
+                    <Layers className="w-4 h-4 text-blue-600" />
                   </div>
-                  <div className="text-3xl font-serif font-black text-[#1E3A2B]">
+                  <div className="text-3xl font-serif font-black text-[#0F172A]">
                     {categories.length}
                   </div>
                 </div>
 
-                <div className="bg-white p-5 rounded-2xl border border-[#2E4F3E]/10 shadow-sm space-y-2">
-                  <div className="flex items-center justify-between text-xs font-bold text-gray-500">
+                <div className="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm space-y-2">
+                  <div className="flex items-center justify-between text-xs font-bold text-slate-500">
                     <span>TOTAL REVENUE</span>
-                    <DollarSign className="w-4 h-4 text-[#C07A46]" />
+                    <DollarSign className="w-4 h-4 text-blue-600" />
                   </div>
-                  <div className="text-3xl font-serif font-black text-[#C07A46]">
+                  <div className="text-3xl font-serif font-black text-blue-600">
                     PKR {totalRevenue.toLocaleString()}
                   </div>
                 </div>
               </div>
 
               {/* Recent Orders List */}
-              <div className="bg-white rounded-2xl p-6 border border-[#2E4F3E]/10 shadow-sm space-y-4">
-                <h3 className="font-serif text-lg font-bold text-[#1E3A2B]">
+              <div className="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+                <h3 className="font-serif text-lg font-bold text-[#0F172A]">
                   Recent Customer Orders
                 </h3>
                 {orders.length === 0 ? (
-                  <p className="text-xs text-gray-500">No orders recorded yet.</p>
+                  <p className="text-xs text-slate-500">No orders recorded yet.</p>
                 ) : (
                   <div className="overflow-x-auto">
                     <table className="w-full text-left border-collapse text-xs">
                       <thead>
-                        <tr className="bg-[#FAF6EF] text-[#1E3A2B] font-bold border-b">
+                        <tr className="bg-slate-100 text-slate-800 font-bold border-b border-slate-200">
                           <th className="p-3">Order #</th>
                           <th className="p-3">Customer</th>
                           <th className="p-3">Phone</th>
@@ -690,23 +698,23 @@ export default function AdminDashboardPage() {
                       </thead>
                       <tbody>
                         {orders.slice(0, 5).map((o) => (
-                          <tr key={o.id} className="border-b hover:bg-gray-50">
-                            <td className="p-3 font-mono font-bold text-[#C07A46]">{o.order_number}</td>
-                            <td className="p-3 font-bold">{o.customer_name}</td>
-                            <td className="p-3 font-mono">{o.customer_phone}</td>
-                            <td className="p-3 font-bold text-[#1E3A2B]">PKR {o.grand_total}</td>
-                            <td className="p-3 uppercase font-mono text-[10px]">{o.payment_method}</td>
+                          <tr key={o.id} className="border-b border-slate-100 hover:bg-slate-50">
+                            <td className="p-3 font-mono font-bold text-blue-600">{o.order_number}</td>
+                            <td className="p-3 font-bold text-slate-900">{o.customer_name}</td>
+                            <td className="p-3 font-mono text-slate-600">📞 {o.customer_phone}</td>
+                            <td className="p-3 font-bold text-blue-600">PKR {o.grand_total}</td>
+                            <td className="p-3 uppercase font-mono text-[10px] text-slate-600">{o.payment_method}</td>
                             <td className="p-3">
-                              <span className="bg-amber-100 text-amber-900 font-bold px-2 py-0.5 rounded text-[10px] uppercase">
+                              <span className="bg-blue-50 text-blue-700 font-bold px-2 py-0.5 rounded text-[10px] uppercase border border-blue-200">
                                 {o.status}
                               </span>
                             </td>
                             <td className="p-3">
                               <button
                                 onClick={() => setSelectedInvoiceOrder(o)}
-                                className="bg-[#1E3A2B] text-white px-2.5 py-1 rounded text-[10px] font-bold flex items-center gap-1 cursor-pointer"
+                                className="bg-blue-600 hover:bg-blue-700 text-white px-2.5 py-1 rounded text-[10px] font-bold flex items-center gap-1 cursor-pointer transition-colors"
                               >
-                                <Printer className="w-3 h-3" /> Print Invoice
+                                <Printer className="w-3 h-3 text-blue-200" /> Print Invoice
                               </button>
                             </td>
                           </tr>
@@ -724,17 +732,17 @@ export default function AdminDashboardPage() {
             <div className="space-y-6">
               <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
                 <div>
-                  <h2 className="font-serif text-2xl font-bold text-[#1E3A2B]">
+                  <h2 className="font-serif text-2xl font-bold text-[#0F172A]">
                     Customer Orders Management ({orders.length})
                   </h2>
-                  <p className="text-xs text-gray-500 font-medium">View, filter, update order statuses, and print receipts</p>
+                  <p className="text-xs text-slate-500 font-medium">View, filter, update order statuses, and print receipts</p>
                 </div>
 
                 <div className="flex flex-wrap items-center gap-2">
                   <select
                     value={orderStatusFilter}
                     onChange={(e) => setOrderStatusFilter(e.target.value)}
-                    className="p-2.5 rounded-xl border border-gray-300 text-xs font-bold bg-white focus:outline-none focus:border-[#C07A46]"
+                    className="p-2.5 rounded-xl border border-slate-300 text-xs font-bold bg-white focus:outline-none focus:border-blue-600 text-slate-800"
                   >
                     <option value="all">All Statuses ({orders.length})</option>
                     <option value="pending">Pending</option>
@@ -748,10 +756,10 @@ export default function AdminDashboardPage() {
               </div>
 
               {filteredOrders.length === 0 ? (
-                <div className="bg-white rounded-2xl p-12 text-center border border-[#2E4F3E]/10 shadow-sm space-y-3">
-                  <Package className="w-12 h-12 text-[#C07A46] mx-auto opacity-70" />
-                  <h3 className="font-serif font-bold text-base text-[#1E3A2B]">No Customer Orders Found</h3>
-                  <p className="text-xs text-gray-500 max-w-sm mx-auto">Orders placed by customers will appear here automatically in real time.</p>
+                <div className="bg-white rounded-2xl p-12 text-center border border-slate-200 shadow-sm space-y-3">
+                  <Package className="w-12 h-12 text-blue-600 mx-auto opacity-70" />
+                  <h3 className="font-serif font-bold text-base text-[#0F172A]">No Customer Orders Found</h3>
+                  <p className="text-xs text-slate-500 max-w-sm mx-auto">Orders placed by customers will appear here automatically in real time.</p>
                 </div>
               ) : (
                 <div className="space-y-4">
@@ -762,17 +770,17 @@ export default function AdminDashboardPage() {
                       : `${address.address_line_1 || address.address || 'Address'}, ${address.city || ''}`;
 
                     return (
-                      <div key={o.id} className="bg-white rounded-2xl p-5 border border-[#2E4F3E]/10 shadow-sm space-y-4">
-                        <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 border-b pb-3">
+                      <div key={o.id} className="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm space-y-4">
+                        <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 border-b border-slate-100 pb-3">
                           <div className="space-y-1">
                             <div className="flex items-center gap-2">
-                              <span className="font-mono font-bold text-sm text-[#C07A46]">{o.order_number}</span>
-                              <span className="text-[11px] font-mono text-gray-400">({new Date(o.created_at || Date.now()).toLocaleString()})</span>
+                              <span className="font-mono font-bold text-sm text-blue-600">{o.order_number}</span>
+                              <span className="text-[11px] font-mono text-slate-400">({new Date(o.created_at || Date.now()).toLocaleString()})</span>
                             </div>
                             <div className="flex items-center gap-3 text-xs">
-                              <span className="font-bold text-gray-900">{o.customer_name}</span>
-                              <span className="text-gray-500 font-mono">📞 {o.customer_phone}</span>
-                              {o.customer_email && <span className="text-gray-500 font-mono">✉️ {o.customer_email}</span>}
+                              <span className="font-bold text-slate-900">{o.customer_name}</span>
+                              <span className="text-slate-500 font-mono">📞 {o.customer_phone}</span>
+                              {o.customer_email && <span className="text-slate-500 font-mono">✉️ {o.customer_email}</span>}
                             </div>
                           </div>
 
@@ -780,7 +788,7 @@ export default function AdminDashboardPage() {
                             <select
                               value={o.status}
                               onChange={(e) => handleUpdateOrderStatus(o.id, e.target.value)}
-                              className="p-1.5 rounded-lg border border-gray-300 text-xs font-bold bg-amber-50 text-amber-950 focus:outline-none focus:border-[#C07A46]"
+                              className="p-1.5 rounded-lg border border-slate-300 text-xs font-bold bg-blue-50 text-blue-900 focus:outline-none focus:border-blue-600"
                             >
                               <option value="pending">Pending</option>
                               <option value="confirmed">Confirmed</option>
@@ -792,9 +800,9 @@ export default function AdminDashboardPage() {
 
                             <button
                               onClick={() => setSelectedInvoiceOrder(o)}
-                              className="bg-[#1E3A2B] hover:bg-[#2E4F3E] text-white px-3 py-1.5 rounded-xl text-xs font-bold flex items-center gap-1.5 shadow transition-colors cursor-pointer"
+                              className="bg-blue-600 hover:bg-blue-700 text-white px-3 py-1.5 rounded-xl text-xs font-bold flex items-center gap-1.5 shadow transition-colors cursor-pointer"
                             >
-                              <Printer className="w-3.5 h-3.5 text-[#D4A373]" /> Print Slip
+                              <Printer className="w-3.5 h-3.5 text-blue-200" /> Print Slip
                             </button>
 
                             <button
@@ -810,31 +818,31 @@ export default function AdminDashboardPage() {
                         {/* Order Items & Address Summary */}
                         <div className="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
                           <div className="md:col-span-2 space-y-2">
-                            <span className="font-bold text-gray-700 block uppercase tracking-wider text-[10px]">Order Items:</span>
-                            <div className="bg-[#FAF6EF] p-3 rounded-xl border border-[#C07A46]/20 space-y-1.5">
+                            <span className="font-bold text-slate-700 block uppercase tracking-wider text-[10px]">Order Items:</span>
+                            <div className="bg-slate-50 p-3 rounded-xl border border-slate-200 space-y-1.5">
                               {o.order_items && o.order_items.length > 0 ? (
                                 o.order_items.map((item: any, idx: number) => (
                                   <div key={idx} className="flex justify-between items-center text-xs">
-                                    <span className="font-semibold text-gray-900">{item.name}</span>
+                                    <span className="font-semibold text-slate-900">{item.name}</span>
                                     <div className="space-x-3">
-                                      <span className="text-gray-500 font-mono">Qty: {item.quantity} × PKR {item.unit_price || item.selected_price}</span>
-                                      <span className="font-bold text-[#1E3A2B]">PKR {item.line_total || ((item.unit_price || item.selected_price || 0) * item.quantity)}</span>
+                                      <span className="text-slate-500 font-mono">Qty: {item.quantity} × PKR {item.unit_price || item.selected_price}</span>
+                                      <span className="font-bold text-blue-600">PKR {item.line_total || ((item.unit_price || item.selected_price || 0) * item.quantity)}</span>
                                     </div>
                                   </div>
                                 ))
                               ) : (
-                                <span className="text-gray-500 italic">100% Pure Cold-Pressed Organic Oils Order</span>
+                                <span className="text-slate-500 italic">100% Pure Cold-Pressed Organic Oils Order</span>
                               )}
                             </div>
                           </div>
 
-                          <div className="space-y-1 bg-gray-50 p-3 rounded-xl border border-gray-200">
-                            <span className="font-bold text-gray-700 block uppercase tracking-wider text-[10px]">Delivery & Payment:</span>
-                            <p className="text-gray-800 font-medium">📍 {addressText}</p>
-                            <p className="text-gray-600 font-semibold pt-1">Payment: <span className="uppercase text-[#C07A46] font-bold">{o.payment_method || 'COD'}</span></p>
-                            <div className="pt-2 border-t flex justify-between font-serif font-bold text-sm text-[#1E3A2B]">
+                          <div className="space-y-1 bg-slate-50 p-3 rounded-xl border border-slate-200">
+                            <span className="font-bold text-slate-700 block uppercase tracking-wider text-[10px]">Delivery & Payment:</span>
+                            <p className="text-slate-800 font-medium">📍 {addressText}</p>
+                            <p className="text-slate-600 font-semibold pt-1">Payment: <span className="uppercase text-blue-600 font-bold">{o.payment_method || 'COD'}</span></p>
+                            <div className="pt-2 border-t border-slate-200 flex justify-between font-serif font-bold text-sm text-[#0F172A]">
                               <span>Grand Total:</span>
-                              <span>PKR {o.grand_total.toLocaleString()}</span>
+                              <span className="text-blue-600">PKR {o.grand_total.toLocaleString()}</span>
                             </div>
                           </div>
                         </div>
@@ -851,10 +859,10 @@ export default function AdminDashboardPage() {
             <div className="space-y-6">
               <div className="flex items-center justify-between">
                 <div>
-                  <h2 className="font-serif text-2xl font-bold text-[#1E3A2B]">
+                  <h2 className="font-serif text-2xl font-bold text-[#0F172A]">
                     Products Management ({products.length})
                   </h2>
-                  <p className="text-xs text-gray-500 font-medium">Manage size variants, pricing, stock, images, & botanical details</p>
+                  <p className="text-xs text-slate-500 font-medium">Manage size variants, pricing, stock, images, & botanical details</p>
                 </div>
                 <button
                   onClick={() => {
@@ -889,7 +897,7 @@ export default function AdminDashboardPage() {
                     });
                     setShowProductModal(true);
                   }}
-                  className="bg-[#C07A46] hover:bg-amber-600 text-white px-4 py-2.5 rounded-xl text-xs font-extrabold flex items-center gap-2 shadow cursor-pointer"
+                  className="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2.5 rounded-xl text-xs font-extrabold flex items-center gap-2 shadow cursor-pointer transition-colors"
                 >
                   <Plus className="w-4 h-4" /> Add New Product
                 </button>
@@ -897,25 +905,25 @@ export default function AdminDashboardPage() {
 
               <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
                 {products.map((p) => (
-                  <div key={p.id} className="bg-white rounded-2xl p-4 border border-[#2E4F3E]/10 shadow-sm space-y-3 flex flex-col justify-between">
+                  <div key={p.id} className="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm space-y-3 flex flex-col justify-between">
                     <div className="space-y-3">
-                      <div className="relative h-44 rounded-xl overflow-hidden bg-gray-100">
+                      <div className="relative h-44 rounded-xl overflow-hidden bg-slate-100">
                         <img src={p.image_url} alt={p.name_en} className="w-full h-full object-cover" />
                         
                         {/* Badges Overlay */}
                         <div className="absolute top-2 left-2 flex flex-col gap-1">
                           {p.is_bestseller && (
-                            <span className="bg-amber-500 text-white text-[9px] font-black px-2 py-0.5 rounded-full uppercase shadow">
+                            <span className="bg-blue-600 text-white text-[9px] font-black px-2 py-0.5 rounded-full uppercase shadow">
                               Best Seller
                             </span>
                           )}
                           {p.is_featured && (
-                            <span className="bg-emerald-700 text-white text-[9px] font-black px-2 py-0.5 rounded-full uppercase shadow">
+                            <span className="bg-[#EAF3FF] text-blue-700 border border-blue-200 text-[9px] font-black px-2 py-0.5 rounded-full uppercase shadow-sm">
                               Featured
                             </span>
                           )}
                           {p.is_new_arrival && (
-                            <span className="bg-blue-600 text-white text-[9px] font-black px-2 py-0.5 rounded-full uppercase shadow">
+                            <span className="bg-sky-500 text-white text-[9px] font-black px-2 py-0.5 rounded-full uppercase shadow">
                               New Arrival
                             </span>
                           )}
@@ -923,25 +931,25 @@ export default function AdminDashboardPage() {
                       </div>
 
                       <div>
-                        <span className="bg-[#FAF6EF] text-[#C07A46] font-extrabold text-[10px] px-2 py-0.5 rounded border border-[#C07A46]/30 uppercase">
+                        <span className="bg-blue-50 text-blue-600 font-extrabold text-[10px] px-2 py-0.5 rounded border border-blue-200 uppercase">
                           {p.category_slug || 'General'}
                         </span>
-                        <h4 className="font-serif font-bold text-sm text-[#1E3A2B] mt-1.5">{p.name_en}</h4>
-                        <p className="text-xs text-gray-500 font-semibold">{p.name_ur}</p>
+                        <h4 className="font-serif font-bold text-sm text-[#0F172A] mt-1.5">{p.name_en}</h4>
+                        <p className="text-xs text-slate-500 font-semibold">{p.name_ur}</p>
 
                         {/* Variants Count & Prices */}
-                        <div className="flex items-center justify-between mt-2 pt-2 border-t text-xs font-bold">
-                          <span className="text-[#1E3A2B]">
+                        <div className="flex items-center justify-between mt-2 pt-2 border-t border-slate-100 text-xs font-bold">
+                          <span className="text-blue-600">
                             PKR {p.sale_price || p.regular_price}
                           </span>
-                          <span className="bg-emerald-50 text-emerald-800 text-[10px] px-2 py-0.5 rounded font-mono">
+                          <span className="bg-slate-100 text-slate-700 text-[10px] px-2 py-0.5 rounded font-mono">
                             {p.variants && p.variants.length > 0 ? `${p.variants.length} Sizes` : '1 Size'}
                           </span>
                         </div>
                       </div>
                     </div>
 
-                    <div className="flex gap-2 pt-2 border-t border-gray-100">
+                    <div className="flex gap-2 pt-2 border-t border-slate-100">
                       <button
                         onClick={() => {
                           setEditingProduct(p);
@@ -975,13 +983,13 @@ export default function AdminDashboardPage() {
                           });
                           setShowProductModal(true);
                         }}
-                        className="flex-1 bg-gray-100 hover:bg-gray-200 text-gray-800 text-[11px] font-bold py-1.5 rounded flex items-center justify-center gap-1 cursor-pointer"
+                        className="flex-1 bg-slate-100 hover:bg-slate-200 text-slate-800 text-[11px] font-bold py-1.5 rounded flex items-center justify-center gap-1 cursor-pointer transition-colors"
                       >
                         <Edit className="w-3 h-3" /> Edit
                       </button>
                       <button
                         onClick={() => handleDeleteProduct(p.id, p.name_en)}
-                        className="bg-rose-50 hover:bg-rose-100 text-rose-700 text-[11px] font-bold px-2.5 py-1.5 rounded flex items-center justify-center cursor-pointer"
+                        className="bg-rose-50 hover:bg-rose-100 text-rose-700 text-[11px] font-bold px-2.5 py-1.5 rounded flex items-center justify-center cursor-pointer transition-colors"
                       >
                         <Trash2 className="w-3 h-3" />
                       </button>
@@ -996,7 +1004,7 @@ export default function AdminDashboardPage() {
           {activeTab === 'categories' && (
             <div className="space-y-6">
               <div className="flex items-center justify-between">
-                <h2 className="font-serif text-2xl font-bold text-[#1E3A2B]">
+                <h2 className="font-serif text-2xl font-bold text-[#0F172A]">
                   Product Categories ({categories.length})
                 </h2>
                 <button
@@ -1011,7 +1019,7 @@ export default function AdminDashboardPage() {
                     });
                     setShowCategoryModal(true);
                   }}
-                  className="bg-[#C07A46] hover:bg-amber-600 text-white px-4 py-2.5 rounded-xl text-xs font-extrabold flex items-center gap-2 shadow cursor-pointer"
+                  className="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2.5 rounded-xl text-xs font-extrabold flex items-center gap-2 shadow cursor-pointer transition-colors"
                 >
                   <Plus className="w-4 h-4" /> Add New Category
                 </button>
@@ -1019,16 +1027,16 @@ export default function AdminDashboardPage() {
 
               <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-5">
                 {categories.map((c) => (
-                  <div key={c.id} className="bg-white rounded-2xl p-4 border border-[#2E4F3E]/10 shadow-sm space-y-3">
-                    <div className="h-32 rounded-xl overflow-hidden bg-gray-100">
+                  <div key={c.id} className="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm space-y-3">
+                    <div className="h-32 rounded-xl overflow-hidden bg-slate-100">
                       <img src={c.image_url || ''} alt={c.name_en} className="w-full h-full object-cover" />
                     </div>
                     <div>
-                      <h4 className="font-serif font-bold text-sm text-[#1E3A2B]">{c.name_en}</h4>
-                      <p className="text-xs text-gray-500 font-semibold">{c.name_ur}</p>
-                      <span className="text-[10px] font-mono text-gray-400 block mt-1">Slug: {c.slug_en}</span>
+                      <h4 className="font-serif font-bold text-sm text-[#0F172A]">{c.name_en}</h4>
+                      <p className="text-xs text-slate-500 font-semibold">{c.name_ur}</p>
+                      <span className="text-[10px] font-mono text-slate-400 block mt-1">Slug: {c.slug_en}</span>
                     </div>
-                    <div className="flex gap-2 pt-2 border-t border-gray-100">
+                    <div className="flex gap-2 pt-2 border-t border-slate-100">
                       <button
                         onClick={() => {
                           setEditingCategory(c);
@@ -1041,13 +1049,13 @@ export default function AdminDashboardPage() {
                           });
                           setShowCategoryModal(true);
                         }}
-                        className="flex-1 bg-gray-100 hover:bg-gray-200 text-gray-800 text-[11px] font-bold py-1.5 rounded flex items-center justify-center gap-1 cursor-pointer"
+                        className="flex-1 bg-slate-100 hover:bg-slate-200 text-slate-800 text-[11px] font-bold py-1.5 rounded flex items-center justify-center gap-1 cursor-pointer transition-colors"
                       >
                         <Edit className="w-3 h-3" /> Edit
                       </button>
                       <button
                         onClick={() => handleDeleteCategory(c.id, c.name_en)}
-                        className="bg-rose-50 hover:bg-rose-100 text-rose-700 text-[11px] font-bold px-2.5 py-1.5 rounded flex items-center justify-center cursor-pointer"
+                        className="bg-rose-50 hover:bg-rose-100 text-rose-700 text-[11px] font-bold px-2.5 py-1.5 rounded flex items-center justify-center cursor-pointer transition-colors"
                       >
                         <Trash2 className="w-3 h-3" />
                       </button>
@@ -1062,7 +1070,7 @@ export default function AdminDashboardPage() {
           {activeTab === 'distributors' && (
             <div className="space-y-6">
               <div className="flex items-center justify-between">
-                <h2 className="font-serif text-2xl font-bold text-[#1E3A2B]">
+                <h2 className="font-serif text-2xl font-bold text-[#0F172A]">
                   Trade Outlets & Regional Distributors ({distributors.length})
                 </h2>
                 <button
@@ -1080,7 +1088,7 @@ export default function AdminDashboardPage() {
                     });
                     setShowDistributorModal(true);
                   }}
-                  className="bg-[#C07A46] hover:bg-amber-600 text-white px-4 py-2.5 rounded-xl text-xs font-extrabold flex items-center gap-2 shadow cursor-pointer"
+                  className="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2.5 rounded-xl text-xs font-extrabold flex items-center gap-2 shadow cursor-pointer transition-colors"
                 >
                   <Plus className="w-4 h-4" /> Add Distributor Hub
                 </button>
@@ -1088,16 +1096,16 @@ export default function AdminDashboardPage() {
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
                 {distributors.map((d) => (
-                  <div key={d.id} className="bg-white rounded-2xl p-5 border border-[#2E4F3E]/10 shadow-sm space-y-3">
-                    <div className="flex items-center justify-between border-b pb-2">
-                      <span className="bg-[#FAF6EF] text-[#C07A46] font-bold text-xs px-2.5 py-1 rounded border border-[#C07A46]/30">
+                  <div key={d.id} className="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm space-y-3">
+                    <div className="flex items-center justify-between border-b border-slate-100 pb-2">
+                      <span className="bg-blue-50 text-blue-600 font-bold text-xs px-2.5 py-1 rounded border border-blue-200">
                         {d.city}
                       </span>
-                      {d.is_hub && <span className="bg-[#1E3A2B] text-white text-[10px] font-bold px-2 py-0.5 rounded">Main HQ</span>}
+                      {d.is_hub && <span className="bg-[#EAF3FF] text-blue-700 border border-blue-200 text-[10px] font-bold px-2 py-0.5 rounded">Main HQ</span>}
                     </div>
-                    <h4 className="font-serif font-bold text-base text-[#1E3A2B]">{d.name_en}</h4>
-                    <p className="text-xs text-gray-600 flex items-center gap-1.5"><Phone className="w-3.5 h-3.5 text-[#C07A46]" /> {d.phone} ({d.contact_person})</p>
-                    <p className="text-xs text-gray-500 flex items-start gap-1.5"><MapPin className="w-3.5 h-3.5 text-[#C07A46] shrink-0" /> {d.address_en}</p>
+                    <h4 className="font-serif font-bold text-base text-[#0F172A]">{d.name_en}</h4>
+                    <p className="text-xs text-slate-600 flex items-center gap-1.5"><Phone className="w-3.5 h-3.5 text-blue-600" /> {d.phone} ({d.contact_person})</p>
+                    <p className="text-xs text-slate-500 flex items-start gap-1.5"><MapPin className="w-3.5 h-3.5 text-blue-600 shrink-0" /> {d.address_en}</p>
                   </div>
                 ))}
               </div>
@@ -1106,66 +1114,66 @@ export default function AdminDashboardPage() {
 
           {/* TAB 5: GENERAL SETTINGS */}
           {activeTab === 'general' && (
-            <div className="bg-white rounded-2xl p-6 border border-[#2E4F3E]/10 shadow-sm space-y-6 max-w-2xl">
-              <h2 className="font-serif text-xl font-bold text-[#1E3A2B] border-b pb-3">
+            <div className="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-6 max-w-2xl">
+              <h2 className="font-serif text-xl font-bold text-[#0F172A] border-b border-slate-100 pb-3">
                 Storefront & Contact Settings
               </h2>
               <form onSubmit={handleSaveSettings} className="space-y-4 text-xs">
                 <div>
-                  <label className="font-bold text-gray-700 block mb-1">Company Name</label>
+                  <label className="font-bold text-slate-700 block mb-1">Company Name</label>
                   <input
                     type="text"
                     value={generalSettings.company_name}
                     onChange={(e) => setGeneralSettings({ ...generalSettings, company_name: e.target.value })}
-                    className="w-full p-3 border rounded-xl font-medium focus:outline-none focus:border-[#C07A46]"
+                    className="w-full p-3 border border-slate-300 rounded-xl font-medium focus:outline-none focus:border-blue-600 text-slate-900"
                   />
                 </div>
 
                 <div>
-                  <label className="font-bold text-gray-700 block mb-1">Okara Factory & Address</label>
+                  <label className="font-bold text-slate-700 block mb-1">Okara Factory & Address</label>
                   <input
                     type="text"
                     value={generalSettings.company_address}
                     onChange={(e) => setGeneralSettings({ ...generalSettings, company_address: e.target.value })}
-                    className="w-full p-3 border rounded-xl font-medium focus:outline-none focus:border-[#C07A46]"
+                    className="w-full p-3 border border-slate-300 rounded-xl font-medium focus:outline-none focus:border-blue-600 text-slate-900"
                   />
                 </div>
 
                 <div className="grid grid-cols-2 gap-4">
                   <div>
-                    <label className="font-bold text-gray-700 block mb-1">Helpline Phone</label>
+                    <label className="font-bold text-slate-700 block mb-1">Helpline Phone</label>
                     <input
                       type="text"
                       value={generalSettings.company_phone}
                       onChange={(e) => setGeneralSettings({ ...generalSettings, company_phone: e.target.value })}
-                      className="w-full p-3 border rounded-xl font-medium focus:outline-none focus:border-[#C07A46]"
+                      className="w-full p-3 border border-slate-300 rounded-xl font-medium focus:outline-none focus:border-blue-600 text-slate-900"
                     />
                   </div>
 
                   <div>
-                    <label className="font-bold text-gray-700 block mb-1">WhatsApp Order Number</label>
+                    <label className="font-bold text-slate-700 block mb-1">WhatsApp Order Number</label>
                     <input
                       type="text"
                       value={generalSettings.whatsapp_number}
                       onChange={(e) => setGeneralSettings({ ...generalSettings, whatsapp_number: e.target.value })}
-                      className="w-full p-3 border rounded-xl font-medium focus:outline-none focus:border-[#C07A46]"
+                      className="w-full p-3 border border-slate-300 rounded-xl font-medium focus:outline-none focus:border-blue-600 text-slate-900"
                     />
                   </div>
                 </div>
 
                 <div>
-                  <label className="font-bold text-gray-700 block mb-1">Invoice Footer Note</label>
+                  <label className="font-bold text-slate-700 block mb-1">Invoice Footer Note</label>
                   <textarea
                     rows={3}
                     value={generalSettings.invoice_footer_notes}
                     onChange={(e) => setGeneralSettings({ ...generalSettings, invoice_footer_notes: e.target.value })}
-                    className="w-full p-3 border rounded-xl font-medium focus:outline-none focus:border-[#C07A46]"
+                    className="w-full p-3 border border-slate-300 rounded-xl font-medium focus:outline-none focus:border-blue-600 text-slate-900"
                   />
                 </div>
 
                 <button
                   type="submit"
-                  className="bg-[#C07A46] hover:bg-amber-600 text-white font-serif font-bold text-xs py-3 px-6 rounded-xl shadow cursor-pointer transition-colors"
+                  className="bg-blue-600 hover:bg-blue-700 text-white font-serif font-bold text-xs py-3 px-6 rounded-xl shadow cursor-pointer transition-colors"
                 >
                   Save All Settings
                 </button>
@@ -1179,32 +1187,32 @@ export default function AdminDashboardPage() {
       {/* CATEGORY MODAL */}
       {showCategoryModal && (
         <div className="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 flex items-center justify-center p-4">
-          <div className="bg-white rounded-3xl p-6 max-w-md w-full shadow-2xl space-y-4 border-2 border-[#C07A46]">
-            <h3 className="font-serif text-lg font-bold text-[#1E3A2B] border-b pb-2">
+          <div className="bg-white rounded-3xl p-6 max-w-md w-full shadow-2xl space-y-4 border border-slate-200">
+            <h3 className="font-serif text-lg font-bold text-[#0F172A] border-b border-slate-100 pb-2">
               {editingCategory ? 'Edit Category' : 'Create New Category'}
             </h3>
             <form onSubmit={handleSaveCategory} className="space-y-3 text-xs">
               <div>
-                <label className="font-bold text-gray-700 block mb-1">Category Name (English)</label>
+                <label className="font-bold text-slate-700 block mb-1">Category Name (English)</label>
                 <input
                   type="text"
                   required
                   placeholder="e.g. Carrier Oils"
                   value={categoryForm.name_en}
                   onChange={(e) => setCategoryForm({ ...categoryForm, name_en: e.target.value })}
-                  className="w-full p-2.5 border rounded-xl font-medium focus:outline-none focus:border-[#C07A46]"
+                  className="w-full p-2.5 border border-slate-300 rounded-xl font-medium focus:outline-none focus:border-blue-600 text-slate-900"
                 />
               </div>
 
               <div>
-                <label className="font-bold text-gray-700 block mb-1">Category Name (Urdu)</label>
+                <label className="font-bold text-slate-700 block mb-1">Category Name (Urdu)</label>
                 <input
                   type="text"
                   required
                   placeholder="e.g. کیریئر آئلز"
                   value={categoryForm.name_ur}
                   onChange={(e) => setCategoryForm({ ...categoryForm, name_ur: e.target.value })}
-                  className="w-full p-2.5 border rounded-xl font-medium focus:outline-none focus:border-[#C07A46]"
+                  className="w-full p-2.5 border border-slate-300 rounded-xl font-medium focus:outline-none focus:border-blue-600 text-slate-900"
                 />
               </div>
 
@@ -1214,17 +1222,17 @@ export default function AdminDashboardPage() {
                 onChange={(url) => setCategoryForm({ ...categoryForm, image_url: url })}
               />
 
-              <div className="flex justify-end gap-2 pt-3 border-t">
+              <div className="flex justify-end gap-2 pt-3 border-t border-slate-100">
                 <button
                   type="button"
                   onClick={() => setShowCategoryModal(false)}
-                  className="px-4 py-2 bg-gray-100 text-gray-700 rounded-xl font-bold cursor-pointer"
+                  className="px-4 py-2 bg-slate-100 text-slate-700 rounded-xl font-bold cursor-pointer hover:bg-slate-200 transition-colors"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
-                  className="px-5 py-2 bg-[#C07A46] text-white rounded-xl font-extrabold shadow cursor-pointer"
+                  className="px-5 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-xl font-extrabold shadow cursor-pointer transition-colors"
                 >
                   {editingCategory ? 'Update' : 'Create Category'}
                 </button>
@@ -1237,18 +1245,18 @@ export default function AdminDashboardPage() {
       {/* ADVANCED PRODUCT & MULTI-VARIANTS MODAL */}
       {showProductModal && (
         <div className="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 flex items-center justify-center p-4 overflow-y-auto">
-          <div className="bg-white rounded-3xl p-6 sm:p-8 max-w-3xl w-full max-h-[92vh] overflow-y-auto shadow-2xl space-y-6 border-2 border-[#C07A46] my-auto">
+          <div className="bg-white rounded-3xl p-6 sm:p-8 max-w-3xl w-full max-h-[92vh] overflow-y-auto shadow-2xl space-y-6 border border-slate-200 my-auto">
             
-            <div className="flex items-center justify-between border-b pb-3">
+            <div className="flex items-center justify-between border-b border-slate-100 pb-3">
               <div>
-                <h3 className="font-serif text-xl font-bold text-[#1E3A2B]">
+                <h3 className="font-serif text-xl font-bold text-[#0F172A]">
                   {editingProduct ? 'Edit Product Management' : 'Add New Product'}
                 </h3>
-                <p className="text-xs text-gray-500">Configure size/volume variants, prices, images, and botanical details</p>
+                <p className="text-xs text-slate-500">Configure size/volume variants, prices, images, and botanical details</p>
               </div>
               <button 
                 onClick={() => setShowProductModal(false)}
-                className="text-gray-400 hover:text-gray-700 text-lg font-bold p-1 cursor-pointer"
+                className="text-slate-400 hover:text-slate-700 text-lg font-bold p-1 cursor-pointer"
               >
                 ✕
               </button>
@@ -1257,29 +1265,29 @@ export default function AdminDashboardPage() {
             <form onSubmit={handleSaveProduct} className="space-y-6 text-xs">
               
               {/* SECTION 1: BASIC INFORMATION */}
-              <div className="space-y-3 bg-[#FAF6EF] p-4 rounded-2xl border border-[#C07A46]/20">
-                <h4 className="font-serif font-bold text-sm text-[#1E3A2B] flex items-center gap-1.5">
-                  <Tag className="w-4 h-4 text-[#C07A46]" /> Basic Product Details
+              <div className="space-y-3 bg-slate-50 p-4 rounded-2xl border border-slate-200">
+                <h4 className="font-serif font-bold text-sm text-[#0F172A] flex items-center gap-1.5">
+                  <Tag className="w-4 h-4 text-blue-600" /> Basic Product Details
                 </h4>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <div>
-                    <label className="font-bold text-gray-700 block mb-1">Product SKU</label>
+                    <label className="font-bold text-slate-700 block mb-1">Product SKU</label>
                     <input
                       type="text"
                       required
                       value={productForm.sku}
                       onChange={(e) => setProductForm({ ...productForm, sku: e.target.value })}
-                      className="w-full p-2.5 bg-white border rounded-xl font-medium focus:outline-none focus:border-[#C07A46]"
+                      className="w-full p-2.5 bg-white border border-slate-300 rounded-xl font-medium focus:outline-none focus:border-blue-600 text-slate-900"
                     />
                   </div>
 
                   <div>
-                    <label className="font-bold text-gray-700 block mb-1">Product Category</label>
+                    <label className="font-bold text-slate-700 block mb-1">Product Category</label>
                     <select
                       value={productForm.category_slug}
                       onChange={(e) => setProductForm({ ...productForm, category_slug: e.target.value })}
-                      className="w-full p-2.5 bg-white border rounded-xl font-medium focus:outline-none focus:border-[#C07A46]"
+                      className="w-full p-2.5 bg-white border border-slate-300 rounded-xl font-medium focus:outline-none focus:border-blue-600 text-slate-900"
                     >
                       {categories.map((c) => (
                         <option key={c.id} value={c.slug_en}>{c.name_en}</option>
@@ -1290,83 +1298,83 @@ export default function AdminDashboardPage() {
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <div>
-                    <label className="font-bold text-gray-700 block mb-1">Product Title (English)</label>
+                    <label className="font-bold text-slate-700 block mb-1">Product Title (English)</label>
                     <input
                       type="text"
                       required
                       placeholder="e.g. Afrin Pure Sweet Almond Oil"
                       value={productForm.name_en}
                       onChange={(e) => setProductForm({ ...productForm, name_en: e.target.value })}
-                      className="w-full p-2.5 bg-white border rounded-xl font-medium focus:outline-none focus:border-[#C07A46]"
+                      className="w-full p-2.5 bg-white border border-slate-300 rounded-xl font-medium focus:outline-none focus:border-blue-600 text-slate-900"
                     />
                   </div>
 
                   <div>
-                    <label className="font-bold text-gray-700 block mb-1">Product Title (Urdu)</label>
+                    <label className="font-bold text-slate-700 block mb-1">Product Title (Urdu)</label>
                     <input
                       type="text"
                       placeholder="e.g. آفرین خالص سویٹ بادام روغن"
                       value={productForm.name_ur}
                       onChange={(e) => setProductForm({ ...productForm, name_ur: e.target.value })}
-                      className="w-full p-2.5 bg-white border rounded-xl font-medium focus:outline-none focus:border-[#C07A46]"
+                      className="w-full p-2.5 bg-white border border-slate-300 rounded-xl font-medium focus:outline-none focus:border-blue-600 text-slate-900"
                     />
                   </div>
                 </div>
               </div>
 
               {/* SECTION 2: BADGES & WEBSITE DISPLAY TOGGLES */}
-              <div className="space-y-3 bg-[#FAF6EF] p-4 rounded-2xl border border-[#C07A46]/20">
-                <h4 className="font-serif font-bold text-sm text-[#1E3A2B] flex items-center gap-1.5">
-                  <Sparkles className="w-4 h-4 text-[#C07A46]" /> Website Display Badges & Highlights
+              <div className="space-y-3 bg-slate-50 p-4 rounded-2xl border border-slate-200">
+                <h4 className="font-serif font-bold text-sm text-[#0F172A] flex items-center gap-1.5">
+                  <Sparkles className="w-4 h-4 text-blue-600" /> Website Display Badges & Highlights
                 </h4>
 
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                  <label className="flex items-center gap-2 bg-white p-3 rounded-xl border border-gray-200 cursor-pointer hover:border-[#C07A46]">
+                  <label className="flex items-center gap-2 bg-white p-3 rounded-xl border border-slate-200 cursor-pointer hover:border-blue-600">
                     <input
                       type="checkbox"
                       checked={productForm.is_featured}
                       onChange={(e) => setProductForm({ ...productForm, is_featured: e.target.checked })}
-                      className="w-4 h-4 accent-[#C07A46]"
+                      className="w-4 h-4 accent-blue-600"
                     />
-                    <span className="font-bold text-gray-800 flex items-center gap-1">
-                      <Star className="w-3.5 h-3.5 text-amber-500" /> Featured Product
+                    <span className="font-bold text-slate-800 flex items-center gap-1">
+                      <Star className="w-3.5 h-3.5 text-blue-500" /> Featured Product
                     </span>
                   </label>
 
-                  <label className="flex items-center gap-2 bg-white p-3 rounded-xl border border-gray-200 cursor-pointer hover:border-[#C07A46]">
+                  <label className="flex items-center gap-2 bg-white p-3 rounded-xl border border-slate-200 cursor-pointer hover:border-blue-600">
                     <input
                       type="checkbox"
                       checked={productForm.is_bestseller}
                       onChange={(e) => setProductForm({ ...productForm, is_bestseller: e.target.checked })}
-                      className="w-4 h-4 accent-[#C07A46]"
+                      className="w-4 h-4 accent-blue-600"
                     />
-                    <span className="font-bold text-gray-800 flex items-center gap-1">
+                    <span className="font-bold text-slate-800 flex items-center gap-1">
                       <Flame className="w-3.5 h-3.5 text-rose-500" /> Best Seller
                     </span>
                   </label>
 
-                  <label className="flex items-center gap-2 bg-white p-3 rounded-xl border border-gray-200 cursor-pointer hover:border-[#C07A46]">
+                  <label className="flex items-center gap-2 bg-white p-3 rounded-xl border border-slate-200 cursor-pointer hover:border-blue-600">
                     <input
                       type="checkbox"
                       checked={productForm.is_new_arrival}
                       onChange={(e) => setProductForm({ ...productForm, is_new_arrival: e.target.checked })}
-                      className="w-4 h-4 accent-[#C07A46]"
+                      className="w-4 h-4 accent-blue-600"
                     />
-                    <span className="font-bold text-gray-800 flex items-center gap-1">
-                      <Sparkles className="w-3.5 h-3.5 text-blue-500" /> New Arrival
+                    <span className="font-bold text-slate-800 flex items-center gap-1">
+                      <Sparkles className="w-3.5 h-3.5 text-sky-500" /> New Arrival
                     </span>
                   </label>
                 </div>
               </div>
 
               {/* SECTION 3: MULTI-VARIANTS (SIZE / VOLUME) */}
-              <div className="space-y-3 bg-[#FAF6EF] p-4 rounded-2xl border border-[#C07A46]/20">
-                <div className="flex flex-wrap items-center justify-between gap-2 border-b pb-2">
+              <div className="space-y-3 bg-slate-50 p-4 rounded-2xl border border-slate-200">
+                <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 pb-2">
                   <div>
-                    <h4 className="font-serif font-bold text-sm text-[#1E3A2B] flex items-center gap-1.5">
-                      <Layers className="w-4 h-4 text-[#C07A46]" /> Size / Volume Variants ({productForm.variants?.length || 0})
+                    <h4 className="font-serif font-bold text-sm text-[#0F172A] flex items-center gap-1.5">
+                      <Layers className="w-4 h-4 text-blue-600" /> Size / Volume Variants ({productForm.variants?.length || 0})
                     </h4>
-                    <p className="text-[11px] text-gray-500">Configure prices, sale prices, SKUs, and stock for each size</p>
+                    <p className="text-[11px] text-slate-500">Configure prices, sale prices, SKUs, and stock for each size</p>
                   </div>
 
                   {/* Add Variant Quick Preset Buttons */}
@@ -1376,7 +1384,7 @@ export default function AdminDashboardPage() {
                         key={sz}
                         type="button"
                         onClick={() => handleAddVariant(sz)}
-                        className="bg-white hover:bg-[#1E3A2B] hover:text-white text-[#1E3A2B] border border-[#C07A46]/40 px-2.5 py-1 rounded-lg font-bold text-[10px] transition-colors cursor-pointer"
+                        className="bg-white hover:bg-blue-600 hover:text-white text-[#0F172A] border border-blue-200 px-2.5 py-1 rounded-lg font-bold text-[10px] transition-colors cursor-pointer"
                       >
                         + {sz}
                       </button>
@@ -1386,12 +1394,12 @@ export default function AdminDashboardPage() {
 
                 {/* Variants List Table / Cards */}
                 {(!productForm.variants || productForm.variants.length === 0) ? (
-                  <div className="bg-white p-4 rounded-xl text-center border text-gray-500 space-y-2">
+                  <div className="bg-white p-4 rounded-xl text-center border border-slate-200 text-slate-500 space-y-2">
                     <p>No size variants added yet.</p>
                     <button
                       type="button"
                       onClick={() => handleAddVariant('100ml')}
-                      className="bg-[#C07A46] text-white px-3 py-1.5 rounded-lg text-xs font-bold"
+                      className="bg-blue-600 text-white px-3 py-1.5 rounded-lg text-xs font-bold hover:bg-blue-700"
                     >
                       + Add Default 100ml Variant
                     </button>
@@ -1399,63 +1407,63 @@ export default function AdminDashboardPage() {
                 ) : (
                   <div className="space-y-2.5">
                     {productForm.variants.map((v, idx) => (
-                      <div key={idx} className="bg-white p-3 rounded-xl border border-gray-200 shadow-sm space-y-2">
+                      <div key={idx} className="bg-white p-3 rounded-xl border border-slate-200 shadow-sm space-y-2">
                         <div className="grid grid-cols-2 sm:grid-cols-6 gap-2 items-center">
                           
                           {/* Size */}
                           <div>
-                            <label className="text-[10px] font-bold text-gray-500 block">Size / Vol</label>
+                            <label className="text-[10px] font-bold text-slate-500 block">Size / Vol</label>
                             <input
                               type="text"
                               required
                               value={v.size}
                               onChange={(e) => handleUpdateVariant(idx, { size: e.target.value })}
-                              className="w-full p-1.5 border rounded-lg font-bold text-xs focus:outline-none focus:border-[#C07A46]"
+                              className="w-full p-1.5 border border-slate-300 rounded-lg font-bold text-xs focus:outline-none focus:border-blue-600 text-slate-900"
                             />
                           </div>
 
                           {/* Regular Price */}
                           <div>
-                            <label className="text-[10px] font-bold text-gray-500 block">Regular Price (PKR)</label>
+                            <label className="text-[10px] font-bold text-slate-500 block">Regular Price (PKR)</label>
                             <input
                               type="number"
                               required
                               value={v.price}
                               onChange={(e) => handleUpdateVariant(idx, { price: Number(e.target.value) })}
-                              className="w-full p-1.5 border rounded-lg font-medium text-xs focus:outline-none focus:border-[#C07A46]"
+                              className="w-full p-1.5 border border-slate-300 rounded-lg font-medium text-xs focus:outline-none focus:border-blue-600 text-slate-900"
                             />
                           </div>
 
                           {/* Sale Price */}
                           <div>
-                            <label className="text-[10px] font-bold text-gray-500 block">Sale Price (PKR)</label>
+                            <label className="text-[10px] font-bold text-slate-500 block">Sale Price (PKR)</label>
                             <input
                               type="number"
                               value={v.sale_price || ''}
                               onChange={(e) => handleUpdateVariant(idx, { sale_price: e.target.value ? Number(e.target.value) : null })}
-                              className="w-full p-1.5 border rounded-lg font-medium text-xs focus:outline-none focus:border-[#C07A46]"
+                              className="w-full p-1.5 border border-slate-300 rounded-lg font-medium text-xs focus:outline-none focus:border-blue-600 text-slate-900"
                             />
                           </div>
 
                           {/* Variant SKU */}
                           <div>
-                            <label className="text-[10px] font-bold text-gray-500 block">Variant SKU</label>
+                            <label className="text-[10px] font-bold text-slate-500 block">Variant SKU</label>
                             <input
                               type="text"
                               value={v.sku || ''}
                               onChange={(e) => handleUpdateVariant(idx, { sku: e.target.value })}
-                              className="w-full p-1.5 border rounded-lg font-mono text-xs focus:outline-none focus:border-[#C07A46]"
+                              className="w-full p-1.5 border border-slate-300 rounded-lg font-mono text-xs focus:outline-none focus:border-blue-600 text-slate-900"
                             />
                           </div>
 
                           {/* Stock Qty */}
                           <div>
-                            <label className="text-[10px] font-bold text-gray-500 block">Stock Qty</label>
+                            <label className="text-[10px] font-bold text-slate-500 block">Stock Qty</label>
                             <input
                               type="number"
                               value={v.stock_quantity}
                               onChange={(e) => handleUpdateVariant(idx, { stock_quantity: Number(e.target.value) })}
-                              className="w-full p-1.5 border rounded-lg font-medium text-xs focus:outline-none focus:border-[#C07A46]"
+                              className="w-full p-1.5 border border-slate-300 rounded-lg font-medium text-xs focus:outline-none focus:border-blue-600 text-slate-900"
                             />
                           </div>
 
@@ -1464,7 +1472,7 @@ export default function AdminDashboardPage() {
                             <select
                               value={v.status}
                               onChange={(e) => handleUpdateVariant(idx, { status: e.target.value as any })}
-                              className="flex-1 p-1.5 border rounded-lg font-bold text-[10px] focus:outline-none focus:border-[#C07A46]"
+                              className="flex-1 p-1.5 border border-slate-300 rounded-lg font-bold text-[10px] focus:outline-none focus:border-blue-600 text-slate-900"
                             >
                               <option value="in_stock">In Stock</option>
                               <option value="out_of_stock">Out of Stock</option>
@@ -1488,9 +1496,9 @@ export default function AdminDashboardPage() {
               </div>
 
               {/* SECTION 4: MULTIPLE PRODUCT IMAGES GALLERY */}
-              <div className="space-y-3 bg-[#FAF6EF] p-4 rounded-2xl border border-[#C07A46]/20">
-                <h4 className="font-serif font-bold text-sm text-[#1E3A2B] flex items-center gap-1.5">
-                  <ImageIcon className="w-4 h-4 text-[#C07A46]" /> Product Image Gallery
+              <div className="space-y-3 bg-slate-50 p-4 rounded-2xl border border-slate-200">
+                <h4 className="font-serif font-bold text-sm text-[#0F172A] flex items-center gap-1.5">
+                  <ImageIcon className="w-4 h-4 text-blue-600" /> Product Image Gallery
                 </h4>
 
                 <ImageUploader
@@ -1502,7 +1510,7 @@ export default function AdminDashboardPage() {
                 {/* Display Current Images */}
                 <div className="flex flex-wrap gap-3 pt-2">
                   {(productForm.images || []).map((imgUrl, i) => (
-                    <div key={i} className="relative w-20 h-20 rounded-xl overflow-hidden border-2 border-[#C07A46]/40 shadow-sm group">
+                    <div key={i} className="relative w-20 h-20 rounded-xl overflow-hidden border-2 border-blue-200 shadow-sm group">
                       <img src={imgUrl} alt={`Product ${i}`} className="w-full h-full object-cover" />
                       <button
                         type="button"
@@ -1518,81 +1526,81 @@ export default function AdminDashboardPage() {
               </div>
 
               {/* SECTION 5: BOTANICAL DETAILS (BENEFITS, USAGE, INGREDIENTS) */}
-              <div className="space-y-3 bg-[#FAF6EF] p-4 rounded-2xl border border-[#C07A46]/20">
-                <h4 className="font-serif font-bold text-sm text-[#1E3A2B] flex items-center gap-1.5">
-                  <ShieldCheck className="w-4 h-4 text-[#C07A46]" /> Botanical Details, Benefits & Instructions
+              <div className="space-y-3 bg-slate-50 p-4 rounded-2xl border border-slate-200">
+                <h4 className="font-serif font-bold text-sm text-[#0F172A] flex items-center gap-1.5">
+                  <ShieldCheck className="w-4 h-4 text-blue-600" /> Botanical Details, Benefits & Instructions
                 </h4>
 
                 <div>
-                  <label className="font-bold text-gray-700 block mb-1">Short Description (English)</label>
+                  <label className="font-bold text-slate-700 block mb-1">Short Description (English)</label>
                   <input
                     type="text"
                     placeholder="Brief 1-line product highlight"
                     value={productForm.short_description_en}
                     onChange={(e) => setProductForm({ ...productForm, short_description_en: e.target.value })}
-                    className="w-full p-2.5 bg-white border rounded-xl font-medium focus:outline-none focus:border-[#C07A46]"
+                    className="w-full p-2.5 bg-white border border-slate-300 rounded-xl font-medium focus:outline-none focus:border-blue-600 text-slate-900"
                   />
                 </div>
 
                 <div>
-                  <label className="font-bold text-gray-700 block mb-1">Full Description</label>
+                  <label className="font-bold text-slate-700 block mb-1">Full Description</label>
                   <textarea
                     rows={3}
                     placeholder="Full product story and manufactory details"
                     value={productForm.full_description_en}
                     onChange={(e) => setProductForm({ ...productForm, full_description_en: e.target.value })}
-                    className="w-full p-2.5 bg-white border rounded-xl font-medium focus:outline-none focus:border-[#C07A46]"
+                    className="w-full p-2.5 bg-white border border-slate-300 rounded-xl font-medium focus:outline-none focus:border-blue-600 text-slate-900"
                   />
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                   <div>
-                    <label className="font-bold text-gray-700 block mb-1">Product Benefits</label>
+                    <label className="font-bold text-slate-700 block mb-1">Product Benefits</label>
                     <textarea
                       rows={2}
                       placeholder="e.g. Deep hair nourishment..."
                       value={productForm.benefits_en}
                       onChange={(e) => setProductForm({ ...productForm, benefits_en: e.target.value })}
-                      className="w-full p-2 bg-white border rounded-xl font-medium focus:outline-none focus:border-[#C07A46]"
+                      className="w-full p-2 bg-white border border-slate-300 rounded-xl font-medium focus:outline-none focus:border-blue-600 text-slate-900"
                     />
                   </div>
 
                   <div>
-                    <label className="font-bold text-gray-700 block mb-1">Usage Instructions</label>
+                    <label className="font-bold text-slate-700 block mb-1">Usage Instructions</label>
                     <textarea
                       rows={2}
                       placeholder="e.g. Apply 4-5 drops on scalp..."
                       value={productForm.usage_instructions_en}
                       onChange={(e) => setProductForm({ ...productForm, usage_instructions_en: e.target.value })}
-                      className="w-full p-2 bg-white border rounded-xl font-medium focus:outline-none focus:border-[#C07A46]"
+                      className="w-full p-2 bg-white border border-slate-300 rounded-xl font-medium focus:outline-none focus:border-blue-600 text-slate-900"
                     />
                   </div>
 
                   <div>
-                    <label className="font-bold text-gray-700 block mb-1">Ingredients</label>
+                    <label className="font-bold text-slate-700 block mb-1">Ingredients</label>
                     <textarea
                       rows={2}
                       placeholder="e.g. 100% Pure Sweet Almond Oil"
                       value={productForm.ingredients_en}
                       onChange={(e) => setProductForm({ ...productForm, ingredients_en: e.target.value })}
-                      className="w-full p-2 bg-white border rounded-xl font-medium focus:outline-none focus:border-[#C07A46]"
+                      className="w-full p-2 bg-white border border-slate-300 rounded-xl font-medium focus:outline-none focus:border-blue-600 text-slate-900"
                     />
                   </div>
                 </div>
               </div>
 
               {/* MODAL ACTIONS */}
-              <div className="flex justify-end gap-3 pt-4 border-t">
+              <div className="flex justify-end gap-3 pt-4 border-t border-slate-200">
                 <button
                   type="button"
                   onClick={() => setShowProductModal(false)}
-                  className="px-5 py-2.5 bg-gray-100 hover:bg-gray-200 text-gray-700 rounded-xl font-bold cursor-pointer"
+                  className="px-5 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-xl font-bold cursor-pointer transition-colors"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
-                  className="px-6 py-2.5 bg-[#C07A46] hover:bg-amber-600 text-white rounded-xl font-extrabold shadow cursor-pointer transition-colors"
+                  className="px-6 py-2.5 bg-blue-600 hover:bg-blue-700 text-white rounded-xl font-extrabold shadow cursor-pointer transition-colors"
                 >
                   {editingProduct ? 'Save Changes' : 'Create Product'}
                 </button>

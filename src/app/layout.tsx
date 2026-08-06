@@ -7,7 +7,7 @@ import { LayoutWrapper } from '@/components/layout/LayoutWrapper';
 
 export const metadata: Metadata = {
   title: 'Afrin Organic Oils | 100% Pure Cold-Pressed Oils (SMC-Pvt Ltd)',
-  description: '100% Pure Cold-Pressed Sweet Almond Oil, Extra Virgin Coconut Oil, Miracle Black Seed Oil, Rose Water Spray & Pure Aloe Vera Gel. Small-batch organic manufacturing in Okara, Pakistan.',
+  description: '100% Pure Cold-Pressed Sweet Almond Oil, Extra Virgin Coconut Oil, Miracle Black Seed Oil, Rose Water Spray & Pure Aloe Vera Gel. Small-batch organic manufacturing in Pakistan.',
   keywords: ['Afrin Organic Oils', 'Afrin Pakistan', 'Cold Pressed Oils Pakistan', 'Organic Hair Oils', 'Sweet Almond Oil', 'Extra Virgin Coconut Oil', 'Black Seed Oil', 'Okara Cantt'],
   icons: {
     icon: '/afrin-logo.svg',
@@ -39,7 +39,7 @@ export default function RootLayout({
         />
         <link rel="icon" href="/afrin-logo.svg" type="image/svg+xml" />
       </head>
-      <body className="bg-[#FAF6EF] text-[#1A201C] min-h-screen flex flex-col antialiased selection:bg-[#C07A46] selection:text-white notranslate" translate="no">
+      <body className="bg-[#F8FAFC] text-[#0F172A] min-h-screen flex flex-col antialiased selection:bg-blue-600 selection:text-white notranslate" translate="no">
         <LocaleProvider>
           <CartProvider>
             <WishlistProvider>

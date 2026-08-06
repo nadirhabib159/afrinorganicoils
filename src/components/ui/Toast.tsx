@@ -30,14 +30,14 @@ export const Toast: React.FC<ToastProps> = ({
   return (
     <div className="fixed bottom-6 right-6 z-50 flex items-center gap-3 px-4 py-3 rounded-2xl shadow-2xl border-2 transition-all transform animate-bounce-short notranslate"
       style={{
-        backgroundColor: isSuccess ? '#244f17' : '#991b1b',
-        borderColor: isSuccess ? '#e1ad24' : '#fca5a5',
+        backgroundColor: isSuccess ? '#0F172A' : '#991b1b',
+        borderColor: isSuccess ? '#2563EB' : '#fca5a5',
         color: '#ffffff'
       }}
       translate="no"
     >
       {isSuccess ? (
-        <CheckCircle2 className="w-5 h-5 text-amber-300 shrink-0" />
+        <CheckCircle2 className="w-5 h-5 text-blue-400 shrink-0" />
       ) : (
         <AlertCircle className="w-5 h-5 text-rose-300 shrink-0" />
       )}

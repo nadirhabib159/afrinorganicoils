@@ -39,7 +39,7 @@ export const ConfirmModal: React.FC<ConfirmModalProps> = ({
 
   return (
     <div className="fixed inset-0 bg-black/70 backdrop-blur-sm z-50 flex items-center justify-center p-4 notranslate" translate="no">
-      <div className="bg-white rounded-3xl p-6 max-w-sm w-full space-y-4 shadow-2xl border-4 border-[#C07A46] text-gray-900 font-sans text-xs">
+      <div className="bg-white rounded-3xl p-6 max-w-sm w-full space-y-4 shadow-2xl border border-slate-200 text-slate-900 font-sans text-xs">
         
         <div className="flex items-center gap-3">
           <div className="w-10 h-10 rounded-full bg-rose-100 text-rose-700 flex items-center justify-center shrink-0">

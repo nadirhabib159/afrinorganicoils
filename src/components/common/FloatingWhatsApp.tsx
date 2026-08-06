@@ -16,7 +16,7 @@ export function FloatingWhatsApp() {
       rel="noopener noreferrer"
       className="fixed bottom-6 left-6 z-50 bg-[#25D366] hover:bg-[#20bd5a] text-white p-3.5 sm:p-4 rounded-full shadow-2xl flex items-center justify-center transition-all transform hover:scale-110 group cursor-pointer border-2 border-white notranslate"
       translate="no"
-      title="Chat with Afrin Organic Oils Okara Helpline on WhatsApp (0307-7771368)"
+      title="Chat with Afrin Organic Oils Wholesale Helpline on WhatsApp (0307-7771368)"
       aria-label="Chat on WhatsApp"
     >
       <MessageCircle className="w-7 h-7 sm:w-8 h-8 fill-current" />
