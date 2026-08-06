@@ -76,16 +76,18 @@ export const Hero: React.FC = () => {
         </div>
 
         {/* Right Column: Visual Product Showcase */}
-        <div className="relative flex justify-center hidden sm:flex">
-          <div className="relative w-full max-w-md aspect-square bg-gradient-to-tr from-[#E8F2FF] to-[#F8FAFC] rounded-3xl p-6 border border-[#E5EAF2] shadow-xl flex items-center justify-center">
+        <div className="relative flex justify-center w-full mt-4 lg:mt-0">
+          <div className="relative w-full max-w-sm sm:max-w-md aspect-square bg-gradient-to-tr from-[#E8F2FF] to-[#F8FAFC] rounded-3xl p-4 sm:p-6 border border-[#E5EAF2] shadow-xl flex items-center justify-center">
             <img
               src="/afrin-home-store.jpg"
               alt="Afrin Organic Oils Physical Store & Manufactory"
+              fetchPriority="high"
+              decoding="async"
               className="w-full h-full object-cover rounded-2xl shadow-lg transform hover:scale-105 transition-transform duration-500"
             />
-            <div className="absolute -bottom-4 -left-4 bg-gradient-to-r from-[#4F86F7] to-[#3B82F6] text-white p-3.5 rounded-2xl shadow-xl font-serif font-black text-center border-2 border-white">
-              <span className="block text-xl leading-none font-bold">100% PURE</span>
-              <span className="text-[9px] tracking-widest uppercase text-blue-100">Botanical Manufactory</span>
+            <div className="absolute -bottom-3 -left-2 sm:-bottom-4 sm:-left-4 bg-gradient-to-r from-[#4F86F7] to-[#3B82F6] text-white p-2.5 sm:p-3.5 rounded-2xl shadow-xl font-serif font-black text-center border-2 border-white">
+              <span className="block text-base sm:text-xl leading-none font-bold">100% PURE</span>
+              <span className="text-[8px] sm:text-[9px] tracking-widest uppercase text-blue-100">Botanical Manufactory</span>
             </div>
           </div>
         </div>

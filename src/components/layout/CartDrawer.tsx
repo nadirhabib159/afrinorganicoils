@@ -73,8 +73,8 @@ export const CartDrawer: React.FC = () => {
                           {name}
                         </h4>
                         <button
-                          onClick={() => removeFromCart(item.product_id)}
-                          className="text-rose-500 hover:text-rose-700 p-1"
+                          onClick={() => removeFromCart(item.id)}
+                          className="text-rose-500 hover:text-rose-700 p-1 cursor-pointer transition-colors"
                         >
                           <Trash2 className="w-4 h-4" />
                         </button>
@@ -83,15 +83,15 @@ export const CartDrawer: React.FC = () => {
                       <div className="flex justify-between items-center mt-2">
                         <div className="flex items-center gap-1 bg-white border border-[#E5EAF2] rounded-lg px-1">
                           <button
-                            onClick={() => updateQuantity(item.product_id, item.quantity - 1)}
-                            className="p-1 text-slate-600 hover:text-black"
+                            onClick={() => updateQuantity(item.id, item.quantity - 1)}
+                            className="p-1 text-slate-600 hover:text-black cursor-pointer"
                           >
                             <Minus className="w-3 h-3" />
                           </button>
                           <span className="text-xs font-bold px-2 text-[#0F172A]">{item.quantity}</span>
                           <button
-                            onClick={() => updateQuantity(item.product_id, item.quantity + 1)}
-                            className="p-1 text-slate-600 hover:text-black"
+                            onClick={() => updateQuantity(item.id, item.quantity + 1)}
+                            className="p-1 text-slate-600 hover:text-black cursor-pointer"
                           >
                             <Plus className="w-3 h-3" />
                           </button>

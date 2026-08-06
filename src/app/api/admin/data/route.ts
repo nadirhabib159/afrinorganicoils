@@ -8,42 +8,77 @@ export async function GET() {
   try {
     const db = supabaseAdmin || supabase;
 
-    let ordersData: any[] = [];
-    let productsData: any[] = [];
-    let categoriesData: any[] = [];
-    let distributorsData: any[] = [];
-    let contactsData: any[] = [];
-    let settingsData: any[] = [];
+    // Helper functions for 100% type-safe parallel execution
+    const fetchOrders = async () => {
+      try {
+        const { data } = await db.from('orders').select('*').order('created_at', { ascending: false });
+        return data || [];
+      } catch (e) {
+        return [];
+      }
+    };
 
-    try {
-      const res = await db.from('orders').select('*').order('created_at', { ascending: false });
-      if (res.data) ordersData = res.data;
-    } catch (e) {}
+    const fetchProducts = async () => {
+      try {
+        const { data } = await db.from('products').select('*').order('created_at', { ascending: false });
+        return data || [];
+      } catch (e) {
+        return [];
+      }
+    };
 
-    try {
-      const res = await db.from('products').select('*').order('created_at', { ascending: false });
-      if (res.data) productsData = res.data;
-    } catch (e) {}
+    const fetchCategories = async () => {
+      try {
+        const { data } = await db.from('categories').select('*').order('display_order', { ascending: true });
+        return data || [];
+      } catch (e) {
+        return [];
+      }
+    };
 
-    try {
-      const res = await db.from('categories').select('*').order('display_order', { ascending: true });
-      if (res.data) categoriesData = res.data;
-    } catch (e) {}
+    const fetchDistributors = async () => {
+      try {
+        const { data } = await db.from('distributors').select('*').order('display_order', { ascending: true });
+        return data || [];
+      } catch (e) {
+        return [];
+      }
+    };
 
-    try {
-      const res = await db.from('distributors').select('*').order('display_order', { ascending: true });
-      if (res.data) distributorsData = res.data;
-    } catch (e) {}
+    const fetchContacts = async () => {
+      try {
+        const { data } = await db.from('contact_submissions').select('*').order('created_at', { ascending: false });
+        return data || [];
+      } catch (e) {
+        return [];
+      }
+    };
 
-    try {
-      const res = await db.from('contact_submissions').select('*').order('created_at', { ascending: false });
-      if (res.data) contactsData = res.data;
-    } catch (e) {}
+    const fetchSettings = async () => {
+      try {
+        const { data } = await db.from('admin_settings').select('*');
+        return data || [];
+      } catch (e) {
+        return [];
+      }
+    };
 
-    try {
-      const res = await db.from('admin_settings').select('*');
-      if (res.data) settingsData = res.data;
-    } catch (e) {}
+    // Run all 6 queries in parallel to eliminate waterfall latency
+    const [
+      ordersData,
+      productsData,
+      categoriesData,
+      distributorsData,
+      contactsData,
+      settingsData
+    ] = await Promise.all([
+      fetchOrders(),
+      fetchProducts(),
+      fetchCategories(),
+      fetchDistributors(),
+      fetchContacts(),
+      fetchSettings()
+    ]);
 
     return NextResponse.json({
       success: true,

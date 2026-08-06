@@ -1,7 +1,8 @@
+import { cache } from 'react';
 import { supabaseAdmin, supabase } from '@/lib/supabase';
 import { Product, Category, Practitioner, FAQ, BlogPost, Book } from '@/types/database';
 
-export async function getCategories(): Promise<Category[]> {
+export const getCategories = cache(async (): Promise<Category[]> => {
   try {
     const { data, error } = await supabaseAdmin
       .from('categories')
@@ -18,15 +19,15 @@ export async function getCategories(): Promise<Category[]> {
     console.error('Error fetching categories:', e);
     return [];
   }
-}
+});
 
-export async function getProducts(options?: {
+export const getProducts = cache(async (options?: {
   categorySlug?: string;
   isFeatured?: boolean;
   isBestSeller?: boolean;
   limit?: number;
   search?: string;
-}): Promise<Product[]> {
+}): Promise<Product[]> => {
   try {
     let query = supabaseAdmin
       .from('products')
@@ -67,9 +68,9 @@ export async function getProducts(options?: {
     console.error('Error fetching products:', e);
     return [];
   }
-}
+});
 
-export async function getProductBySlug(slug: string): Promise<Product | null> {
+export const getProductBySlug = cache(async (slug: string): Promise<Product | null> => {
   try {
     const decoded = decodeURIComponent(slug).toLowerCase();
     const { data } = await supabaseAdmin
@@ -90,9 +91,9 @@ export async function getProductBySlug(slug: string): Promise<Product | null> {
     console.error('Error fetching product by slug:', e);
     return null;
   }
-}
+});
 
-export async function getBooks(): Promise<Book[]> {
+export const getBooks = cache(async (): Promise<Book[]> => {
   try {
     const { data, error } = await supabaseAdmin
       .from('books')
@@ -109,9 +110,9 @@ export async function getBooks(): Promise<Book[]> {
     console.error('Error fetching books:', e);
     return [];
   }
-}
+});
 
-export async function getPractitioners(): Promise<Practitioner[]> {
+export const getPractitioners = cache(async (): Promise<Practitioner[]> => {
   try {
     const { data, error } = await supabaseAdmin
       .from('practitioners')
@@ -128,9 +129,9 @@ export async function getPractitioners(): Promise<Practitioner[]> {
     console.error('Error fetching practitioners:', e);
     return [];
   }
-}
+});
 
-export async function getFAQs(): Promise<FAQ[]> {
+export const getFAQs = cache(async (): Promise<FAQ[]> => {
   try {
     const { data, error } = await supabaseAdmin
       .from('faqs')
@@ -147,4 +148,4 @@ export async function getFAQs(): Promise<FAQ[]> {
     console.error('Error fetching FAQs:', e);
     return [];
   }
-}
+});

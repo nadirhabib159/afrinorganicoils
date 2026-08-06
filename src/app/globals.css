@@ -73,13 +73,22 @@ body {
   scrollbar-width: none;
 }
 
-/* Smooth Fast Infinite Continuous Marquee Animation */
+/* Smooth Fast Infinite Continuous Marquee Animations */
 @keyframes marqueeGlider {
   0% {
     transform: translateX(0%);
   }
   100% {
     transform: translateX(-50%);
+  }
+}
+
+@keyframes marqueeLeftToRight {
+  0% {
+    transform: translateX(-50%);
+  }
+  100% {
+    transform: translateX(0%);
   }
 }
 
@@ -95,10 +104,18 @@ body {
   animation: marqueeGlider 12s linear infinite;
 }
 
+.animate-marquee-ltr {
+  display: flex;
+  width: max-content;
+  animation: marqueeLeftToRight 18s linear infinite;
+}
+
 .animate-marquee-continuous:hover,
 .animate-marquee-continuous:focus-within,
 .animate-marquee-fast:hover,
-.animate-marquee-fast:focus-within {
+.animate-marquee-fast:focus-within,
+.animate-marquee-ltr:hover,
+.animate-marquee-ltr:focus-within {
   animation-play-state: paused;
 }
 

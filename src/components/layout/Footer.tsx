@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { useLocale } from '@/context/LocaleContext';
 import { MapPin, Phone, Mail, ArrowUp, ShieldCheck, ExternalLink, Globe } from 'lucide-react';
 import { supabase } from '@/lib/supabase';
+import { fetchCategoriesClient } from '@/lib/categoriesClient';
 
 const DEFAULT_FOOTER_CATEGORIES = [
   { id: '1', name_en: 'Essential Oils', slug: 'essential-oils' },
@@ -25,29 +26,11 @@ export function Footer() {
   const [categories, setCategories] = useState<any[]>(DEFAULT_FOOTER_CATEGORIES);
 
   useEffect(() => {
-    const fetchCategories = async () => {
-      try {
-        const { data, error } = await supabase
-          .from('categories')
-          .select('*')
-          .order('display_order', { ascending: true });
-
-        if (!error && data && data.length > 0) {
-          setCategories(data);
-          return;
-        }
-
-        const res = await fetch('/api/admin/data', { cache: 'no-store' });
-        const apiData = await res.json();
-        if (apiData.success && apiData.categories && apiData.categories.length > 0) {
-          setCategories(apiData.categories);
-        }
-      } catch (e) {
-        // Fallback to default real categories
+    fetchCategoriesClient().then(data => {
+      if (data && data.length > 0) {
+        setCategories(data);
       }
-    };
-
-    fetchCategories();
+    });
   }, []);
 
   const displayCategories = categories && categories.length > 0 ? categories : DEFAULT_FOOTER_CATEGORIES;

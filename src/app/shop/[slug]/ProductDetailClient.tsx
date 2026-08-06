@@ -130,7 +130,7 @@ export const ProductDetailClient: React.FC<ProductDetailClientProps> = ({ produc
                     selectedImage === imgUrl ? 'border-[#3B82F6] scale-105 shadow-xs' : 'border-[#E5EAF2] opacity-70 hover:opacity-100'
                   }`}
                 >
-                  <img src={imgUrl} alt="" className="w-full h-full object-cover" />
+                  <img src={imgUrl} alt="" loading="lazy" decoding="async" className="w-full h-full object-cover" />
                 </button>
               ))}
             </div>

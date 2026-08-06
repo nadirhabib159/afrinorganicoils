@@ -6,6 +6,7 @@ import { CartProvider } from '@/context/CartContext';
 import { SettingsProvider } from '@/context/SettingsContext';
 import { Header } from '@/components/layout/Header';
 import { Footer } from '@/components/layout/Footer';
+import { CartDrawer } from '@/components/layout/CartDrawer';
 import { FloatingWhatsApp } from '@/components/common/FloatingWhatsApp';
 import { usePathname } from 'next/navigation';
 
@@ -22,6 +23,7 @@ export function LayoutWrapper({ children }: { children: React.ReactNode }) {
             <main className="flex-1">{children}</main>
             {!isAdmin && <Footer />}
             {!isAdmin && <FloatingWhatsApp />}
+            {!isAdmin && <CartDrawer />}
           </div>
         </CartProvider>
       </SettingsProvider>
