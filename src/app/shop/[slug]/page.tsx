@@ -2,8 +2,8 @@ import { getProductBySlug, getProducts } from '@/lib/db';
 import { ProductDetailClient } from './ProductDetailClient';
 import { notFound } from 'next/navigation';
 
-// Enable Incremental Static Regeneration (ISR) for instant 0ms Product page opens
-export const revalidate = 60;
+// 5-Minute ISR revalidation optimized for Vercel Free Plan
+export const revalidate = 300;
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;

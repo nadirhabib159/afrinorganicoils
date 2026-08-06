@@ -1,14 +1,10 @@
-'use client';
-
 import React from 'react';
 import Link from 'next/link';
-import { useLocale } from '@/context/LocaleContext';
 import { ShieldCheck, Factory, Leaf, Building2, ExternalLink, MapPin, CheckCircle2 } from 'lucide-react';
 
-export default function AboutPage() {
-  const { locale } = useLocale();
-  const isUrdu = locale === 'ur';
+export const revalidate = 86400;
 
+export default function AboutPage() {
   return (
     <div className="bg-[#F8FAFC] min-h-screen font-sans pb-16 notranslate" translate="no">
       
@@ -20,7 +16,7 @@ export default function AboutPage() {
             BOTANICAL MANUFACTORY & REGISTERED CORPORATE HISTORY
           </span>
           <h1 className="text-3xl sm:text-5xl font-serif font-extrabold text-[#0F172A] tracking-tight">
-            {isUrdu ? 'آفرین آرگینک آئلز - ہماری کہانی اور مقصد' : 'About AFRIN ORGANIC OILS (SMC-PRIVATE) LIMITED'}
+            About AFRIN ORGANIC OILS (SMC-PRIVATE) LIMITED
           </h1>
           <p className="text-slate-600 text-xs sm:text-sm font-medium max-w-2xl mx-auto leading-relaxed">
             Pakistan&apos;s trusted producer of 100% pure, unrefined cold-pressed botanical oils, natural skincare extracts, and herbal wellness solutions.

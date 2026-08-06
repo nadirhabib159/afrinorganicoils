@@ -1,8 +1,8 @@
 import { getProducts, getCategories } from '@/lib/db';
 import { ShopClient } from './ShopClient';
 
-// Enable Incremental Static Regeneration (ISR) for instant 0ms Shop page opens
-export const revalidate = 60;
+// 5-Minute ISR revalidation optimized for Vercel Free Plan
+export const revalidate = 300;
 
 export default async function ShopPage({
   searchParams

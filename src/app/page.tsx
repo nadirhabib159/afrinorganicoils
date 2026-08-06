@@ -7,8 +7,8 @@ import { PurityComparison } from '@/components/home/PurityComparison';
 import { ReviewsTestimonials } from '@/components/home/ReviewsTestimonials';
 import { NewsletterStrip } from '@/components/home/NewsletterStrip';
 
-// Enable Incremental Static Regeneration (ISR) for instant 0ms page opens
-export const revalidate = 60;
+// 5-Minute ISR revalidation optimized for Vercel Free Plan (8,640 revalidations/month max)
+export const revalidate = 300;
 
 export default async function HomePage() {
   // Fetch top 8 products for Home Page Best Sellers & initial categories to keep payload lightweight (< 50KB)

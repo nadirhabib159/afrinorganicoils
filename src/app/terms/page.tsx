@@ -1,14 +1,10 @@
-'use client';
-
 import React from 'react';
 import Link from 'next/link';
-import { useLocale } from '@/context/LocaleContext';
 import { ShieldCheck, Building2, MapPin, ExternalLink, FileText, CheckCircle2, Phone, Mail } from 'lucide-react';
 
-export default function TermsPage() {
-  const { locale } = useLocale();
-  const isUrdu = locale === 'ur';
+export const revalidate = 86400;
 
+export default function TermsPage() {
   return (
     <div className="bg-[#F8FAFC] min-h-screen font-sans pb-16 notranslate" translate="no">
       
@@ -20,7 +16,7 @@ export default function TermsPage() {
             LEGAL & BUSINESS COMPLIANCE
           </span>
           <h1 className="text-3xl sm:text-5xl font-serif font-extrabold text-[#0F172A]">
-            {isUrdu ? 'قواعد و ضوابط اور شرائط' : 'Terms & Conditions'}
+            Terms & Conditions
           </h1>
           <p className="text-slate-600 text-xs sm:text-sm font-medium max-w-2xl mx-auto leading-relaxed">
             Official Terms of Service, Legal Business Verification, and Purchasing Standards for <strong>AFRIN ORGANIC OILS (SMC-PRIVATE) LIMITED</strong>.

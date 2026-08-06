@@ -1,14 +1,9 @@
-'use client';
-
 import React from 'react';
-import Link from 'next/link';
-import { useLocale } from '@/context/LocaleContext';
 import { MapPin, ExternalLink, Phone, Navigation, Clock, ShieldCheck, Building2, Store } from 'lucide-react';
 
-export default function PhysicalLocationsPage() {
-  const { locale } = useLocale();
-  const isUrdu = locale === 'ur';
+export const revalidate = 86400;
 
+export default function PhysicalLocationsPage() {
   return (
     <div className="bg-[#F8FAFC] min-h-screen font-sans pb-16 notranslate" translate="no">
       
@@ -20,7 +15,7 @@ export default function PhysicalLocationsPage() {
             PHYSICAL OUTLETS & GOOGLE MAP PINS
           </span>
           <h1 className="text-3xl sm:text-5xl font-serif font-extrabold text-[#0F172A]">
-            {isUrdu ? 'ہمارے تیار کردہ آؤٹ لیٹس اور سائٹس' : 'Our Physical Outlets & Locations'}
+            Our Physical Outlets & Locations
           </h1>
           <p className="text-slate-600 text-xs sm:text-sm font-medium max-w-2xl mx-auto leading-relaxed">
             Visit <strong>AFRIN ORGANIC OILS (SMC-PRIVATE) LIMITED</strong> physical retail branches and factory hubs in Okara Cantt and Sahiwal.
