@@ -6,11 +6,13 @@ export const getCategories = cache(async (): Promise<Category[]> => {
   try {
     const { data, error } = await supabaseAdmin
       .from('categories')
-      .select('*')
+      .select('id, name_en, name_ur, slug_en, slug_ur, image_url, display_order')
       .order('display_order', { ascending: true });
 
     if (error || !data || data.length === 0) {
-      const fallback = await supabase.from('categories').select('*');
+      const fallback = await supabase
+        .from('categories')
+        .select('id, name_en, name_ur, slug_en, slug_ur, image_url, display_order');
       return (fallback.data as Category[]) || [];
     }
 
@@ -31,7 +33,7 @@ export const getProducts = cache(async (options?: {
   try {
     let query = supabaseAdmin
       .from('products')
-      .select('*')
+      .select('id, sku, name_en, name_ur, slug_en, slug_ur, category_slug, regular_price, sale_price, stock_quantity, status, stock_status, image_url, gallery_urls, short_description_en, short_description_ur, is_featured, is_bestseller, is_new_arrival, variants')
       .neq('status', 'archived')
       .order('created_at', { ascending: false });
 
@@ -50,7 +52,12 @@ export const getProducts = cache(async (options?: {
     const { data, error } = await query;
 
     if (error || !data || data.length === 0) {
-      const fallback = await supabase.from('products').select('*');
+      let fallbackQuery = supabase
+        .from('products')
+        .select('id, sku, name_en, name_ur, slug_en, slug_ur, category_slug, regular_price, sale_price, stock_quantity, status, stock_status, image_url, gallery_urls, short_description_en, short_description_ur, is_featured, is_bestseller, is_new_arrival, variants')
+        .limit(options?.limit || 12);
+
+      const fallback = await fallbackQuery;
       let result = (fallback.data as Product[]) || [];
       if (options?.search) {
         const s = options.search.toLowerCase();
@@ -81,12 +88,13 @@ export const getProductBySlug = cache(async (slug: string): Promise<Product | nu
 
     if (data) return data as Product;
 
-    const all = await getProducts();
-    return all.find(p => 
-      p.id === slug || 
-      (p.slug_en && p.slug_en.toLowerCase() === decoded) || 
-      (p.slug_ur && p.slug_ur.toLowerCase() === decoded)
-    ) || null;
+    const { data: fallbackData } = await supabase
+      .from('products')
+      .select('*')
+      .or(`slug_en.eq.${decoded},slug_ur.eq.${decoded},id.eq.${slug}`)
+      .maybeSingle();
+
+    return (fallbackData as Product) || null;
   } catch (e) {
     console.error('Error fetching product by slug:', e);
     return null;
