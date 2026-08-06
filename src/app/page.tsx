@@ -7,11 +7,10 @@ import { PurityComparison } from '@/components/home/PurityComparison';
 import { ReviewsTestimonials } from '@/components/home/ReviewsTestimonials';
 import { NewsletterStrip } from '@/components/home/NewsletterStrip';
 
-// 5-Minute ISR revalidation optimized for Vercel Free Plan (8,640 revalidations/month max)
-export const revalidate = 300;
+// Force dynamic rendering to prevent Vercel oversized ISR static HTML payload errors
+export const dynamic = 'force-dynamic';
 
 export default async function HomePage() {
-  // Fetch top 8 products for Home Page Best Sellers & initial categories to keep payload lightweight (< 50KB)
   const [products, categories] = await Promise.all([
     getProducts({ limit: 8 }),
     getCategories()
