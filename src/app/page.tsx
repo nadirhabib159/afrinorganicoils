@@ -5,6 +5,7 @@ import { CategoryGrid } from '@/components/home/CategoryGrid';
 import { BestSellers } from '@/components/home/BestSellers';
 import { PurityComparison } from '@/components/home/PurityComparison';
 import { ReviewsTestimonials } from '@/components/home/ReviewsTestimonials';
+import { BrandLogosMarquee } from '@/components/home/BrandLogosMarquee';
 import { NewsletterStrip } from '@/components/home/NewsletterStrip';
 
 // Force dynamic rendering to prevent Vercel oversized ISR static HTML payload errors
@@ -24,6 +25,7 @@ export default async function HomePage() {
       <BestSellers products={products} />
       <PurityComparison />
       <ReviewsTestimonials />
+      <BrandLogosMarquee />
       <NewsletterStrip />
     </div>
   );

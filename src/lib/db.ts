@@ -157,3 +157,74 @@ export const getFAQs = cache(async (): Promise<FAQ[]> => {
     return [];
   }
 });
+
+export const DEFAULT_DISTRIBUTORS = [
+  {
+    id: 'dist-1',
+    city: 'Okara',
+    name_en: 'Afrin Organic Oils Main Manufactory & Headquarters',
+    name_ur: 'آفرین آرگینک آئلز مرکزی فیکٹری اور ہیڈ آفس',
+    contact_person: 'Mian Habib Ur Rehman (Manager)',
+    phone: '0307-7771368',
+    address_en: 'Plot No. D-108, Civil Area, Okara Cantt, Okara, Punjab, Pakistan',
+    address_ur: 'پلاٹ نمبر D-108، سویل ایریا کینٹ، اوکاڑہ، پنجاب',
+    is_hub: true,
+    display_order: 1
+  },
+  {
+    id: 'dist-2',
+    city: 'Lahore',
+    name_en: 'Lahore Central Wholesale & Trader Hub',
+    name_ur: 'لاہور سنٹرل ہول سیل اینڈ ٹریڈر ہب',
+    contact_person: 'Chaudhry Usman Traders',
+    phone: '0300-4567891',
+    address_en: 'Shop 42, Organic Market, Shah Alam Market / Gulberg III, Lahore',
+    address_ur: 'دکان 42، آرگینک مارکیٹ، شاہ عالم مارکیٹ / گلبرگ 3، لاہور',
+    is_hub: false,
+    display_order: 2
+  },
+  {
+    id: 'dist-3',
+    city: 'Karachi',
+    name_en: 'Karachi South Distribution Depot',
+    name_ur: 'کراچی ساؤتھ ڈسٹری بیوشن ڈیپو',
+    contact_person: 'Tariq Commercial Traders',
+    phone: '0333-2198765',
+    address_en: 'Jodia Bazaar / Tariq Road Wholesale Organic Block, Karachi',
+    address_ur: 'جوڑیا بازار / طارق روڈ ہول سیل آرگینک بلاک، کراچی',
+    is_hub: false,
+    display_order: 3
+  },
+  {
+    id: 'dist-4',
+    city: 'Islamabad',
+    name_en: 'Islamabad Capital Organic Hub',
+    name_ur: 'اسلام آباد کیپیٹل آرگینک ہب',
+    contact_person: 'Rawal Botanical Center',
+    phone: '0312-5544332',
+    address_en: 'F-7 Markaz & Commercial Market Rawalpindi',
+    address_ur: 'F-7 مرکز اور کمرشل مارکیٹ راولپنڈی',
+    is_hub: false,
+    display_order: 4
+  }
+];
+
+export const getDistributors = cache(async (): Promise<any[]> => {
+  try {
+    const { data, error } = await supabaseAdmin
+      .from('distributors')
+      .select('*')
+      .order('display_order', { ascending: true });
+
+    if (error || !data || data.length === 0) {
+      const fallback = await supabase.from('distributors').select('*').order('display_order', { ascending: true });
+      if (fallback.data && fallback.data.length > 0) return fallback.data;
+      return DEFAULT_DISTRIBUTORS;
+    }
+
+    return data;
+  } catch (e) {
+    console.error('Error fetching distributors:', e);
+    return DEFAULT_DISTRIBUTORS;
+  }
+});

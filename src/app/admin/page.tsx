@@ -32,6 +32,7 @@ import {
   Star,
   Flame,
   Check,
+  X,
   Image as ImageIcon
 } from 'lucide-react';
 
@@ -441,6 +442,34 @@ export default function AdminDashboardPage() {
     } catch (err: any) {
       setToast({ message: `Error: ${err.message}`, type: 'error' });
     }
+  };
+
+  const handleDeleteDistributor = (distId: string, name: string) => {
+    setConfirmState({
+      isOpen: true,
+      title: 'Delete Distributor Hub',
+      message: `Are you sure you want to delete distributor "${name}"?`,
+      onConfirm: async () => {
+        try {
+          const res = await fetch('/api/admin/distributors', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ action: 'delete', id: distId })
+          });
+          const data = await res.json();
+          if (data.success) {
+            setToast({ message: 'Distributor deleted!', type: 'success' });
+            fetchMasterData();
+          } else {
+            setToast({ message: `Failed: ${data.error}`, type: 'error' });
+          }
+        } catch (err: any) {
+          setToast({ message: `Error: ${err.message}`, type: 'error' });
+        } finally {
+          setConfirmState((prev) => ({ ...prev, isOpen: false }));
+        }
+      }
+    });
   };
 
   // General Settings Save
@@ -1106,6 +1135,34 @@ export default function AdminDashboardPage() {
                     <h4 className="font-serif font-bold text-base text-[#0F172A]">{d.name_en}</h4>
                     <p className="text-xs text-slate-600 flex items-center gap-1.5"><Phone className="w-3.5 h-3.5 text-blue-600" /> {d.phone} ({d.contact_person})</p>
                     <p className="text-xs text-slate-500 flex items-start gap-1.5"><MapPin className="w-3.5 h-3.5 text-blue-600 shrink-0" /> {d.address_en}</p>
+
+                    <div className="flex gap-2 pt-2 border-t border-slate-100">
+                      <button
+                        onClick={() => {
+                          setEditingDistributor(d);
+                          setDistributorForm({
+                            city: d.city || 'Okara',
+                            name_en: d.name_en || '',
+                            name_ur: d.name_ur || d.name_en || '',
+                            contact_person: d.contact_person || '',
+                            phone: d.phone || '0307-7771368',
+                            address_en: d.address_en || '',
+                            is_hub: Boolean(d.is_hub),
+                            display_order: d.display_order || 1
+                          });
+                          setShowDistributorModal(true);
+                        }}
+                        className="flex-1 bg-slate-100 hover:bg-slate-200 text-slate-800 text-[11px] font-bold py-1.5 rounded flex items-center justify-center gap-1 cursor-pointer transition-colors"
+                      >
+                        <Edit className="w-3 h-3" /> Edit
+                      </button>
+                      <button
+                        onClick={() => handleDeleteDistributor(d.id, d.name_en)}
+                        className="bg-rose-50 hover:bg-rose-100 text-rose-700 text-[11px] font-bold px-2.5 py-1.5 rounded flex items-center justify-center cursor-pointer transition-colors"
+                      >
+                        <Trash2 className="w-3 h-3" />
+                      </button>
+                    </div>
                   </div>
                 ))}
               </div>
@@ -1606,6 +1663,118 @@ export default function AdminDashboardPage() {
                 </button>
               </div>
 
+            </form>
+          </div>
+        </div>
+      )}
+
+      {/* DISTRIBUTOR MODAL */}
+      {showDistributorModal && (
+        <div className="fixed inset-0 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center z-50 p-4 overflow-y-auto">
+          <div className="bg-white rounded-3xl p-6 sm:p-8 max-w-lg w-full shadow-2xl space-y-6 border border-slate-200 my-8">
+            <div className="flex items-center justify-between border-b border-slate-100 pb-4">
+              <h3 className="font-serif font-bold text-xl text-[#0F172A]">
+                {editingDistributor ? 'Edit Distributor Hub' : 'Add New Trade Outlet / Regional Distributor'}
+              </h3>
+              <button
+                onClick={() => setShowDistributorModal(false)}
+                className="text-slate-400 hover:text-slate-600 p-1 rounded-full hover:bg-slate-100 cursor-pointer"
+              >
+                <X className="w-5 h-5" />
+              </button>
+            </div>
+
+            <form onSubmit={handleSaveDistributor} className="space-y-4 text-xs">
+              <div className="grid grid-cols-2 gap-3">
+                <div>
+                  <label className="font-bold text-slate-700 block mb-1">City Name</label>
+                  <input
+                    type="text"
+                    required
+                    placeholder="e.g. Lahore, Karachi, Multan"
+                    value={distributorForm.city}
+                    onChange={(e) => setDistributorForm({ ...distributorForm, city: e.target.value })}
+                    className="w-full p-3 border border-slate-300 rounded-xl font-medium focus:outline-none focus:border-blue-600 text-slate-900"
+                  />
+                </div>
+
+                <div>
+                  <label className="font-bold text-slate-700 block mb-1">Contact Person / Manager</label>
+                  <input
+                    type="text"
+                    required
+                    placeholder="e.g. Chaudhry Usman Traders"
+                    value={distributorForm.contact_person}
+                    onChange={(e) => setDistributorForm({ ...distributorForm, contact_person: e.target.value })}
+                    className="w-full p-3 border border-slate-300 rounded-xl font-medium focus:outline-none focus:border-blue-600 text-slate-900"
+                  />
+                </div>
+              </div>
+
+              <div>
+                <label className="font-bold text-slate-700 block mb-1">Outlet / Distributor Hub Title (English)</label>
+                <input
+                  type="text"
+                  required
+                  placeholder="e.g. Lahore Central Wholesale & Trader Hub"
+                  value={distributorForm.name_en}
+                  onChange={(e) => setDistributorForm({ ...distributorForm, name_en: e.target.value })}
+                  className="w-full p-3 border border-slate-300 rounded-xl font-medium focus:outline-none focus:border-blue-600 text-slate-900"
+                />
+              </div>
+
+              <div>
+                <label className="font-bold text-slate-700 block mb-1">Helpline Phone Number</label>
+                <input
+                  type="text"
+                  required
+                  placeholder="e.g. 0300-4567891"
+                  value={distributorForm.phone}
+                  onChange={(e) => setDistributorForm({ ...distributorForm, phone: e.target.value })}
+                  className="w-full p-3 border border-slate-300 rounded-xl font-medium focus:outline-none focus:border-blue-600 text-slate-900"
+                />
+              </div>
+
+              <div>
+                <label className="font-bold text-slate-700 block mb-1">Full Physical Address</label>
+                <textarea
+                  rows={3}
+                  required
+                  placeholder="Full street address and market location"
+                  value={distributorForm.address_en}
+                  onChange={(e) => setDistributorForm({ ...distributorForm, address_en: e.target.value })}
+                  className="w-full p-3 border border-slate-300 rounded-xl font-medium focus:outline-none focus:border-blue-600 text-slate-900"
+                />
+              </div>
+
+              <div className="flex items-center gap-2 pt-2">
+                <input
+                  type="checkbox"
+                  id="is_hub"
+                  checked={distributorForm.is_hub}
+                  onChange={(e) => setDistributorForm({ ...distributorForm, is_hub: e.target.checked })}
+                  className="w-4 h-4 rounded text-blue-600 focus:ring-blue-500"
+                />
+                <label htmlFor="is_hub" className="font-bold text-slate-700 cursor-pointer">
+                  Mark as Main Manufactory HQ Hub
+                </label>
+              </div>
+
+              <div className="flex justify-end gap-3 pt-4 border-t border-slate-200">
+                <button
+                  type="button"
+                  onClick={() => setShowDistributorModal(false)}
+                  className="px-5 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-xl font-bold cursor-pointer transition-colors"
+                >
+                  Cancel
+                </button>
+                <button
+                  type="submit"
+                  className="px-6 py-2.5 bg-blue-600 hover:bg-blue-700 text-white rounded-xl font-extrabold shadow cursor-pointer transition-colors"
+                >
+                  {editingDistributor ? 'Save Changes' : 'Create Distributor Hub'}
+                </button>
+              </div>
             </form>
           </div>
         </div>

@@ -1,9 +1,12 @@
 import React from 'react';
-import { MapPin, ExternalLink, Phone, Navigation, Clock, ShieldCheck, Building2, Store } from 'lucide-react';
+import { getDistributors } from '@/lib/db';
+import { MapPin, ExternalLink, Phone, Navigation, Clock, ShieldCheck, Building2, Store, UserCheck } from 'lucide-react';
 
 export const revalidate = 86400;
 
-export default function PhysicalLocationsPage() {
+export default async function PhysicalLocationsPage() {
+  const distributors = await getDistributors();
+
   return (
     <div className="bg-[#F8FAFC] min-h-screen font-sans pb-16 notranslate" translate="no">
       
@@ -24,7 +27,7 @@ export default function PhysicalLocationsPage() {
       </div>
 
       {/* Main Container */}
-      <div className="max-w-6xl mx-auto px-4 sm:px-8 py-10 space-y-10">
+      <div className="max-w-6xl mx-auto px-4 sm:px-8 py-10 space-y-12">
         
         {/* Outlets Grid */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
@@ -215,6 +218,81 @@ export default function PhysicalLocationsPage() {
 
           </div>
 
+        </div>
+
+        {/* Dynamic Trade Outlets & Regional Authorized Distributors Section */}
+        <div className="space-y-6 pt-4 border-t border-[#E5EAF2]">
+          <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+            <div>
+              <div className="inline-flex items-center gap-1.5 text-[#2563EB] font-extrabold text-xs uppercase tracking-wider mb-1">
+                <Store className="w-4 h-4 text-[#3B82F6]" />
+                <span>AUTHORIZED REGIONAL NETWORK</span>
+              </div>
+              <h2 className="text-xl sm:text-3xl font-serif font-extrabold text-[#0F172A]">
+                Trade Outlets & Regional Distributors ({distributors.length})
+              </h2>
+            </div>
+            <span className="text-xs text-slate-500 font-medium bg-white px-3 py-1.5 rounded-xl border border-[#E5EAF2]">
+              Managed via Admin Control Panel
+            </span>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+            {distributors.map((d: any) => (
+              <div
+                key={d.id}
+                className="bg-white rounded-3xl p-6 border border-[#E5EAF2] shadow-xs hover:shadow-md transition-all space-y-3"
+              >
+                <div className="flex items-center justify-between border-b border-[#E5EAF2] pb-3">
+                  <span className="bg-[#EEF6FF] text-[#2563EB] border border-[#DCEBFF] text-xs font-bold px-3 py-1 rounded-xl">
+                    📍 {d.city}
+                  </span>
+                  {d.is_hub && (
+                    <span className="bg-[#2563EB] text-white text-[10px] font-extrabold px-2.5 py-0.5 rounded-full uppercase tracking-wider shadow-2xs">
+                      Main HQ
+                    </span>
+                  )}
+                </div>
+
+                <h3 className="font-serif font-extrabold text-base sm:text-lg text-[#0F172A]">
+                  {d.name_en}
+                </h3>
+
+                <div className="space-y-2 text-xs text-slate-600 font-medium">
+                  {d.contact_person && (
+                    <div className="flex items-center gap-2 text-slate-900 font-semibold">
+                      <UserCheck className="w-3.5 h-3.5 text-[#3B82F6]" />
+                      <span>{d.contact_person}</span>
+                    </div>
+                  )}
+
+                  <div className="flex items-center gap-2">
+                    <Phone className="w-3.5 h-3.5 text-[#3B82F6]" />
+                    <span>Helpline: </span>
+                    <a href={`tel:${d.phone}`} className="font-mono font-bold text-[#2563EB] hover:underline">
+                      {d.phone}
+                    </a>
+                  </div>
+
+                  <div className="flex items-start gap-2">
+                    <MapPin className="w-3.5 h-3.5 text-[#3B82F6] shrink-0 mt-0.5" />
+                    <span>{d.address_en}</span>
+                  </div>
+                </div>
+
+                <div className="pt-2">
+                  <a
+                    href={`https://wa.me/92${d.phone?.replace(/[^0-9]/g, '').slice(-10)}?text=Hello,%20I%20want%20to%20inquire%20about%20${encodeURIComponent(d.name_en)}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="w-full bg-[#F2F8FF] hover:bg-[#E8F2FF] text-[#2563EB] border border-[#DCEBFF] font-bold py-2 rounded-xl flex items-center justify-center gap-2 text-xs transition-colors"
+                  >
+                    <span>Contact {d.city} Distributor Hub</span>
+                  </a>
+                </div>
+              </div>
+            ))}
+          </div>
         </div>
 
         {/* Corporate Trust Strip */}
